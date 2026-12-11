@@ -18,9 +18,10 @@ wizard (M3); evaluation (M4).
 
 ## Next steps
 
-1. M1: `schemas.py`, `citations.py` (+ tricky-quote tests), provider adapters with fake
-   providers for tests, dual-model extraction with merge and rejected list.
-2. Get a second working provider (see open questions).
+1. M1 (in progress): `schemas.py` and `citations.py` done. Next: provider adapters with a rate
+   limiter, disk cache and fake providers for tests; dual-model extraction with merge and
+   rejected list.
+2. Find a second Gemini-free setup or keep OpenRouter as the second provider (see open questions).
 
 ## Decisions
 
@@ -40,6 +41,20 @@ wizard (M3); evaluation (M4).
 | Groq | `qwen/qwen3.8-27b` | HTTP 429: output-token-per-minute limit is 1,000, too small for this task |
 | Gemini | `gemini-2.5-flash`, `gemini-3.5-flash` | HTTP 403: "free tier is not available for this project" |
 | OpenRouter | `google/gemma-4-31b-it:free`, `nvidia/nemotron-3.5-super-vl:free` | Not tested: no key |
+
+Second run, same day, after the OpenRouter key was added:
+
+| Provider | Model | Result |
+| --- | --- | --- |
+| Groq | `openai/gpt-oss-120b` | OK again. 11 requirements, 11/11 quotes verbatim, 4.3 s, 898 + 1,782 tokens. Not identical to run 1 (12 requirements) although temperature is 0 |
+| Groq | `openai/gpt-oss-20b` | Fails again (HTTP 400 `json_validate_failed`) |
+| Gemini | `gemini-2.5-flash`, `gemini-3.5-flash` | Still HTTP 403, same "free tier is not available for this project" message |
+| OpenRouter | `nvidia/nemotron-3.5-super-vl:free` | OK. 10 requirements, 10/10 quotes verbatim, 25.9 s (slow), 887 + 4,562 tokens, no rate-limit headers sent |
+| OpenRouter | `google/gemma-4-31b-it:free` | HTTP 429: "temporarily rate-limited upstream" (to retry later) |
+
+Today two providers work (Groq and OpenRouter), so two-provider extraction is possible.
+Output varies between runs even at temperature 0: the disk cache is needed for repeatable
+evaluation runs.
 
 Groq free limits seen in response headers: 1,000 requests per day, 8,000 tokens per minute.
 One extraction uses about 2,700 tokens, so about 3 extractions per minute at most.
@@ -62,6 +77,6 @@ make check-providers
 - Gemini: the key in use is refused by the free tier. Check that it was created in Google AI
   Studio, in a project where the free tier is available. If billing is requested, stop: only
   free tiers are allowed.
-- OpenRouter: no key yet. A free key would give a second working provider.
-- With only Groq working, "two different providers" for extraction is not possible yet. Fallback:
-  two different Groq models, but the second candidate must be found first.
+- OpenRouter is now the second working provider, but one call took 26 s and used 4.5k output
+  tokens. Check whether another free OpenRouter model is faster.
+- Gemma on OpenRouter was rate-limited upstream once: retry later before judging it.
