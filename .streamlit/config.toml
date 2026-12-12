@@ -5,5 +5,23 @@ port = 8501
 enableXsrfProtection = true
 maxUploadSize = 5
 
+[client]
+toolbarMode = "minimal"
+
 [browser]
 gatherUsageStats = false
+
+[theme]
+base = "dark"
+backgroundColor = "#030303"
+secondaryBackgroundColor = "#0E0E12"
+textColor = "#FEFEFE"
+primaryColor = "#7D7AB5"
+borderColor = "#26262B"
+baseRadius = "14px"
+font = "sans-serif"
+codeFont = "monospace"
+
+[theme.sidebar]
+backgroundColor = "#0E0E12"
+secondaryBackgroundColor = "#030303"

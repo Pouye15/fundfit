@@ -13,14 +13,13 @@ from .providers.errors import (
     ProviderError,
 )
 from .schemas import Fact, Requirement
+from .ui import theme
 
 BANNER = (
     "Demo data only. Free AI providers may use inputs to improve their models. "
     "Do not enter personal data."
 )
 STEPS = ["Call", "Founder facts", "Requirements", "Eligibility", "Drafts", "Export"]
-
-_COLORS = {"high": "#b7e0b7", "medium": "#ffe08a"}
 
 
 def highlight_html(text: str, requirements: Sequence[Requirement]) -> str:
@@ -39,16 +38,17 @@ def highlight_html(text: str, requirements: Sequence[Requirement]) -> str:
         )
         if r.soft:
             label += ", preference"
-        border = "border-bottom:2px dotted #333;" if r.soft else ""
-        style = f"background:{_COLORS[r.confidence]};color:#111;padding:0 2px;{border}"
+        cls = "ff-high" if r.confidence == "high" else "ff-medium"
+        if r.soft:
+            cls += " ff-soft"
         out.append(
-            f'<mark style="{style}" title="{html.escape(label)}">'
+            f'<mark class="{cls}" title="{html.escape(label)}">'
             f"{html.escape(text[start : r.end])}"
-            f'<sup style="font-size:0.7em"> {html.escape(r.id)}</sup></mark>'
+            f"<sup> {html.escape(r.id)}</sup></mark>"
         )
         pos = r.end
     out.append(html.escape(text[pos:]))
-    return '<div style="white-space:pre-wrap;line-height:1.5">' + "".join(out) + "</div>"
+    return '<div class="ff-call">' + "".join(out) + "</div>"
 
 
 def requirement_labels(r: Requirement) -> list[str]:
@@ -107,3 +107,57 @@ def trace_table(events: Sequence[dict]) -> list[dict]:
     cols = ["ts", "step", "provider", "model", "latency_s", "prompt_tokens", "completion_tokens",
             "cache_hit", "error"]  # fmt: skip
     return [{c: e.get(c) for c in cols} for e in events]
+
+
+def requirement_badges(r: Requirement) -> str:
+    """HTML badges for a requirement: kind, informative / preference, confidence. Icon and word."""
+    parts = [theme.tag(r.kind.capitalize())]
+    if r.informative:
+        parts.append(theme.badge("informative", "Informative: not compared with your facts"))
+    if r.soft:
+        parts.append(theme.badge("preference", "Preference, not a knockout"))
+    agree = r.confidence == "high"
+    parts.append(theme.tag("Two models agree" if agree else "To confirm (one model)"))
+    if r.approx:
+        parts.append(theme.tag("Approximate quote"))
+    return "".join(parts)
+
+
+def status_badge(status: str) -> str:
+    return theme.badge(status)
+
+
+def insight_text(values: dict) -> str:
+    """A plain count summary written by code. It states numbers and never advises a decision."""
+    reqs = [Requirement.model_validate(r) for r in values.get("requirements", [])]
+    if not reqs:
+        return "No requirement was found in this call."
+    compared = [r for r in reqs if not r.informative]
+    informative = len(reqs) - len(compared)
+    soft = sum(r.soft for r in compared)
+    agreed = sum(r.confidence == "high" for r in reqs)
+    parts = [
+        f"{len(reqs)} requirements found; {agreed} confirmed by both models, "
+        f"{len(reqs) - agreed} by one model."
+    ]
+    parts.append(
+        f"{len(compared)} compared with your facts ({soft} of them preferences)"
+        + (f", {informative} informative (not compared)." if informative else ".")
+    )
+    counts = {"met": 0, "not_met": 0, "unknown": 0}
+    for v in values.get("verdicts", []):
+        counts[v["status"]] = counts.get(v["status"], 0) + 1
+    if values.get("verdicts"):
+        parts.append(
+            f"Verdicts: {counts['met']} met, {counts['not_met']} not met, "
+            f"{counts['unknown']} unknown."
+        )
+    drafts = values.get("drafts", [])
+    if drafts:
+        sentences = [s for d in drafts for s in d.get("sentences", [])]
+        flagged = sum(bool(s.get("unsupported")) for s in sentences)
+        parts.append(
+            f"Drafts: {len(drafts)} answers, {len(sentences)} sentences, "
+            f"{flagged} flagged as unsupported."
+        )
+    return " ".join(parts)

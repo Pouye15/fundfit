@@ -30,6 +30,8 @@ docker compose up --build   # http://localhost:8501, FUNDFIT_HOSTED=1 (disk cach
 Without any key, use **Sample mode** in the sidebar: it loads a result computed ahead of time
 with real models. No model is called, and you still make both decisions yourself.
 
+Screenshots of the wizard (sample data) are in `docs/screenshots/`.
+
 ## Free model providers
 
 FundFit only uses free open-weight models or free tiers. Keys are read from environment

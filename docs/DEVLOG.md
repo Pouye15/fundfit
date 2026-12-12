@@ -174,6 +174,57 @@ against a gold list. 5 of the 9 are marked soft; 1 is a deadline (informative).
   ports 80/443, checks every resolved address and every redirect (max 3), 3 MB cap. Known limit:
   DNS rebinding between the check and the request is not covered.
 
+### Dark dashboard restyle (2026-12-12)
+
+Presentation only (`fundfit/ui/theme.py`, `.streamlit/config.toml`, `app.py`, `ui_helpers.py`);
+the pipeline is unchanged. Layout: sidebar with the six steps (current highlighted, finished
+checked) plus a Trace entry and the demo-data warning card; slim top bar with the step title,
+the Sample mode switch and a calls/tokens counter; four metric cards and a counts-only summary
+card from step 3; call text with highlighted quotes next to requirement cards; checkpoint cards
+with a required reason; drafts with fact chips and red unsupported-claim flags; empty states,
+`st.status` while analysing, no animation, visible focus outline.
+
+Contrast, computed by `contrast_table()` (WCAG formula) and checked by `tests/test_theme.py`
+(4.5:1 for text, 3:1 for control outlines):
+
+| Pair | Colours | Ratio |
+| --- | --- | --- |
+| Text on page | `#FEFEFE` on `#030303` | 20.45:1 |
+| Text on card | `#FEFEFE` on `#0E0E12` | 19.1:1 |
+| Secondary text on page | `#9F9FA0` on `#030303` | 7.8:1 |
+| Secondary text on card | `#9F9FA0` on `#0E0E12` | 7.28:1 |
+| Accent on page | `#7D7AB5` on `#030303` | 5.23:1 |
+| Accent on card | `#7D7AB5` on `#0E0E12` | 4.88:1 |
+| Soft accent on card | `#C2ACDD` on `#0E0E12` | 9.39:1 |
+| Button text on accent | `#030303` on `#7D7AB5` | 5.23:1 |
+| Text on highlighted quote (two models) | `#FEFEFE` on `#3A3868` | 10.7:1 |
+| Text on highlighted quote (one model) | `#FEFEFE` on `#5A4A12` | 8.59:1 |
+| Input and button outline on card | `#8A8A93` on `#0E0E12` | 5.63:1 |
+| Status 'Met' on card | `#4ADE80` on `#0E0E12` | 11.05:1 |
+| Status 'Not met' on card | `#F87171` on `#0E0E12` | 6.96:1 |
+| Status 'Unknown' on card | `#FBBF24` on `#0E0E12` | 11.54:1 |
+| Status 'Informative' on card | `#9F9FA0` on `#0E0E12` | 7.28:1 |
+| Status 'Preference' on card | `#C2ACDD` on `#0E0E12` | 9.39:1 |
+| Status 'Unsupported claim' on card | `#F87171` on `#0E0E12` | 6.96:1 |
+
+The card outline `#26262B` on the card is only 1.28:1. It is decoration (cards are also
+separated by spacing and headings); inputs and buttons use the stronger outline above.
+
+What Streamlit could not do (kept as is, or worked around):
+- The sidebar cannot be pinned to its bottom: the demo-data warning card is the last item of the
+  sidebar, not fixed to the bottom edge.
+- The top bar is a normal container at the top of the page, not a fixed bar; it scrolls away.
+- Steps in the sidebar are display only (not clickable), so nobody can jump past a checkpoint.
+  Trace is a real button that switches the view.
+- Streamlit ships its own copy of the Source Sans and icon fonts. No remote font is loaded;
+  the text font is forced to the system stack by CSS, the icon font is kept for widget icons.
+- The spinner and some widget transitions come from Streamlit's own CSS; the global
+  `animation:none` rule disables them, so the loading icon is static (the label still changes).
+- Widget internals (radio dots, select menus, dataframes) follow Streamlit's theme settings,
+  not the card style; only colours, radius and outlines were adjusted.
+- Screenshots in `docs/screenshots/` are taken with a headless Chromium at 1440 px wide.
+  Mobile layout and screen-reader behaviour were not tested.
+
 ## Resume commands
 
 ```bash

@@ -28,8 +28,13 @@ def _button(at, key):
 
 
 def _texts(at):
-    parts = [m.value for m in (*at.markdown, *at.warning, *at.info)]
+    parts = [m.value for m in (*at.markdown, *at.warning, *at.info, *at.get("html"))]
     return "\n".join(parts)
+
+
+def _load_sample(at):
+    next(t for t in at.toggle if t.key == "sample_toggle").set_value(True).run()
+    _button(at, "load_sample").click().run()
 
 
 def test_first_screen_has_banner_and_no_error(app):
@@ -48,7 +53,7 @@ def test_analyse_without_key_says_so(app):
 
 
 def test_sample_flow_through_both_checkpoints(app):
-    _button(app, "load_sample").click().run()
+    _load_sample(app)
     assert not app.exception
     assert "Precomputed example" in _texts(app)
     assert any(b.key == "to_eligibility" for b in app.button)
@@ -81,7 +86,7 @@ def test_sample_flow_through_both_checkpoints(app):
 
 
 def test_do_not_apply_stops_without_drafts(app):
-    _button(app, "load_sample").click().run()
+    _load_sample(app)
     _button(app, "to_eligibility").click().run()
     next(r for r in app.radio if r.key == "c1_choice").set_value("Do not apply")
     next(t for t in app.text_input if t.key == "c1_note").set_value("Not a fit.")
