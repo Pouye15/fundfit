@@ -1,0 +1,175 @@
+{
+ "call": "google_startups_africa",
+ "url": "https://startup.google.com/programs/accelerator/africa/",
+ "date": "2026-12-12",
+ "call_sha": "9192851ffc926015",
+ "characters": 3617,
+ "seconds": 51.6,
+ "usage": {
+  "calls": 2,
+  "errors": 0,
+  "prompt_tokens": 2512,
+  "completion_tokens": 9060,
+  "model_seconds": 51.6,
+  "answered_by": [
+   "groq:openai/gpt-oss-120b",
+   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+  ]
+ },
+ "extraction": {
+  "requirements": [
+   {
+    "id": "R1",
+    "kind": "eligibility",
+    "text": "Startups should have traction and preferably be growth-stage",
+    "quote": "Startups demonstrating traction, ideally growth-stage startups",
+    "start": 1931,
+    "end": 1993,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": true
+   },
+   {
+    "id": "R2",
+    "kind": "eligibility",
+    "text": "Must build a scalable product or service with a large market and defensible growth model",
+    "quote": "Building a scalable product or service with a significant total addressable market and defensible growth model",
+    "start": 1996,
+    "end": 2106,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R3",
+    "kind": "eligibility",
+    "text": "Should be deeply technical and preferably use machine learning or AI",
+    "quote": "Deeply technical, preferably leveraging technologies like machine learning and AI",
+    "start": 2109,
+    "end": 2190,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": true
+   },
+   {
+    "id": "R4",
+    "kind": "eligibility",
+    "text": "CTO or technical roles must commit to participate in required program sessions",
+    "quote": "Commitment from CTO and/or technical roles to participate and engage in required program sessions",
+    "start": 2193,
+    "end": 2290,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R5",
+    "kind": "deadline",
+    "text": "Applications open on February 4, 2026.",
+    "quote": "February 4, 2026 Applications Open",
+    "start": 2430,
+    "end": 2464,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R6",
+    "kind": "deadline",
+    "text": "Applications must be submitted by March 18, 2026",
+    "quote": "March 18, 2026 Applications Close",
+    "start": 2467,
+    "end": 2500,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R7",
+    "kind": "eligibility",
+    "text": "Founders and appropriate team members must be available for all program elements",
+    "quote": "The founder and appropriate team members must be available to join all program elements of their cohort.",
+    "start": 2812,
+    "end": 2916,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R8",
+    "kind": "criterion",
+    "text": "Startups should aim to use AI/ML in their product, service, or operations, or show interest in future use.",
+    "quote": "startups should aim to leverage AI/ML technology in their product, service or operations and/or show an interest in leveraging this technology in the future.",
+    "start": 2973,
+    "end": 3130,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": true
+   },
+   {
+    "id": "R9",
+    "kind": "criterion",
+    "text": "Startups must satisfy criteria to be eligible for Google product credit offerings",
+    "quote": "Startups must meet specific criteria to be eligible for Google product credit offerings.",
+    "start": 3362,
+    "end": 3450,
+    "found_by": [
+     "groq:openai/gpt-oss-120b"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   }
+  ],
+  "rejected": [],
+  "stats": {
+   "groq:openai/gpt-oss-120b": {
+    "proposed": 7,
+    "located": 7,
+    "rejected": 0,
+    "approx": 0
+   },
+   "openrouter:nvidia/nemotron-3.5-super-vl:free": {
+    "proposed": 8,
+    "located": 8,
+    "rejected": 0,
+    "approx": 0
+   }
+  },
+  "warnings": [],
+  "calls": 2,
+  "prompt_tokens": 2512,
+  "completion_tokens": 9060,
+  "cache_hits": 0
+ }
+}

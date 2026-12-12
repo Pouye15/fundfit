@@ -1,0 +1,335 @@
+{
+ "call": "yc_faq",
+ "founder": "paris_claire",
+ "date": "2026-12-12",
+ "call_sha": "3b5a8cb6b0e44220",
+ "seconds": {
+  "match": 59.7,
+  "draft": 103.2
+ },
+ "usage": {
+  "match": {
+   "calls": 3,
+   "errors": 0,
+   "prompt_tokens": 2422,
+   "completion_tokens": 2432,
+   "model_seconds": 6.0,
+   "answered_by": [
+    "groq:openai/gpt-oss-120b"
+   ]
+  },
+  "draft": {
+   "calls": 7,
+   "errors": 2,
+   "prompt_tokens": 2691,
+   "completion_tokens": 3523,
+   "model_seconds": 24.2,
+   "answered_by": [
+    "openrouter:nvidia/nemotron-3.5-super-vl:free"
+   ]
+  }
+ },
+ "ablation_usage": {
+  "calls": 2,
+  "errors": 0,
+  "prompt_tokens": 1301,
+  "completion_tokens": 2171,
+  "model_seconds": 14.2,
+  "answered_by": [
+   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+  ]
+ },
+ "verdicts": [
+  {
+   "requirement_id": "R1",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R9",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact about full-time commitment",
+   "forced": false
+  },
+  {
+   "requirement_id": "R10",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact about number of applications",
+   "forced": false
+  },
+  {
+   "requirement_id": "R12",
+   "status": "not_met",
+   "fact_ids": [
+    "F9"
+   ],
+   "reason": "Company incorporated in France",
+   "forced": false
+  },
+  {
+   "requirement_id": "R16",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact about application access",
+   "forced": false
+  },
+  {
+   "requirement_id": "R17",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact about editing after submission",
+   "forced": false
+  },
+  {
+   "requirement_id": "R2",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R3",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R4",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R5",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R6",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R7",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R8",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R11",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact about prior accelerator",
+   "forced": false
+  },
+  {
+   "requirement_id": "R15",
+   "status": "met",
+   "fact_ids": [
+    "F1"
+   ],
+   "reason": "Only one product described",
+   "forced": false
+  },
+  {
+   "requirement_id": "R18",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact about re‑submitting new application",
+   "forced": false
+  },
+  {
+   "requirement_id": "R19",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R20",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  }
+ ],
+ "drafts": [
+  {
+   "question": "What does your company do?",
+   "status": "pending",
+   "text": "We sell data protection compliance software to small businesses. We use AI to classify documents and flag missing compliance records.",
+   "sentences": [
+    {
+     "text": "We sell data protection compliance software to small businesses.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We use AI to classify documents and flag missing compliance records.",
+     "fact_ids": [
+      "F4"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What problem do you solve, and for whom?",
+   "status": "pending",
+   "text": "We sell data protection compliance software to small businesses. We use AI to classify documents and flag missing compliance records. Our customers are located in France and Belgium.",
+   "sentences": [
+    {
+     "text": "We sell data protection compliance software to small businesses.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We use AI to classify documents and flag missing compliance records.",
+     "fact_ids": [
+      "F4"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our customers are located in France and Belgium.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What traction do you have so far?",
+   "status": "pending",
+   "text": "Our monthly recurring revenue is 38,000 EUR from 210 customers. All our customers are located in France and Belgium. We raised 1.2 million EUR in a seed round in 2025.",
+   "sentences": [
+    {
+     "text": "Our monthly recurring revenue is 38,000 EUR from 210 customers.",
+     "fact_ids": [
+      "F2"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "All our customers are located in France and Belgium.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We raised 1.2 million EUR in a seed round in 2025.",
+     "fact_ids": [
+      "F6"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Who is on your team?",
+   "status": "pending",
+   "text": "Julien Petit is our co-founder and CTO. We have 9 people on our team.",
+   "sentences": [
+    {
+     "text": "Julien Petit is our co-founder and CTO.",
+     "fact_ids": [
+      "F3"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have 9 people on our team.",
+     "fact_ids": [
+      "F13"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Why is this program a good fit for your company?",
+   "status": "pending",
+   "text": "[MISSING: details about the program and how it fits Lumen Compliance]",
+   "sentences": [
+    {
+     "text": "[MISSING: details about the program and how it fits Lumen Compliance]",
+     "fact_ids": [],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  }
+ ],
+ "ablation": [
+  {
+   "requirement_id": "R12",
+   "before": "not_met",
+   "removed": [
+    "F9"
+   ],
+   "after": "unknown",
+   "after_cites": []
+  },
+  {
+   "requirement_id": "R15",
+   "before": "met",
+   "removed": [
+    "F1"
+   ],
+   "after": "unknown",
+   "after_cites": []
+  }
+ ],
+ "matcher": 1,
+ "match_warnings": []
+}

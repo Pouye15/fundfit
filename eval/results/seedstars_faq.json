@@ -1,0 +1,116 @@
+{
+ "call": "seedstars_faq",
+ "url": "https://www.seedstarsworld.com/faqs/",
+ "date": "2026-12-12",
+ "call_sha": "9d949e2c91fd8968",
+ "characters": 2036,
+ "seconds": 39.2,
+ "usage": {
+  "calls": 2,
+  "errors": 0,
+  "prompt_tokens": 1975,
+  "completion_tokens": 5463,
+  "model_seconds": 37.4,
+  "answered_by": [
+   "groq:openai/gpt-oss-120b",
+   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+  ]
+ },
+ "extraction": {
+  "requirements": [
+   {
+    "id": "R1",
+    "kind": "eligibility",
+    "text": "Must have a scalable tech product and have received less than $500,000 of investment",
+    "quote": "must have a scalable, tech-product that has received less than $500,000 of investment",
+    "start": 77,
+    "end": 162,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R2",
+    "kind": "criterion",
+    "text": "Must have received less than USD 500,000 of funding to date",
+    "quote": "Have received less than USD 500,000 of funding to date;",
+    "start": 1170,
+    "end": 1225,
+    "found_by": [
+     "groq:openai/gpt-oss-120b"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R3",
+    "kind": "criterion",
+    "text": "Must be scalable or have potential to become scalable",
+    "quote": "Needs to be scalable or have the potential to reach the scalability.",
+    "start": 1228,
+    "end": 1296,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R4",
+    "kind": "document",
+    "text": "All pitch and application documents must be in English",
+    "quote": "Pitch and application documents must be in English.",
+    "start": 1297,
+    "end": 1348,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R5",
+    "kind": "criterion",
+    "text": "Pitch must be 3 minutes and Q&A 5 minutes",
+    "quote": "You have 3 minutes to pitch your idea in front of the audience and 5 minutes to answer questions from the judging panel.",
+    "start": 1349,
+    "end": 1469,
+    "found_by": [
+     "groq:openai/gpt-oss-120b"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   }
+  ],
+  "rejected": [],
+  "stats": {
+   "groq:openai/gpt-oss-120b": {
+    "proposed": 5,
+    "located": 5,
+    "rejected": 0,
+    "approx": 0
+   },
+   "openrouter:nvidia/nemotron-3.5-super-vl:free": {
+    "proposed": 3,
+    "located": 3,
+    "rejected": 0,
+    "approx": 0
+   }
+  },
+  "warnings": [],
+  "calls": 2,
+  "prompt_tokens": 1975,
+  "completion_tokens": 5463,
+  "cache_hits": 0
+ }
+}

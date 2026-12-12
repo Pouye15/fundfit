@@ -1,0 +1,316 @@
+{
+ "call": "google_startups_africa",
+ "founder": "paris_claire",
+ "date": "2026-12-12",
+ "call_sha": "9192851ffc926015",
+ "seconds": {
+  "match": 4.1,
+  "draft": 63.5
+ },
+ "usage": {
+  "match": {
+   "calls": 1,
+   "errors": 0,
+   "prompt_tokens": 995,
+   "completion_tokens": 3712,
+   "model_seconds": 21.5,
+   "answered_by": [
+    "openrouter:nvidia/nemotron-3.5-super-vl:free"
+   ]
+  },
+  "draft": {
+   "calls": 5,
+   "errors": 0,
+   "prompt_tokens": 2986,
+   "completion_tokens": 2135,
+   "model_seconds": 11.0,
+   "answered_by": [
+    "groq:openai/gpt-oss-120b"
+   ]
+  }
+ },
+ "ablation_usage": {
+  "calls": 2,
+  "errors": 0,
+  "prompt_tokens": 1448,
+  "completion_tokens": 1634,
+  "model_seconds": 11.3,
+  "answered_by": [
+   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+  ]
+ },
+ "verdicts": [
+  {
+   "requirement_id": "R1",
+   "status": "met",
+   "fact_ids": [
+    "F2",
+    "F12"
+   ],
+   "reason": "The startup has 38,000 EUR MRR from 210 customers and is at Series A stage.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R2",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "Facts describe a SaaS product with recurring revenue but do not confirm significant total addressable market or defensible growth model.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R3",
+   "status": "met",
+   "fact_ids": [
+    "F4"
+   ],
+   "reason": "The startup uses AI to classify documents and flag missing compliance records.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R4",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states that the CTO commits to participate in required program sessions.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R7",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states that the founder and team members are available for all program elements.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R8",
+   "status": "met",
+   "fact_ids": [
+    "F4"
+   ],
+   "reason": "The startup uses AI to classify documents and flag missing compliance records.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R9",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact addresses eligibility for Google product credit offerings.",
+   "forced": false
+  }
+ ],
+ "drafts": [
+  {
+   "question": "What does your company do?",
+   "status": "pending",
+   "text": "We sell data protection compliance software to small businesses. We use AI to classify documents and flag missing compliance records. We provide our solution as a software as a service.",
+   "sentences": [
+    {
+     "text": "We sell data protection compliance software to small businesses.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We use AI to classify documents and flag missing compliance records.",
+     "fact_ids": [
+      "F4"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We provide our solution as a software as a service.",
+     "fact_ids": [
+      "F11"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What problem do you solve, and for whom?",
+   "status": "pending",
+   "text": "We solve data protection compliance challenges by using AI to classify documents and flag missing compliance records. We serve small businesses in France and Belgium.",
+   "sentences": [
+    {
+     "text": "We solve data protection compliance challenges by using AI to classify documents and flag missing compliance records.",
+     "fact_ids": [
+      "F1",
+      "F4"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We serve small businesses in France and Belgium.",
+     "fact_ids": [
+      "F1",
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What traction do you have so far?",
+   "status": "pending",
+   "text": "We have a monthly recurring revenue of 38,000 EUR from 210 customers. We serve customers located in France and Belgium. We raised 1.2 million EUR in a seed round in 2025.",
+   "sentences": [
+    {
+     "text": "We have a monthly recurring revenue of 38,000 EUR from 210 customers.",
+     "fact_ids": [
+      "F2"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We serve customers located in France and Belgium.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We raised 1.2 million EUR in a seed round in 2025.",
+     "fact_ids": [
+      "F6"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Who is on your team?",
+   "status": "pending",
+   "text": "We have a team of nine people. Julien Petit is our co‑founder and CTO.",
+   "sentences": [
+    {
+     "text": "We have a team of nine people.",
+     "fact_ids": [
+      "F13"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Julien Petit is our co‑founder and CTO.",
+     "fact_ids": [
+      "F3"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Why is this program a good fit for your company?",
+   "status": "pending",
+   "text": "We sell data protection compliance software to small businesses, so a program focused on compliance aligns with our core offering. We use AI to classify documents and flag missing compliance records, making a program that leverages AI a natural extension of our technology. Our customers are located in France and Belgium, so a program targeting European markets fits our geographic focus. We are a SaaS company in the Series A stage with a team of nine people, which matches the typical profile of participants for this program. Being based in France and registered as a SAS in Paris aligns with the program’s emphasis on French companies.",
+   "sentences": [
+    {
+     "text": "We sell data protection compliance software to small businesses, so a program focused on compliance aligns with our core offering.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We use AI to classify documents and flag missing compliance records, making a program that leverages AI a natural extension of our technology.",
+     "fact_ids": [
+      "F4"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our customers are located in France and Belgium, so a program targeting European markets fits our geographic focus.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": true,
+     "issues": [
+      "name 'european' is not in the cited facts"
+     ],
+     "edited": false
+    },
+    {
+     "text": "We are a SaaS company in the Series A stage with a team of nine people, which matches the typical profile of participants for this program.",
+     "fact_ids": [
+      "F11",
+      "F12",
+      "F13"
+     ],
+     "unsupported": true,
+     "issues": [
+      "name 'saas' is not in the cited facts"
+     ],
+     "edited": false
+    },
+    {
+     "text": "Being based in France and registered as a SAS in Paris aligns with the program’s emphasis on French companies.",
+     "fact_ids": [
+      "F8",
+      "F9"
+     ],
+     "unsupported": true,
+     "issues": [
+      "name 'french' is not in the cited facts"
+     ],
+     "edited": false
+    }
+   ],
+   "flags": [
+    "Sentence 3: name 'european' is not in the cited facts",
+    "Sentence 4: name 'saas' is not in the cited facts",
+    "Sentence 5: name 'french' is not in the cited facts"
+   ]
+  }
+ ],
+ "warnings": [],
+ "ablation": [
+  {
+   "requirement_id": "R3",
+   "before": "met",
+   "removed": [
+    "F4"
+   ],
+   "after": "unknown",
+   "after_cites": []
+  },
+  {
+   "requirement_id": "R8",
+   "before": "met",
+   "removed": [
+    "F4"
+   ],
+   "after": "unknown",
+   "after_cites": []
+  }
+ ],
+ "match_warnings": [],
+ "matcher": 2,
+ "rematch_seconds": 21.5
+}

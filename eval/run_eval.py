@@ -41,6 +41,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "eval" / "results"
 REVIEW = ROOT / "eval" / "review" / "draft_sentences.csv"
 ABLATIONS_PER_CASE = 2  # each one costs a model call
+MATCHER_VERSION = 2  # 1: the matcher saw only the quote; 2: quote and meaning
 REVIEW_FIELDS = [
     "call", "founder", "question", "sentence", "cited_facts", "flagged", "human_supported",
 ]  # fmt: skip
@@ -152,44 +153,76 @@ def run_case(call: str, founder: str, extraction: dict, deps, trace: Trace) -> d
         "founder": founder,
         "date": f"{datetime.now(UTC):%Y-%m-%d}",
         "call_sha": extraction["call_sha"],
+        "matcher": MATCHER_VERSION,
         "seconds": {"match": round(t1 - t0, 1), "draft": round(t2 - t1, 1)},
         "usage": {"match": match_usage, "draft": draft_usage},
         "ablation_usage": usage_since(trace, mark),
         "verdicts": [v.model_dump() for v in matched.verdicts],
         "drafts": [d.model_dump() for d in drafts],
-        "warnings": matched.warnings + drafted.warnings,
+        "match_warnings": matched.warnings,
+        "draft_warnings": drafted.warnings,
         "ablation": removed,
     }
+    store_case(data, extraction, profile, trace)
+    return data
+
+
+def store_case(data: dict, extraction: dict, profile: FounderProfile, trace: Trace) -> None:
+    """Keep the measured case, and the same thing as a sample-mode example."""
+    call, founder = data["call"], data["founder"]
     write(RESULTS / f"{call}__{founder}.json", data)
     ex = extraction["extraction"]
-    models = sorted(
-        {m for u in (extraction["usage"], match_usage, draft_usage) for m in u["answered_by"]}
-    )
+    usages = (extraction["usage"], data["usage"]["match"], data["usage"]["draft"])
     save_precomputed(
         call,
         founder,
         {
             "call_name": call,
-            "call_url": url,
+            "call_url": extraction["url"],
             "profile": profile.model_dump(),
             "questions": DEFAULT_QUESTIONS,
             "requirements": ex["requirements"],
             "rejected": ex["rejected"],
             "extraction": {k: v for k, v in ex.items() if k not in ("requirements", "rejected")},
             "verdicts": data["verdicts"],
-            "match_warnings": matched.warnings,
+            "match_warnings": data["match_warnings"],
             "drafts": data["drafts"],
-            "draft_warnings": drafted.warnings,
+            "draft_warnings": data.get("draft_warnings", []),
         },
-        models=models,
+        models=sorted({m for u in usages for m in u["answered_by"]}),
         usage=trace.summary(),
         generated=data["date"],
     )
+
+
+def rematch_case(case: dict, extraction: dict, deps, trace: Trace) -> dict:
+    """Matching and the missing-fact test again; requirements and drafts stay as measured."""
+    profile = load_founder(case["founder"])
+    requirements = [Requirement.model_validate(r) for r in extraction["extraction"]["requirements"]]
+    mark, t0 = len(trace.events), time.perf_counter()
+    matched = match_requirements(requirements, profile, deps.matcher)
+    seconds, usage = round(time.perf_counter() - t0, 1), usage_since(trace, mark)
+    require_complete(matched.warnings)
+    mark = len(trace.events)
+    removed = ablation(requirements, matched.verdicts, profile, deps.matcher)
+    data = {
+        **case,
+        "date": f"{datetime.now(UTC):%Y-%m-%d}",
+        "matcher": MATCHER_VERSION,
+        "rematch_seconds": seconds,  # "seconds" keeps the times of the first full run
+        "usage": {**case["usage"], "match": usage},
+        "ablation_usage": usage_since(trace, mark),
+        "verdicts": [v.model_dump() for v in matched.verdicts],
+        "match_warnings": matched.warnings,
+        "ablation": removed,
+    }
+    store_case(data, extraction, profile, trace)
     return data
 
 
-def update_review_sheet(cases: list[dict], path: Path = REVIEW) -> None:
+def update_review_sheet(cases: list[dict], path: Path | None = None) -> None:
     """Rewrite the sheet, keeping what a person already wrote for unchanged sentences."""
+    path = path or REVIEW
     judged = {}
     if path.exists():
         with path.open(encoding="utf-8", newline="") as fh:
@@ -225,6 +258,9 @@ def update_review_sheet(cases: list[dict], path: Path = REVIEW) -> None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Run the evaluation with real models.")
     ap.add_argument("--force", action="append", default=[], help="call name to run again")
+    ap.add_argument(
+        "--rematch", action="store_true", help="redo matching only, on the stored requirements"
+    )
     args = ap.parse_args(argv)
     env = dict(os.environ, FUNDFIT_CACHE="off", FUNDFIT_MAX_CALLS="400")
     trace = Trace(ROOT / "traces" / f"eval-{datetime.now(UTC):%Y%m%d-%H%M%S}.jsonl")
@@ -249,7 +285,16 @@ def main(argv: list[str] | None = None) -> int:
         )
         for founder in list_founders():
             case = read(RESULTS / f"{call}__{founder}.json")
-            if not fresh or not case or case["call_sha"] != sha(text):
+            current = bool(case) and fresh and case["call_sha"] == sha(text)
+            if current and (args.rematch or case.get("matcher") != MATCHER_VERSION):
+                try:
+                    case = rematch_case(case, stored, deps, trace)
+                except Incomplete as exc:
+                    print(f"  {founder}: INCOMPLETE, previous result kept ({exc})", flush=True)
+                    missing.append(f"{call} x {founder}")
+                    cases.append(case)
+                    continue
+            elif not current:
                 try:
                     case = run_case(call, founder, stored, deps, trace)
                 except Incomplete as exc:

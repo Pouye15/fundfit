@@ -1,0 +1,547 @@
+{
+ "call": "villgro_eye_health",
+ "founder": "dakar_amina",
+ "date": "2026-12-12",
+ "call_sha": "71331da35ef98210",
+ "seconds": {
+  "match": 64.8,
+  "draft": 58.9
+ },
+ "usage": {
+  "match": {
+   "calls": 5,
+   "errors": 0,
+   "prompt_tokens": 4123,
+   "completion_tokens": 5346,
+   "model_seconds": 14.6,
+   "answered_by": [
+    "groq:openai/gpt-oss-120b"
+   ]
+  },
+  "draft": {
+   "calls": 5,
+   "errors": 0,
+   "prompt_tokens": 3126,
+   "completion_tokens": 2233,
+   "model_seconds": 6.3,
+   "answered_by": [
+    "groq:openai/gpt-oss-120b"
+   ]
+  }
+ },
+ "ablation_usage": {
+  "calls": 2,
+  "errors": 0,
+  "prompt_tokens": 1413,
+  "completion_tokens": 576,
+  "model_seconds": 2.0,
+  "answered_by": [
+   "groq:openai/gpt-oss-120b"
+  ]
+ },
+ "verdicts": [
+  {
+   "requirement_id": "R19",
+   "status": "not_met",
+   "fact_ids": [
+    "F12"
+   ],
+   "reason": "Sector is Fintech, not biotech",
+   "forced": false
+  },
+  {
+   "requirement_id": "R20",
+   "status": "not_met",
+   "fact_ids": [
+    "F12"
+   ],
+   "reason": "Fintech sector not among disallowed categories",
+   "forced": false
+  },
+  {
+   "requirement_id": "R21",
+   "status": "not_met",
+   "fact_ids": [
+    "F3"
+   ],
+   "reason": "Has monthly revenue",
+   "forced": false
+  },
+  {
+   "requirement_id": "R22",
+   "status": "not_met",
+   "fact_ids": [
+    "F2"
+   ],
+   "reason": "Has paying merchants, not a prototype",
+   "forced": false
+  },
+  {
+   "requirement_id": "R23",
+   "status": "not_met",
+   "fact_ids": [
+    "F2"
+   ],
+   "reason": "Generates revenue, not donor-dependent",
+   "forced": false
+  },
+  {
+   "requirement_id": "R24",
+   "status": "met",
+   "fact_ids": [
+    "F12"
+   ],
+   "reason": "Fintech solution unrelated to eye care",
+   "forced": false
+  },
+  {
+   "requirement_id": "R25",
+   "status": "not_met",
+   "fact_ids": [
+    "F9"
+   ],
+   "reason": "Company registered in Senegal, a Sub-Saharan African country",
+   "forced": false
+  },
+  {
+   "requirement_id": "R26",
+   "status": "met",
+   "fact_ids": [
+    "F10"
+   ],
+   "reason": "Legal status is SARL, not a non-profit, consultancy, intermediary or consortium.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R27",
+   "status": "met",
+   "fact_ids": [
+    "F10"
+   ],
+   "reason": "Company is a registered SARL legal entity.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R2",
+   "status": "met",
+   "fact_ids": [
+    "F9",
+    "F10"
+   ],
+   "reason": "Registered in Senegal (F9,F10)",
+   "forced": false
+  },
+  {
+   "requirement_id": "R3",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No residence info for founders",
+   "forced": false
+  },
+  {
+   "requirement_id": "R4",
+   "status": "not_met",
+   "fact_ids": [
+    "F1"
+   ],
+   "reason": "Company provides fintech payments, not eye-health",
+   "forced": false
+  },
+  {
+   "requirement_id": "R5",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "Partnerships not mentioned",
+   "forced": false
+  },
+  {
+   "requirement_id": "R6",
+   "status": "met",
+   "fact_ids": [
+    "F7"
+   ],
+   "reason": "Plans to expand to Ivory Coast and Ghana",
+   "forced": false
+  },
+  {
+   "requirement_id": "R7",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No info on responsible innovation or data protection",
+   "forced": false
+  },
+  {
+   "requirement_id": "R8",
+   "status": "not_met",
+   "fact_ids": [
+    "F1"
+   ],
+   "reason": "No evidence of eye-health impact",
+   "forced": false
+  },
+  {
+   "requirement_id": "R9",
+   "status": "not_met",
+   "fact_ids": [
+    "F1"
+   ],
+   "reason": "Product is fintech, not eye-health",
+   "forced": false
+  },
+  {
+   "requirement_id": "R10",
+   "status": "met",
+   "fact_ids": [
+    "F2",
+    "F3"
+   ],
+   "reason": "350 paying merchants and monthly revenue show adoption",
+   "forced": false
+  },
+  {
+   "requirement_id": "R11",
+   "status": "met",
+   "fact_ids": [
+    "F7"
+   ],
+   "reason": "plan to expand to Ivory Coast and Ghana",
+   "forced": false
+  },
+  {
+   "requirement_id": "R12",
+   "status": "met",
+   "fact_ids": [
+    "F4",
+    "F6",
+    "F14"
+   ],
+   "reason": "CTO full-time, experienced CEO, team of 5",
+   "forced": false
+  },
+  {
+   "requirement_id": "R13",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "no information on ability to absorb catalytic capital",
+   "forced": false
+  },
+  {
+   "requirement_id": "R14",
+   "status": "not_met",
+   "fact_ids": [
+    "F12"
+   ],
+   "reason": "sector is fintech, not eye health",
+   "forced": false
+  },
+  {
+   "requirement_id": "R15",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "no fact about a pitch deck",
+   "forced": false
+  },
+  {
+   "requirement_id": "R16",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "no fact about a video demo",
+   "forced": false
+  },
+  {
+   "requirement_id": "R17",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "no fact about completed application form",
+   "forced": false
+  },
+  {
+   "requirement_id": "R18",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R28",
+   "status": "met",
+   "fact_ids": [
+    "F1",
+    "F5"
+   ],
+   "reason": "Solution is a mobile payments app using machine learning, showing technology is central.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R30",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No information provided about a video demo.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R31",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No information about additional documents.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R32",
+   "status": "not_met",
+   "fact_ids": [
+    "F12"
+   ],
+   "reason": "Sector is fintech, not eye care.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R33",
+   "status": "met",
+   "fact_ids": [
+    "F2",
+    "F3"
+   ],
+   "reason": "Has 350 paying merchants and monthly revenue.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R34",
+   "status": "met",
+   "fact_ids": [
+    "F7"
+   ],
+   "reason": "Plans expansion to Ivory Coast and Ghana within 18 months.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R35",
+   "status": "met",
+   "fact_ids": [
+    "F4",
+    "F6"
+   ],
+   "reason": "CEO has 4 years banking experience and CTO works full time",
+   "forced": false
+  },
+  {
+   "requirement_id": "R36",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No health-related information provided",
+   "forced": false
+  }
+ ],
+ "drafts": [
+  {
+   "question": "What does your company do?",
+   "status": "pending",
+   "text": "We operate a mobile payments app for market traders in Dakar. We use machine learning to detect fraudulent transactions.",
+   "sentences": [
+    {
+     "text": "We operate a mobile payments app for market traders in Dakar.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We use machine learning to detect fraudulent transactions.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What problem do you solve, and for whom?",
+   "status": "pending",
+   "text": "We provide a mobile payments app that enables market traders in Dakar to accept digital payments. We address the problem of fraudulent transactions by using machine learning to detect them.",
+   "sentences": [
+    {
+     "text": "We provide a mobile payments app that enables market traders in Dakar to accept digital payments.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We address the problem of fraudulent transactions by using machine learning to detect them.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What traction do you have so far?",
+   "status": "pending",
+   "text": "We have 350 paying merchants who pay a monthly subscription. We generate a monthly revenue of 2,600,000 XOF. We have been operating for 20 months. We have a team of 5 people.",
+   "sentences": [
+    {
+     "text": "We have 350 paying merchants who pay a monthly subscription.",
+     "fact_ids": [
+      "F2"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We generate a monthly revenue of 2,600,000 XOF.",
+     "fact_ids": [
+      "F3"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have been operating for 20 months.",
+     "fact_ids": [
+      "F11"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have a team of 5 people.",
+     "fact_ids": [
+      "F14"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Who is on your team?",
+   "status": "pending",
+   "text": "Our team includes Moussa Ndiaye, our co‑founder and CTO, who works full time on the product. Our team also includes Amina Diallo, our CEO, who previously worked for 4 years in a retail bank. Our team currently has 5 people.",
+   "sentences": [
+    {
+     "text": "Our team includes Moussa Ndiaye, our co‑founder and CTO, who works full time on the product.",
+     "fact_ids": [
+      "F4"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our team also includes Amina Diallo, our CEO, who previously worked for 4 years in a retail bank.",
+     "fact_ids": [
+      "F6"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our team currently has 5 people.",
+     "fact_ids": [
+      "F14"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Why is this program a good fit for your company?",
+   "status": "pending",
+   "text": "We operate Teranga Pay, a mobile payments app for market traders in Dakar. We have 350 paying merchants who pay a monthly subscription and generate monthly revenue of 2,600,000 XOF. We use machine learning to detect fraudulent transactions, which strengthens our product offering. We plan to expand to Ivory Coast and Ghana within 18 months and have not received any grant or outside investment, so this program aligns with our need for support. We are a seed-stage fintech with a team of 5 people, making us a suitable candidate for the program.",
+   "sentences": [
+    {
+     "text": "We operate Teranga Pay, a mobile payments app for market traders in Dakar.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have 350 paying merchants who pay a monthly subscription and generate monthly revenue of 2,600,000 XOF.",
+     "fact_ids": [
+      "F2",
+      "F3"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We use machine learning to detect fraudulent transactions, which strengthens our product offering.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We plan to expand to Ivory Coast and Ghana within 18 months and have not received any grant or outside investment, so this program aligns with our need for support.",
+     "fact_ids": [
+      "F7",
+      "F8"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We are a seed-stage fintech with a team of 5 people, making us a suitable candidate for the program.",
+     "fact_ids": [
+      "F13",
+      "F14",
+      "F12"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  }
+ ],
+ "ablation": [
+  {
+   "requirement_id": "R11",
+   "before": "met",
+   "removed": [
+    "F7"
+   ],
+   "after": "unknown",
+   "after_cites": []
+  },
+  {
+   "requirement_id": "R14",
+   "before": "not_met",
+   "removed": [
+    "F12"
+   ],
+   "after": "unknown",
+   "after_cites": []
+  }
+ ],
+ "matcher": 1,
+ "match_warnings": []
+}

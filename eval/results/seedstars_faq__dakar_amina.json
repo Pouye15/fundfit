@@ -1,0 +1,311 @@
+{
+ "call": "seedstars_faq",
+ "founder": "dakar_amina",
+ "date": "2026-12-12",
+ "call_sha": "9d949e2c91fd8968",
+ "seconds": {
+  "match": 14.9,
+  "draft": 59.5
+ },
+ "usage": {
+  "match": {
+   "calls": 1,
+   "errors": 0,
+   "prompt_tokens": 931,
+   "completion_tokens": 2601,
+   "model_seconds": 14.7,
+   "answered_by": [
+    "openrouter:nvidia/nemotron-3.5-super-vl:free"
+   ]
+  },
+  "draft": {
+   "calls": 5,
+   "errors": 0,
+   "prompt_tokens": 3126,
+   "completion_tokens": 2169,
+   "model_seconds": 4.8,
+   "answered_by": [
+    "groq:openai/gpt-oss-120b"
+   ]
+  }
+ },
+ "ablation_usage": {
+  "calls": 2,
+  "errors": 0,
+  "prompt_tokens": 1483,
+  "completion_tokens": 1749,
+  "model_seconds": 17.0,
+  "answered_by": [
+   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+  ]
+ },
+ "verdicts": [
+  {
+   "requirement_id": "R1",
+   "status": "met",
+   "fact_ids": [
+    "F1",
+    "F7",
+    "F8"
+   ],
+   "reason": "F1 describes a mobile payments app, F7 shows expansion plans to other countries, and F8 states no investment has been received.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R2",
+   "status": "met",
+   "fact_ids": [
+    "F8"
+   ],
+   "reason": "F8 states no grant or outside investment has been received, which is less than USD 500,000.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R3",
+   "status": "met",
+   "fact_ids": [
+    "F7"
+   ],
+   "reason": "F7 states plans to expand to Ivory Coast and Ghana, showing potential to scale.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R4",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states the language of the pitch or application documents.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R5",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states the pitch duration or Q&A duration.",
+   "forced": false
+  }
+ ],
+ "drafts": [
+  {
+   "question": "What does your company do?",
+   "status": "pending",
+   "text": "We operate a mobile payments app for market traders in Dakar. We use machine learning to detect fraudulent transactions.",
+   "sentences": [
+    {
+     "text": "We operate a mobile payments app for market traders in Dakar.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We use machine learning to detect fraudulent transactions.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What problem do you solve, and for whom?",
+   "status": "pending",
+   "text": "We provide a mobile payments app that enables market traders in Dakar to accept digital payments. We address the problem of fraudulent transactions by using machine learning to detect them.",
+   "sentences": [
+    {
+     "text": "We provide a mobile payments app that enables market traders in Dakar to accept digital payments.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We address the problem of fraudulent transactions by using machine learning to detect them.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What traction do you have so far?",
+   "status": "pending",
+   "text": "We have 350 paying merchants who pay a monthly subscription. Our monthly revenue is 2,600,000 XOF. We have been operating for 20 months. Our team consists of 5 people. We have not received any grant or outside investment so far.",
+   "sentences": [
+    {
+     "text": "We have 350 paying merchants who pay a monthly subscription.",
+     "fact_ids": [
+      "F2"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our monthly revenue is 2,600,000 XOF.",
+     "fact_ids": [
+      "F3"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have been operating for 20 months.",
+     "fact_ids": [
+      "F11"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our team consists of 5 people.",
+     "fact_ids": [
+      "F14"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have not received any grant or outside investment so far.",
+     "fact_ids": [
+      "F8"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Who is on your team?",
+   "status": "pending",
+   "text": "We have Amina Diallo as CEO. We have Moussa Ndiaye as co‑founder and CTO. We have a team of five people.",
+   "sentences": [
+    {
+     "text": "We have Amina Diallo as CEO.",
+     "fact_ids": [
+      "F6"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have Moussa Ndiaye as co‑founder and CTO.",
+     "fact_ids": [
+      "F4"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have a team of five people.",
+     "fact_ids": [
+      "F14"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Why is this program a good fit for your company?",
+   "status": "pending",
+   "text": "We are a seed‑stage fintech with a mobile payments app serving market traders in Dakar. We already have 350 paying merchants and generate monthly revenue of 2,600,000 XOF, showing traction. Our team includes a full‑time CTO who leads product development and a CEO with four years of retail banking experience, giving us strong technical and industry leadership. We use machine learning to detect fraudulent transactions, aligning with program focus on advanced technology. We plan to expand to Ivory Coast and Ghana within 18 months and have not received any grant or outside investment, so the program’s support would directly enable our growth.",
+   "sentences": [
+    {
+     "text": "We are a seed‑stage fintech with a mobile payments app serving market traders in Dakar.",
+     "fact_ids": [
+      "F1",
+      "F12",
+      "F13"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We already have 350 paying merchants and generate monthly revenue of 2,600,000 XOF, showing traction.",
+     "fact_ids": [
+      "F2",
+      "F3"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our team includes a full‑time CTO who leads product development and a CEO with four years of retail banking experience, giving us strong technical and industry leadership.",
+     "fact_ids": [
+      "F4",
+      "F6"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We use machine learning to detect fraudulent transactions, aligning with program focus on advanced technology.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We plan to expand to Ivory Coast and Ghana within 18 months and have not received any grant or outside investment, so the program’s support would directly enable our growth.",
+     "fact_ids": [
+      "F7",
+      "F8"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  }
+ ],
+ "warnings": [],
+ "ablation": [
+  {
+   "requirement_id": "R2",
+   "before": "met",
+   "removed": [
+    "F8"
+   ],
+   "after": "unknown",
+   "after_cites": []
+  },
+  {
+   "requirement_id": "R3",
+   "before": "met",
+   "removed": [
+    "F7"
+   ],
+   "after": "unknown",
+   "after_cites": []
+  }
+ ],
+ "match_warnings": [],
+ "matcher": 2,
+ "rematch_seconds": 14.7
+}

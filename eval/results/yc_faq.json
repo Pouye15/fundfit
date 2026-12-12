@@ -1,0 +1,333 @@
+{
+ "call": "yc_faq",
+ "url": "https://www.ycombinator.com/faq",
+ "date": "2026-12-12",
+ "call_sha": "3b5a8cb6b0e44220",
+ "characters": 13612,
+ "seconds": 162.6,
+ "usage": {
+  "calls": 4,
+  "errors": 0,
+  "prompt_tokens": 7976,
+  "completion_tokens": 18677,
+  "model_seconds": 103.8,
+  "answered_by": [
+   "groq:openai/gpt-oss-120b",
+   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+  ]
+ },
+ "extraction": {
+  "requirements": [
+   {
+    "id": "R1",
+    "kind": "knockout",
+    "text": "Applicants must attend the batch in-person in San Francisco",
+    "quote": "The batch takes place in-person in San Francisco.",
+    "start": 116,
+    "end": 165,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R2",
+    "kind": "eligibility",
+    "text": "Any startup worldwide may apply",
+    "quote": "We have an application process that's open to any startup, anywhere in the world.",
+    "start": 503,
+    "end": 584,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R3",
+    "kind": "document",
+    "text": "Applicants must submit an online application",
+    "quote": "Apply online for our next funding cycle.",
+    "start": 645,
+    "end": 685,
+    "found_by": [
+     "groq:openai/gpt-oss-120b"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R4",
+    "kind": "document",
+    "text": "Applicants who are actively fundraising must state that on the application.",
+    "quote": "Apply now and tell us on the application that you're actively fundraising.",
+    "start": 2343,
+    "end": 2417,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R5",
+    "kind": "eligibility",
+    "text": "Startups from any sector are accepted",
+    "quote": "No, we'll consider startups in any field.",
+    "start": 4556,
+    "end": 4597,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R6",
+    "kind": "eligibility",
+    "text": "Solo founders are allowed to apply",
+    "quote": "Yes. We regularly accept solo founders.",
+    "start": 4803,
+    "end": 4842,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R7",
+    "kind": "eligibility",
+    "text": "Founding team must have the skills to build the product themselves",
+    "quote": "It's important for the founding team to have the skills to build their product themselves, rather than outsourcing it to someone else.",
+    "start": 5194,
+    "end": 5328,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R8",
+    "kind": "eligibility",
+    "text": "Full-time students and employees may apply.",
+    "quote": "You can certainly apply when you are a full-time student or employee",
+    "start": 5487,
+    "end": 5555,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R9",
+    "kind": "knockout",
+    "text": "Founders must commit to work full-time on their company during the batch",
+    "quote": "we expect the founders to commit to working full-time on their company during the batch and afterwards if accepted.",
+    "start": 5561,
+    "end": 5676,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R10",
+    "kind": "knockout",
+    "text": "Applicants may submit only one application per batch",
+    "quote": "We ask applicants to only submit one application per batch.",
+    "start": 6967,
+    "end": 7026,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R11",
+    "kind": "criterion",
+    "text": "Founders who have done another accelerator may be expected to have reached a higher level of progress.",
+    "quote": "if you've done another accelerator already, we may expect that you've reached a higher level of progress.",
+    "start": 7339,
+    "end": 7444,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": true
+   },
+   {
+    "id": "R12",
+    "kind": "knockout",
+    "text": "Companies incorporated outside the US, Canada, Singapore or Cayman Islands must create a parent company in one of those jurisdictions to participate",
+    "quote": "If your company is already incorporated somewhere other than the United States, Canada, Singapore or the Cayman Islands, in order to participate in YC you will need to create a parent company that is in one of those jurisdictions.",
+    "start": 8009,
+    "end": 8239,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R13",
+    "kind": "deadline",
+    "text": "Applicants who are ready to do YC should apply now instead of waiting for the next batch.",
+    "quote": "If you're ready to do YC, you should just apply now.",
+    "start": 9786,
+    "end": 9838,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": true
+   },
+   {
+    "id": "R14",
+    "kind": "deadline",
+    "text": "Late applicants should submit their application as soon as possible.",
+    "quote": "Just get it in as soon as possible.",
+    "start": 10502,
+    "end": 10537,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": true
+   },
+   {
+    "id": "R15",
+    "kind": "criterion",
+    "text": "Applicants should submit only one idea per application",
+    "quote": "We don't recommend it. You should pick your favorite idea and apply with that one.",
+    "start": 10625,
+    "end": 10707,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": true
+   },
+   {
+    "id": "R16",
+    "kind": "knockout",
+    "text": "Only the founder who created the application can access it",
+    "quote": "Only the founder who created the application has access to it.",
+    "start": 10974,
+    "end": 11036,
+    "found_by": [
+     "groq:openai/gpt-oss-120b"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R17",
+    "kind": "knockout",
+    "text": "Applications cannot be edited after submission",
+    "quote": "Your application enters our review process once you submit it, so we don't allow continuous editing.",
+    "start": 11887,
+    "end": 11987,
+    "found_by": [
+     "groq:openai/gpt-oss-120b"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R18",
+    "kind": "criterion",
+    "text": "Applicants must submit a new application for each batch",
+    "quote": "you'll need to fill out a new one every time you apply.",
+    "start": 12855,
+    "end": 12910,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R19",
+    "kind": "eligibility",
+    "text": "Non-US applicants do not need to incorporate in the US or obtain visas or business licenses to apply.",
+    "quote": "No need to do any of that.",
+    "start": 13043,
+    "end": 13069,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R20",
+    "kind": "document",
+    "text": "A Paxel builder report is optional and not required to apply.",
+    "quote": "No — it's completely optional.",
+    "start": 13186,
+    "end": 13216,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": true
+   }
+  ],
+  "rejected": [],
+  "stats": {
+   "groq:openai/gpt-oss-120b": {
+    "proposed": 13,
+    "located": 13,
+    "rejected": 0,
+    "approx": 0
+   },
+   "openrouter:nvidia/nemotron-3.5-super-vl:free": {
+    "proposed": 17,
+    "located": 17,
+    "rejected": 0,
+    "approx": 0
+   }
+  },
+  "warnings": [],
+  "calls": 4,
+  "prompt_tokens": 7976,
+  "completion_tokens": 18677,
+  "cache_hits": 0
+ }
+}

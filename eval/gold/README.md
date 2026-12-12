@@ -22,6 +22,13 @@ with it. One form per call: `eval/gold/<call>.yaml`. Call texts are in `samples/
 
 Run `make gold-check` after filling. It checks that every quote exists in the call text.
 
+## What counts as a requirement
+
+A condition to apply or to be selected, a document to submit with the application, a criterion
+used to select, or a date. **Not** a requirement: a step that only concerns people already
+selected, a sentence that says something is allowed or optional, or a description of the
+programme. If FundFit lists such items, they are counted as "extra items".
+
 ## Rules
 
 - One requirement per line or sentence. Copy the words exactly.

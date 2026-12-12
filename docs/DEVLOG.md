@@ -3,35 +3,31 @@
 Neutral running notes: state, next steps, decisions, measurements, how to resume, open questions.
 Updated at every commit.
 
-## State (2026-12-12, milestone M3)
+## State (2026-12-12, milestone M4 in progress)
 
 Done:
-- M0: skeleton, pinned dependencies, make targets, provider check.
-- M1: schemas, citations, provider layer (adapters, rate limiter, cache, repair loop, fallback),
-  dual-model extraction with merge and rejected list.
-- M2: `match.py`, `draft.py`, `checks.py`, `trace.py`, `export.py`, `graph.py` (two human
-  checkpoints), `sample_mode.py`, `wiring.py`, three fictional founders, precomputed results for
-  the sample call. 188 tests, all offline.
+- M0 to M3 (pipeline, two checkpoints, wizard, Docker) and a dark dashboard restyle.
+- Call texts are cleaned (navigation and repeated lines removed). Five calls stored:
+  Google for Startups Africa, Tony Elumelu Foundation, Villgro Eye Health, YC FAQ, Seedstars FAQ
+  (short, stands in for Orange Corners whose pages have few criteria).
+- M4: gold forms (`eval/gold/`, empty, to be filled by people), runner (`eval/run_eval.py`),
+  report (`eval/REPORT.md`), Streamlit Cloud and Render files (`docs/DEPLOY.md`, not deployed).
+- Full run: 5 calls x 3 fictional founders, 167 model calls, 283,483 tokens.
 
-- M3: soft flag on requirements ("Preference, not a knockout" in the UI); deadlines are shown as
-  informative and are not compared with facts; `ingest.py` (text, PDF, public URL with address
-  checks) and `scripts/fetch_call(s).py`; Streamlit wizard in `app.py` (6 steps, two checkpoints,
-  highlighted quotes, Trace tab, sample mode, optional own key); `Dockerfile` (hosted mode,
-  non-root), `docker-compose.yml`, `.streamlit/config.toml`. 230 tests, all offline.
-
-The UI was tested headlessly (Streamlit `AppTest`: sample flow through both checkpoints, empty
-decisions refused, no-key message) and the container was built and answered on its health URL.
-It has NOT been looked at in a real browser by me, so layout and colours are unchecked.
-
-Not started: gold lists, runner, REPORT.md, deployment files (M4).
+Not done: gold lists and timings (people), judging draft sentences (people), re-run of the
+matching after the exclusion fix (free daily quota exhausted), deployment (owner), optional
+MCP server.
 
 ## Next steps
 
-1. Store the 5 public calls: TEF and Orange Corners texts are pasted by the owner
-   (`scripts/fetch_call.py NAME URL --text-file FILE`); two more pages are proposed in
-   `samples/calls/sources.yaml` (Villgro Eye Health, YC FAQ) and wait for confirmation.
-2. M4: gold lists, runner, `eval/REPORT.md`, deployment files, final README.
-3. Gemini key still refused by the free tier (see open questions).
+1. When the daily quota is back: `python -m eval.run_eval --rematch && make report`
+   (about 105,000 tokens), then commit. Until then the Villgro sample examples are removed.
+2. Fill the gold forms (suggested order: villgro_eye_health, seedstars_faq, then the others) and
+   the `human_supported` column; then `make gold-check && make report`.
+3. With gold lists in hand, fix over-extraction (FAQ sentences, steps after selection) and
+   measure the effect.
+4. Deploy (owner), then check the hosted app.
+5. Gemini key still refused by the free tier (see open questions).
 
 ## Decisions
 
@@ -225,6 +221,23 @@ What Streamlit could not do (kept as is, or worked around):
 - Screenshots in `docs/screenshots/` are taken with a headless Chromium at 1440 px wide.
   Mobile layout and screen-reader behaviour were not tested.
 
+### Evaluation run and a bug it found (2026-12-12)
+
+Full numbers in `eval/REPORT.md`. Extraction: 170/170 proposed quotes exist in the call text;
+the two models agree on 59/105 requirements (56%). Missing-fact test: 23/29 verdicts became
+`unknown` when the cited facts were removed.
+
+- **Exclusions were read backwards.** The matcher saw only the quote ("pre-revenue concepts"),
+  not that it is an excluded category, and answered "not met" to founders outside the group.
+  Fixed by passing the meaning of each quote (matcher version 2). The fix has a unit test but
+  is **not yet measured** on the call where the bug appeared: the free daily quota ran out.
+- Free limits met: Groq 200,000 tokens per day, OpenRouter a daily request limit on free
+  models. One full evaluation costs more than one day of the first limit.
+- Over-extraction: 35, 36 and 20 requirements on TEF, Villgro and the YC FAQ, several of them
+  not conditions to apply.
+- Time saved: not measured (no human timing yet). Machine time per case: 1 to 5 minutes,
+  mostly waiting for free-tier rate limits.
+
 ## Resume commands
 
 ```bash
@@ -235,6 +248,8 @@ set -a; . ./.env; set +a    # if keys are in a local .env
 make check-providers
 make extract-demo      # live dual-model extraction on the sample call
 make precompute        # recompute samples/precomputed/ with the real pipeline
+make eval              # evaluation run (uses quota; safe to restart) and report
+make gold-check        # check the gold forms filled by people
 ```
 
 ## Open questions

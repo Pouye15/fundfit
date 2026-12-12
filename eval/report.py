@@ -89,6 +89,13 @@ def section_extraction(calls: dict) -> str:
     return table(head, rows) + "\n\n" + summary
 
 
+FIRST_MODEL = "groq:openai/gpt-oss-120b"  # answered every case of the first run
+
+
+def matched_by(case: dict) -> str:
+    return ", ".join(m.split(":")[0] for m in case["usage"]["match"]["answered_by"]) or "none"
+
+
 def section_cases(calls: dict, cases: dict) -> str:
     rows = []
     for (call, founder), case in cases.items():
@@ -100,6 +107,8 @@ def section_cases(calls: dict, cases: dict) -> str:
             [
                 call,
                 founder,
+                matched_by(case),
+                "current" if case.get("matcher") == 2 else "first version (bug below)",
                 statuses["met"],
                 statuses["not_met"],
                 statuses["unknown"],
@@ -113,8 +122,9 @@ def section_cases(calls: dict, cases: dict) -> str:
             ]
         )
     head = [
-        "Call", "Founder", "Met", "Not met", "Unknown", "Forced unknown", "Draft sentences",
-        "Flagged unsupported", "Missing-info gaps", "Match s", "Draft s", "Tokens",
+        "Call", "Founder", "Matched by", "Matcher", "Met", "Not met", "Unknown",
+        "Forced unknown", "Draft sentences", "Flagged unsupported", "Missing-info gaps",
+        "Match s", "Draft s", "Tokens",
     ]  # fmt: skip
     return table(head, rows)
 
@@ -126,9 +136,17 @@ def section_ablation(cases: dict) -> str:
     unknown = sum(t["after"] == "unknown" for t in tests)
     same = sum(t["after"] == t["before"] for t in tests)
     other = len(tests) - unknown - same
+    per_model: dict[str, list] = {}
+    for case in cases.values():
+        per_model.setdefault(matched_by(case), []).extend(case["ablation"])
+    split = "; ".join(
+        f"{m}: {metrics.pct(sum(t['after'] == 'unknown' for t in ts), len(ts))} became unknown"
+        for m, ts in per_model.items()
+        if ts
+    )
     return (
         f"{len(tests)} verdicts tested (at most 2 per case). The facts they cited were removed "
-        "and the question asked again.\n\n"
+        f"and the question asked again. By model: {split}.\n\n"
         + table(
             ["After removing the cited facts", "Count"],
             [
@@ -140,6 +158,68 @@ def section_ablation(cases: dict) -> str:
         + "\n\nA verdict that stays can be right (another fact supports it) or a guess. A person "
         "has to read those to tell which."
     )
+
+
+def section_exclusions(calls: dict, cases: dict, root: Path = ROOT) -> str:
+    """The bug found in the first run, and how far its fix has been measured."""
+    before = _read(root / "before_exclusion_fix.json")
+    if not before:
+        return ""
+    first, old, new = Counter(), Counter(), Counter()
+    pending = other_total = other_changed = 0
+    for (call, founder), case in cases.items():
+        previous = (before["cases"].get(f"{call}__{founder}") or {}).get("verdicts", {})
+        excluded = {
+            r["id"] for r in calls[call]["extraction"]["requirements"] if metrics.is_exclusion(r)
+        }
+        first.update(s for rid, s in previous.items() if rid in excluded)
+        # A fair comparison needs the current matcher AND the model of the first run.
+        comparable = case.get("matcher") == 2 and case["usage"]["match"]["answered_by"] == [
+            FIRST_MODEL
+        ]
+        if not comparable:
+            pending += bool(excluded)
+            continue
+        for v in case["verdicts"]:
+            rid = v["requirement_id"]
+            if rid not in previous:
+                continue
+            if rid in excluded:
+                old[previous[rid]] += 1
+                new[v["status"]] += 1
+            else:
+                other_total += 1
+                other_changed += previous[rid] != v["status"]
+    if not first:
+        return ""
+
+    def counts(label: str, c: Counter) -> list:
+        return [label, c["met"], c["not_met"], c["unknown"]]
+
+    rows = [counts(f"first run, all {sum(first.values())} exclusion verdicts", first)]
+    if old:
+        rows += [counts("first run, re-run cases only", old), counts("after the fix", new)]
+    parts = [
+        "## 4. A bug found by this evaluation: exclusions were read backwards",
+        'A list of excluded applicants quotes bare items such as "pre-revenue concepts". The '
+        "matcher received only the quote, so it answered **not met** to founders who are not "
+        "in the excluded group (for example, a company with monthly revenue). The matcher now "
+        "also receives the meaning of each quote.",
+        table(["Exclusion verdicts", "Met", "Not met", "Unknown"], rows),
+    ]
+    if pending:
+        parts.append(
+            f"**The fix is not measured yet on {pending} case(s) with exclusions**: the free "
+            "daily quota of the first model ran out, or the second model answered instead. "
+            "Cases marked 'first version' in section 2 still have the bug. Run "
+            "`python -m eval.run_eval --rematch`, then `make report`."
+        )
+    if other_total:
+        parts.append(
+            f"On the other requirements, {metrics.pct(other_changed, other_total)} verdicts "
+            "changed between the two runs (fix and run-to-run variation together)."
+        )
+    return "\n\n".join(parts)
 
 
 def section_gold(calls: dict, cases: dict) -> str:
@@ -293,6 +373,11 @@ def section_checker(root: Path = ROOT) -> str:
     )
 
 
+def section_notes(root: Path = ROOT) -> str:
+    path = root / "observations.md"
+    return path.read_text(encoding="utf-8").strip() if path.exists() else ""
+
+
 def build_report(root: Path = ROOT) -> str:
     calls, cases, notes = load_results(root)
     models = sorted({m for d in calls.values() for m in d["extraction"]["stats"]})
@@ -303,6 +388,7 @@ def build_report(root: Path = ROOT) -> str:
         f"- Run dates: {', '.join(dates) or NOT_MEASURED}\n"
         f"- Models that answered during extraction: {', '.join(models) or NOT_MEASURED}\n"
         f"- {len(calls)} calls, {len(cases)} founder x call cases, all founders fictional\n"
+        "- Matching model per case is in section 2. Times are those of the first full run.\n"
         "- Disk cache off. Seconds include waiting for free-tier rate limits.\n"
         "- One run per case: model answers vary from run to run.",
     ]
@@ -312,16 +398,18 @@ def build_report(root: Path = ROOT) -> str:
         "## 1. Extraction and citations", section_extraction(calls),
         "## 2. Verdicts and drafts", section_cases(calls, cases),
         "## 3. Does it say unknown when a fact is missing?", section_ablation(cases),
-        "## 4. Against human gold lists", section_gold(calls, cases),
-        "## 5. Time", section_time(calls, cases),
-        "## 6. Quality of the unsupported-claim check", section_checker(root),
+        section_exclusions(calls, cases, root),
+        "## 5. Against human gold lists", section_gold(calls, cases),
+        "## 6. Time", section_time(calls, cases),
+        "## 7. Quality of the unsupported-claim check", section_checker(root),
+        section_notes(root),
         "## Limits of this evaluation",
         "- Very small sample: a handful of calls, three invented founders.\n"
         "- Calls differ a lot: some are FAQ pages, not dated calls, and some are closed.\n"
         "- Agreement between two models is not accuracy: both can miss the same requirement.\n"
         "- Gold lists come from one person each, so they can be wrong too.",
     ]  # fmt: skip
-    return "\n\n".join(parts) + "\n"
+    return "\n\n".join(p for p in parts if p) + "\n"
 
 
 def main() -> int:

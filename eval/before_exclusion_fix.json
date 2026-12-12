@@ -1,0 +1,664 @@
+{
+ "note": "Verdicts of the first run, before the matcher was given the meaning of each quote.",
+ "cases": {
+  "google_startups_africa__dakar_amina": {
+   "verdicts": {
+    "R1": "met",
+    "R2": "unknown",
+    "R3": "met",
+    "R4": "met",
+    "R7": "unknown",
+    "R8": "met",
+    "R9": "unknown"
+   },
+   "ablation": [
+    {
+     "requirement_id": "R3",
+     "before": "met",
+     "removed": [
+      "F5"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    },
+    {
+     "requirement_id": "R4",
+     "before": "met",
+     "removed": [
+      "F4"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    }
+   ]
+  },
+  "google_startups_africa__nairobi_brian": {
+   "verdicts": {
+    "R1": "met",
+    "R2": "unknown",
+    "R3": "not_met",
+    "R4": "unknown",
+    "R7": "unknown",
+    "R8": "not_met",
+    "R9": "unknown"
+   },
+   "ablation": [
+    {
+     "requirement_id": "R1",
+     "before": "met",
+     "removed": [
+      "F2"
+     ],
+     "after": "not_met",
+     "after_cites": [
+      "F3",
+      "F12"
+     ]
+    },
+    {
+     "requirement_id": "R3",
+     "before": "not_met",
+     "removed": [
+      "F5"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    }
+   ]
+  },
+  "google_startups_africa__paris_claire": {
+   "verdicts": {
+    "R1": "met",
+    "R2": "unknown",
+    "R3": "met",
+    "R4": "unknown",
+    "R7": "unknown",
+    "R8": "met",
+    "R9": "unknown"
+   },
+   "ablation": [
+    {
+     "requirement_id": "R3",
+     "before": "met",
+     "removed": [
+      "F4"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    },
+    {
+     "requirement_id": "R8",
+     "before": "met",
+     "removed": [
+      "F4"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    }
+   ]
+  },
+  "seedstars_faq__dakar_amina": {
+   "verdicts": {
+    "R1": "met",
+    "R2": "met",
+    "R3": "met",
+    "R4": "unknown",
+    "R5": "unknown"
+   },
+   "ablation": [
+    {
+     "requirement_id": "R2",
+     "before": "met",
+     "removed": [
+      "F8"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    },
+    {
+     "requirement_id": "R3",
+     "before": "met",
+     "removed": [
+      "F7"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    }
+   ]
+  },
+  "seedstars_faq__nairobi_brian": {
+   "verdicts": {
+    "R1": "unknown",
+    "R2": "met",
+    "R3": "unknown",
+    "R4": "unknown",
+    "R5": "unknown"
+   },
+   "ablation": [
+    {
+     "requirement_id": "R2",
+     "before": "met",
+     "removed": [
+      "F7"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    }
+   ]
+  },
+  "seedstars_faq__paris_claire": {
+   "verdicts": {
+    "R1": "not_met",
+    "R2": "not_met",
+    "R3": "unknown",
+    "R4": "unknown",
+    "R5": "unknown"
+   },
+   "ablation": [
+    {
+     "requirement_id": "R1",
+     "before": "not_met",
+     "removed": [
+      "F6"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    },
+    {
+     "requirement_id": "R2",
+     "before": "not_met",
+     "removed": [
+      "F6"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    }
+   ]
+  },
+  "tef_entrepreneurship_programme__dakar_amina": {
+   "verdicts": {
+    "R3": "unknown",
+    "R4": "met",
+    "R5": "met",
+    "R6": "unknown",
+    "R7": "unknown",
+    "R13": "unknown",
+    "R33": "unknown",
+    "R2": "unknown",
+    "R8": "unknown",
+    "R9": "unknown",
+    "R10": "unknown",
+    "R11": "unknown",
+    "R12": "unknown",
+    "R14": "unknown",
+    "R15": "unknown",
+    "R16": "met",
+    "R17": "met",
+    "R18": "met",
+    "R19": "unknown",
+    "R21": "unknown",
+    "R22": "unknown",
+    "R23": "unknown",
+    "R24": "unknown",
+    "R25": "unknown",
+    "R26": "unknown",
+    "R27": "unknown",
+    "R28": "unknown",
+    "R29": "unknown",
+    "R30": "unknown",
+    "R31": "unknown",
+    "R32": "unknown",
+    "R34": "unknown",
+    "R35": "unknown"
+   },
+   "ablation": [
+    {
+     "requirement_id": "R17",
+     "before": "met",
+     "removed": [
+      "F6"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    },
+    {
+     "requirement_id": "R18",
+     "before": "met",
+     "removed": [
+      "F7"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    }
+   ]
+  },
+  "tef_entrepreneurship_programme__nairobi_brian": {
+   "verdicts": {
+    "R3": "unknown",
+    "R4": "met",
+    "R5": "unknown",
+    "R6": "unknown",
+    "R7": "unknown",
+    "R13": "unknown",
+    "R33": "unknown",
+    "R2": "unknown",
+    "R8": "unknown",
+    "R9": "unknown",
+    "R10": "unknown",
+    "R11": "unknown",
+    "R12": "unknown",
+    "R14": "unknown",
+    "R15": "unknown",
+    "R16": "met",
+    "R17": "met",
+    "R18": "unknown",
+    "R19": "met",
+    "R21": "unknown",
+    "R22": "unknown",
+    "R23": "unknown",
+    "R24": "unknown",
+    "R25": "unknown",
+    "R26": "unknown",
+    "R27": "unknown",
+    "R28": "unknown",
+    "R29": "unknown",
+    "R30": "unknown",
+    "R31": "unknown",
+    "R32": "unknown",
+    "R34": "unknown",
+    "R35": "unknown"
+   },
+   "ablation": [
+    {
+     "requirement_id": "R19",
+     "before": "met",
+     "removed": [
+      "F6"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    },
+    {
+     "requirement_id": "R4",
+     "before": "met",
+     "removed": [
+      "F10"
+     ],
+     "after": "met",
+     "after_cites": [
+      "F1"
+     ]
+    }
+   ]
+  },
+  "tef_entrepreneurship_programme__paris_claire": {
+   "verdicts": {
+    "R3": "unknown",
+    "R4": "met",
+    "R5": "not_met",
+    "R6": "unknown",
+    "R7": "unknown",
+    "R13": "unknown",
+    "R33": "unknown",
+    "R2": "unknown",
+    "R8": "unknown",
+    "R9": "unknown",
+    "R10": "unknown",
+    "R11": "unknown",
+    "R12": "unknown",
+    "R14": "unknown",
+    "R15": "unknown",
+    "R16": "met",
+    "R17": "unknown",
+    "R18": "unknown",
+    "R19": "unknown",
+    "R21": "unknown",
+    "R22": "unknown",
+    "R23": "unknown",
+    "R24": "unknown",
+    "R25": "unknown",
+    "R26": "unknown",
+    "R27": "unknown",
+    "R28": "unknown",
+    "R29": "unknown",
+    "R30": "unknown",
+    "R31": "unknown",
+    "R32": "unknown",
+    "R34": "unknown",
+    "R35": "unknown"
+   },
+   "ablation": [
+    {
+     "requirement_id": "R4",
+     "before": "met",
+     "removed": [
+      "F10"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    },
+    {
+     "requirement_id": "R5",
+     "before": "not_met",
+     "removed": [
+      "F8"
+     ],
+     "after": "not_met",
+     "after_cites": [
+      "F7"
+     ]
+    }
+   ]
+  },
+  "villgro_eye_health__dakar_amina": {
+   "verdicts": {
+    "R19": "not_met",
+    "R20": "not_met",
+    "R21": "not_met",
+    "R22": "not_met",
+    "R23": "not_met",
+    "R24": "met",
+    "R25": "not_met",
+    "R26": "met",
+    "R27": "met",
+    "R2": "met",
+    "R3": "unknown",
+    "R4": "not_met",
+    "R5": "unknown",
+    "R6": "met",
+    "R7": "unknown",
+    "R8": "not_met",
+    "R9": "not_met",
+    "R10": "met",
+    "R11": "met",
+    "R12": "met",
+    "R13": "unknown",
+    "R14": "not_met",
+    "R15": "unknown",
+    "R16": "unknown",
+    "R17": "unknown",
+    "R18": "unknown",
+    "R28": "met",
+    "R30": "unknown",
+    "R31": "unknown",
+    "R32": "not_met",
+    "R33": "met",
+    "R34": "met",
+    "R35": "met",
+    "R36": "unknown"
+   },
+   "ablation": [
+    {
+     "requirement_id": "R11",
+     "before": "met",
+     "removed": [
+      "F7"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    },
+    {
+     "requirement_id": "R14",
+     "before": "not_met",
+     "removed": [
+      "F12"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    }
+   ]
+  },
+  "villgro_eye_health__nairobi_brian": {
+   "verdicts": {
+    "R19": "met",
+    "R20": "not_met",
+    "R21": "not_met",
+    "R22": "unknown",
+    "R23": "met",
+    "R24": "not_met",
+    "R25": "met",
+    "R26": "met",
+    "R27": "not_met",
+    "R2": "met",
+    "R3": "unknown",
+    "R4": "not_met",
+    "R5": "not_met",
+    "R6": "unknown",
+    "R7": "unknown",
+    "R8": "not_met",
+    "R9": "not_met",
+    "R10": "met",
+    "R11": "unknown",
+    "R12": "unknown",
+    "R13": "unknown",
+    "R14": "not_met",
+    "R15": "unknown",
+    "R16": "unknown",
+    "R17": "unknown",
+    "R18": "unknown",
+    "R28": "met",
+    "R30": "unknown",
+    "R31": "unknown",
+    "R32": "not_met",
+    "R33": "met",
+    "R34": "unknown",
+    "R35": "met",
+    "R36": "unknown"
+   },
+   "ablation": [
+    {
+     "requirement_id": "R10",
+     "before": "met",
+     "removed": [
+      "F2"
+     ],
+     "after": "met",
+     "after_cites": [
+      "F7"
+     ]
+    },
+    {
+     "requirement_id": "R14",
+     "before": "not_met",
+     "removed": [
+      "F11"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    }
+   ]
+  },
+  "villgro_eye_health__paris_claire": {
+   "verdicts": {
+    "R19": "met",
+    "R20": "met",
+    "R21": "met",
+    "R22": "met",
+    "R23": "met",
+    "R24": "not_met",
+    "R25": "not_met",
+    "R26": "met",
+    "R27": "met",
+    "R2": "not_met",
+    "R3": "not_met",
+    "R4": "not_met",
+    "R5": "not_met",
+    "R6": "unknown",
+    "R7": "unknown",
+    "R8": "not_met",
+    "R9": "not_met",
+    "R10": "met",
+    "R11": "unknown",
+    "R12": "unknown",
+    "R13": "met",
+    "R14": "not_met",
+    "R15": "unknown",
+    "R16": "unknown",
+    "R17": "unknown",
+    "R18": "unknown",
+    "R28": "unknown",
+    "R30": "unknown",
+    "R31": "unknown",
+    "R32": "not_met",
+    "R33": "met",
+    "R34": "unknown",
+    "R35": "unknown",
+    "R36": "unknown"
+   },
+   "ablation": [
+    {
+     "requirement_id": "R10",
+     "before": "met",
+     "removed": [
+      "F2"
+     ],
+     "after": "met",
+     "after_cites": [
+      "F1",
+      "F5"
+     ]
+    },
+    {
+     "requirement_id": "R14",
+     "before": "not_met",
+     "removed": [
+      "F1"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    }
+   ]
+  },
+  "yc_faq__dakar_amina": {
+   "verdicts": {
+    "R1": "unknown",
+    "R9": "unknown",
+    "R10": "unknown",
+    "R12": "not_met",
+    "R16": "unknown",
+    "R17": "unknown",
+    "R2": "unknown",
+    "R3": "unknown",
+    "R4": "unknown",
+    "R5": "unknown",
+    "R6": "unknown",
+    "R7": "met",
+    "R8": "unknown",
+    "R11": "unknown",
+    "R15": "unknown",
+    "R18": "unknown",
+    "R19": "unknown",
+    "R20": "unknown"
+   },
+   "ablation": [
+    {
+     "requirement_id": "R7",
+     "before": "met",
+     "removed": [
+      "F4"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    },
+    {
+     "requirement_id": "R12",
+     "before": "not_met",
+     "removed": [
+      "F9",
+      "F10"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    }
+   ]
+  },
+  "yc_faq__nairobi_brian": {
+   "verdicts": {
+    "R1": "unknown",
+    "R9": "unknown",
+    "R10": "unknown",
+    "R12": "met",
+    "R16": "unknown",
+    "R17": "unknown",
+    "R2": "unknown",
+    "R3": "unknown",
+    "R4": "unknown",
+    "R5": "unknown",
+    "R6": "met",
+    "R7": "met",
+    "R8": "unknown",
+    "R11": "unknown",
+    "R15": "unknown",
+    "R18": "unknown",
+    "R19": "unknown",
+    "R20": "unknown"
+   },
+   "ablation": [
+    {
+     "requirement_id": "R12",
+     "before": "met",
+     "removed": [
+      "F9"
+     ],
+     "after": "unknown",
+     "after_cites": [
+      "F8"
+     ]
+    },
+    {
+     "requirement_id": "R6",
+     "before": "met",
+     "removed": [
+      "F4"
+     ],
+     "after": "met",
+     "after_cites": [
+      "F9"
+     ]
+    }
+   ]
+  },
+  "yc_faq__paris_claire": {
+   "verdicts": {
+    "R1": "unknown",
+    "R9": "unknown",
+    "R10": "unknown",
+    "R12": "not_met",
+    "R16": "unknown",
+    "R17": "unknown",
+    "R2": "unknown",
+    "R3": "unknown",
+    "R4": "unknown",
+    "R5": "unknown",
+    "R6": "unknown",
+    "R7": "unknown",
+    "R8": "unknown",
+    "R11": "unknown",
+    "R15": "met",
+    "R18": "unknown",
+    "R19": "unknown",
+    "R20": "unknown"
+   },
+   "ablation": [
+    {
+     "requirement_id": "R12",
+     "before": "not_met",
+     "removed": [
+      "F9"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    },
+    {
+     "requirement_id": "R15",
+     "before": "met",
+     "removed": [
+      "F1"
+     ],
+     "after": "unknown",
+     "after_cites": []
+    }
+   ]
+  }
+ }
+}

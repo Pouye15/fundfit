@@ -1,0 +1,563 @@
+{
+ "call": "villgro_eye_health",
+ "url": "https://villgroafrica.org/funding_calls/eye-health-innovation-accelerator/",
+ "date": "2026-12-12",
+ "call_sha": "71331da35ef98210",
+ "characters": 11672,
+ "seconds": 196.5,
+ "usage": {
+  "calls": 4,
+  "errors": 0,
+  "prompt_tokens": 6785,
+  "completion_tokens": 17106,
+  "model_seconds": 92.7,
+  "answered_by": [
+   "groq:openai/gpt-oss-120b",
+   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+  ]
+ },
+ "extraction": {
+  "requirements": [
+   {
+    "id": "R1",
+    "kind": "deadline",
+    "text": "Application deadline is 23 January 2026.",
+    "quote": "Updated Deadline: 23rd January 2026",
+    "start": 46,
+    "end": 81,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R2",
+    "kind": "eligibility",
+    "text": "Must be legally registered in a Sub‑Saharan African country.",
+    "quote": "Be legally registered in a Sub-Saharan African country",
+    "start": 2412,
+    "end": 2466,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R3",
+    "kind": "eligibility",
+    "text": "Must have a founder or senior leader resident in an African country.",
+    "quote": "Have a founder or senior leader who is a resident of an African country",
+    "start": 2469,
+    "end": 2540,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R4",
+    "kind": "eligibility",
+    "text": "Must offer a proven, tech‑enabled eye‑health solution for major vision challenges.",
+    "quote": "Offer a proven, tech-enabled eye-health solution addressing major vision challenges",
+    "start": 2543,
+    "end": 2626,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R5",
+    "kind": "eligibility",
+    "text": "Must demonstrate adoption, partnerships and early revenue.",
+    "quote": "Demonstrate adoption, partnerships, and early revenue",
+    "start": 2629,
+    "end": 2682,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R6",
+    "kind": "eligibility",
+    "text": "Must show clear potential to scale across LMIC markets.",
+    "quote": "Show clear potential for scale across LMIC markets",
+    "start": 2685,
+    "end": 2735,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R7",
+    "kind": "eligibility",
+    "text": "Must align with responsible innovation, data protection and public health priorities.",
+    "quote": "Align with responsible innovation principles, data protection requirements, and public health priorities",
+    "start": 2738,
+    "end": 2842,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R8",
+    "kind": "criterion",
+    "text": "Impact and outcomes: evidence of improved access, quality or affordability.",
+    "quote": "Impact and outcomes: Demonstrated evidence of improved access, quality, or affordability",
+    "start": 2864,
+    "end": 2952,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R9",
+    "kind": "criterion",
+    "text": "Technical quality: strong innovation aligned with eye‑health needs.",
+    "quote": "Technical quality: Strong innovation aligned with eye-health needs",
+    "start": 2955,
+    "end": 3021,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R10",
+    "kind": "criterion",
+    "text": "Traction: adoption, revenue or active pilots demonstrated.",
+    "quote": "Traction: Demonstrated adoption, revenue, or active pilots",
+    "start": 3024,
+    "end": 3082,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R11",
+    "kind": "criterion",
+    "text": "Clear potential to replicate in LMIC markets.",
+    "quote": "Scalability: Clear potential to replicate in LMIC markets",
+    "start": 3085,
+    "end": 3142,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R12",
+    "kind": "criterion",
+    "text": "Strong leadership and operational readiness.",
+    "quote": "Team capacity: Strong leadership and operational readiness",
+    "start": 3145,
+    "end": 3203,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R13",
+    "kind": "criterion",
+    "text": "Ability to absorb catalytic capital and grow sustainably.",
+    "quote": "Investment readiness: Ability to absorb catalytic capital and grow sustainably",
+    "start": 3206,
+    "end": 3284,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R14",
+    "kind": "criterion",
+    "text": "Fit with national eye-health priorities.",
+    "quote": "Health system alignment: Fit with national eye-health priorities",
+    "start": 3287,
+    "end": 3351,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R15",
+    "kind": "document",
+    "text": "Submit a company pitch deck.",
+    "quote": "A company pitch deck",
+    "start": 4255,
+    "end": 4275,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R16",
+    "kind": "document",
+    "text": "Submit a 2-minute video demo or founder pitch (optional).",
+    "quote": "A 2-minute video demo or founder pitch (optional)",
+    "start": 4278,
+    "end": 4327,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": true
+   },
+   {
+    "id": "R17",
+    "kind": "document",
+    "text": "Submit the completed online application form.",
+    "quote": "Completed online application form",
+    "start": 4330,
+    "end": 4363,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R18",
+    "kind": "document",
+    "text": "Provide additional documents upon request during screening.",
+    "quote": "Additional documents upon request during screening",
+    "start": 4366,
+    "end": 4416,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R19",
+    "kind": "knockout",
+    "text": "Biotech R&D projects are not eligible.",
+    "quote": "Biotech R&D",
+    "start": 4430,
+    "end": 4441,
+    "found_by": [
+     "groq:openai/gpt-oss-120b"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R20",
+    "kind": "knockout",
+    "text": "Biotech R&D, pre-revenue concepts, academic prototypes without market use, purely donor-dependent models, or non-eye-care solutions are not eligible.",
+    "quote": "Biotech R&D, pre-revenue concepts, academic prototypes with no market use, purely donor-dependent models, or solutions unrelated to eye care.",
+    "start": 4430,
+    "end": 4571,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R21",
+    "kind": "knockout",
+    "text": "Pre‑revenue concepts are not eligible.",
+    "quote": "pre-revenue concepts",
+    "start": 4443,
+    "end": 4463,
+    "found_by": [
+     "groq:openai/gpt-oss-120b"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R22",
+    "kind": "knockout",
+    "text": "Academic prototypes with no market use are not eligible.",
+    "quote": "academic prototypes with no market use",
+    "start": 4465,
+    "end": 4503,
+    "found_by": [
+     "groq:openai/gpt-oss-120b"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R23",
+    "kind": "knockout",
+    "text": "Purely donor‑dependent models are not eligible.",
+    "quote": "purely donor-dependent models",
+    "start": 4505,
+    "end": 4534,
+    "found_by": [
+     "groq:openai/gpt-oss-120b"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R24",
+    "kind": "knockout",
+    "text": "Solutions unrelated to eye care are not eligible.",
+    "quote": "solutions unrelated to eye care",
+    "start": 4539,
+    "end": 4570,
+    "found_by": [
+     "groq:openai/gpt-oss-120b"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R25",
+    "kind": "knockout",
+    "text": "Companies not registered in Sub‑Saharan Africa are not eligible.",
+    "quote": "Companies not registered in Sub-Saharan Africa",
+    "start": 6768,
+    "end": 6814,
+    "found_by": [
+     "groq:openai/gpt-oss-120b"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R26",
+    "kind": "knockout",
+    "text": "Non‑profits, consultancies, intermediaries and consortiums are not eligible.",
+    "quote": "Non-profits, consultancies, intermediaries, and consortiums",
+    "start": 6818,
+    "end": 6877,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R27",
+    "kind": "knockout",
+    "text": "Individuals or teams without a formally registered legal entity are not eligible.",
+    "quote": "Individuals or teams without a formally registered legal entity",
+    "start": 6881,
+    "end": 6944,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R28",
+    "kind": "eligibility",
+    "text": "Technology must be central to making the solution scalable and impactful.",
+    "quote": "Technology must be central to making your solution scalable and impactful.",
+    "start": 7380,
+    "end": 7454,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R29",
+    "kind": "deadline",
+    "text": "Applications must be submitted by January 14, 2026",
+    "quote": "Applications must be submitted by January 14, 2026.",
+    "start": 9086,
+    "end": 9137,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R30",
+    "kind": "document",
+    "text": "Provide a 2‑minute video demo or founder pitch (optional but encouraged)",
+    "quote": "A 2-minute video demo or founder pitch (optional but encouraged).",
+    "start": 9478,
+    "end": 9543,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": true
+   },
+   {
+    "id": "R31",
+    "kind": "document",
+    "text": "Additional documents may be requested during screening stages",
+    "quote": "Additional documents may be requested during the screening stages.",
+    "start": 9546,
+    "end": 9612,
+    "found_by": [
+     "groq:openai/gpt-oss-120b"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": true
+   },
+   {
+    "id": "R32",
+    "kind": "criterion",
+    "text": "Evidence of improved access, quality, or affordability of eye care.",
+    "quote": "Impact: Evidence of improved access, quality, or affordability of eye care.",
+    "start": 9695,
+    "end": 9770,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R33",
+    "kind": "criterion",
+    "text": "Concrete proof of adoption, revenue, or active pilots.",
+    "quote": "Traction: Concrete proof of adoption, revenue, or active pilots.",
+    "start": 9773,
+    "end": 9837,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R34",
+    "kind": "criterion",
+    "text": "A clear plan for replicating your model in other LMICs.",
+    "quote": "Scalability: A clear plan for replicating your model in other LMICs.",
+    "start": 9840,
+    "end": 9908,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R35",
+    "kind": "criterion",
+    "text": "Experienced and committed leadership.",
+    "quote": "Team: Experienced and committed leadership.",
+    "start": 9911,
+    "end": 9954,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R36",
+    "kind": "criterion",
+    "text": "Fit with national health priorities and ethical standards.",
+    "quote": "Alignment: Fit with national health priorities and ethical standards.",
+    "start": 10029,
+    "end": 10098,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   }
+  ],
+  "rejected": [],
+  "stats": {
+   "groq:openai/gpt-oss-120b": {
+    "proposed": 25,
+    "located": 25,
+    "rejected": 0,
+    "approx": 0
+   },
+   "openrouter:nvidia/nemotron-3.5-super-vl:free": {
+    "proposed": 32,
+    "located": 32,
+    "rejected": 0,
+    "approx": 0
+   }
+  },
+  "warnings": [],
+  "calls": 4,
+  "prompt_tokens": 6785,
+  "completion_tokens": 17106,
+  "cache_hits": 0
+ }
+}

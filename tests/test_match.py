@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from fundfit.match import apply_hard_rules, match_requirements, sort_for_review
+from fundfit.match import apply_hard_rules, build_messages, match_requirements, sort_for_review
 from fundfit.providers.base import CallBudget, Services
 from fundfit.providers.errors import CallLimitReached, ServerError
 from fundfit.providers.fake import FakeProvider
@@ -207,3 +207,15 @@ def test_preference_is_marked_in_the_prompt():
     chat = FakeProvider(script=[reply(("R1", "unknown", [], ""))])
     match_requirements([soft], PROFILE, chat)
     assert 'R1 [eligibility, preference] "quote 1"' in chat.calls[0][-1]["content"]
+
+
+def test_the_matcher_is_told_what_a_bare_exclusion_quote_means():
+    """'pre-revenue concepts' alone reads like a requirement: the negation must be passed on."""
+    quote = "pre-revenue concepts"
+    r = Requirement(
+        id="R1", kind="knockout", text="Pre-revenue concepts are not eligible.", quote=quote,
+        start=0, end=len(quote), confidence="high", found_by=["a:b"],
+    )  # fmt: skip
+    message = build_messages([r], [Fact(id="F1", text="We have monthly revenue.")])[1]["content"]
+    assert "Pre-revenue concepts are not eligible." in message
+    assert "NOT in the excluded" in message

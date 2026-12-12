@@ -1,0 +1,276 @@
+{
+ "call": "google_startups_africa",
+ "founder": "nairobi_brian",
+ "date": "2026-12-12",
+ "call_sha": "9192851ffc926015",
+ "seconds": {
+  "match": 2.6,
+  "draft": 59.5
+ },
+ "usage": {
+  "match": {
+   "calls": 1,
+   "errors": 0,
+   "prompt_tokens": 1001,
+   "completion_tokens": 5030,
+   "model_seconds": 31.1,
+   "answered_by": [
+    "openrouter:nvidia/nemotron-3.5-super-vl:free"
+   ]
+  },
+  "draft": {
+   "calls": 5,
+   "errors": 0,
+   "prompt_tokens": 3031,
+   "completion_tokens": 1918,
+   "model_seconds": 5.5,
+   "answered_by": [
+    "groq:openai/gpt-oss-120b"
+   ]
+  }
+ },
+ "ablation_usage": {
+  "calls": 2,
+  "errors": 0,
+  "prompt_tokens": 1383,
+  "completion_tokens": 4378,
+  "model_seconds": 33.5,
+  "answered_by": [
+   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+  ]
+ },
+ "verdicts": [
+  {
+   "requirement_id": "R1",
+   "status": "met",
+   "fact_ids": [
+    "F2"
+   ],
+   "reason": "120 farmers registered in the pilot demonstrates traction (F2).",
+   "forced": false
+  },
+  {
+   "requirement_id": "R2",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts address scalability, total addressable market, or defensible growth model.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R3",
+   "status": "not_met",
+   "fact_ids": [
+    "F1",
+    "F4",
+    "F5"
+   ],
+   "reason": "Simple SMS product (F1), non-technical founder with part-time developer (F4), and no ML/AI use (F5).",
+   "forced": false
+  },
+  {
+   "requirement_id": "R4",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts address CTO or technical role commitment to program sessions.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R7",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts address founder or team availability for program elements.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R8",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "Facts do not state whether the startup aims to use AI/ML or has future interest in it.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R9",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts address Google product credit offerings or their criteria.",
+   "forced": false
+  }
+ ],
+ "drafts": [
+  {
+   "question": "What does your company do?",
+   "status": "pending",
+   "text": "We connect smallholder farmers with buyers through simple SMS messages.",
+   "sentences": [
+    {
+     "text": "We connect smallholder farmers with buyers through simple SMS messages.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What problem do you solve, and for whom?",
+   "status": "pending",
+   "text": "We solve the problem of connecting smallholder farmers with buyers by using simple SMS messages. We serve smallholder farmers, such as the 120 farmers who have registered in our pilot in Kiambu County.",
+   "sentences": [
+    {
+     "text": "We solve the problem of connecting smallholder farmers with buyers by using simple SMS messages.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We serve smallholder farmers, such as the 120 farmers who have registered in our pilot in Kiambu County.",
+     "fact_ids": [
+      "F2"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What traction do you have so far?",
+   "status": "pending",
+   "text": "We have 120 farmers in Kiambu County registered in our pilot. Our pilot is funded by 6,000 USD of personal savings.",
+   "sentences": [
+    {
+     "text": "We have 120 farmers in Kiambu County registered in our pilot.",
+     "fact_ids": [
+      "F2"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our pilot is funded by 6,000 USD of personal savings.",
+     "fact_ids": [
+      "F7"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Who is on your team?",
+   "status": "pending",
+   "text": "We have Brian Otieno, the founder, and a part‑time developer on our team.",
+   "sentences": [
+    {
+     "text": "We have Brian Otieno, the founder, and a part‑time developer on our team.",
+     "fact_ids": [
+      "F4",
+      "F13"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Why is this program a good fit for your company?",
+   "status": "pending",
+   "text": "We have a pilot connecting 120 smallholder farmers in Kiambu County via SMS. We are a pre‑seed agritech startup in Kenya that has been operating for 8 months. Our team consists of two people and we have not yet generated revenue. The pilot is currently funded only by personal savings of $6,000. We do not use machine learning, so a program that supports simple technology solutions would align with our approach.",
+   "sentences": [
+    {
+     "text": "We have a pilot connecting 120 smallholder farmers in Kiambu County via SMS.",
+     "fact_ids": [
+      "F1",
+      "F2",
+      "F8"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We are a pre‑seed agritech startup in Kenya that has been operating for 8 months.",
+     "fact_ids": [
+      "F11",
+      "F12",
+      "F8",
+      "F10"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our team consists of two people and we have not yet generated revenue.",
+     "fact_ids": [
+      "F13",
+      "F3"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "The pilot is currently funded only by personal savings of $6,000.",
+     "fact_ids": [
+      "F7"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We do not use machine learning, so a program that supports simple technology solutions would align with our approach.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  }
+ ],
+ "warnings": [],
+ "ablation": [
+  {
+   "requirement_id": "R1",
+   "before": "met",
+   "removed": [
+    "F2"
+   ],
+   "after": "not_met",
+   "after_cites": [
+    "F3",
+    "F12"
+   ]
+  },
+  {
+   "requirement_id": "R3",
+   "before": "not_met",
+   "removed": [
+    "F1",
+    "F4",
+    "F5"
+   ],
+   "after": "unknown",
+   "after_cites": []
+  }
+ ],
+ "match_warnings": [],
+ "matcher": 2,
+ "rematch_seconds": 31.1
+}

@@ -1,0 +1,249 @@
+{
+ "call": "seedstars_faq",
+ "founder": "nairobi_brian",
+ "date": "2026-12-12",
+ "call_sha": "9d949e2c91fd8968",
+ "seconds": {
+  "match": 1.9,
+  "draft": 60.0
+ },
+ "usage": {
+  "match": {
+   "calls": 1,
+   "errors": 0,
+   "prompt_tokens": 906,
+   "completion_tokens": 4061,
+   "model_seconds": 28.0,
+   "answered_by": [
+    "openrouter:nvidia/nemotron-3.5-super-vl:free"
+   ]
+  },
+  "draft": {
+   "calls": 5,
+   "errors": 0,
+   "prompt_tokens": 3031,
+   "completion_tokens": 2240,
+   "model_seconds": 6.5,
+   "answered_by": [
+    "groq:openai/gpt-oss-120b"
+   ]
+  }
+ },
+ "ablation_usage": {
+  "calls": 1,
+  "errors": 0,
+  "prompt_tokens": 720,
+  "completion_tokens": 893,
+  "model_seconds": 5.7,
+  "answered_by": [
+   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+  ]
+ },
+ "verdicts": [
+  {
+   "requirement_id": "R1",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states the product is scalable.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R2",
+   "status": "met",
+   "fact_ids": [
+    "F7"
+   ],
+   "reason": "F7 states the pilot is funded by 6,000 USD, which is less than 500,000 USD.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R3",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states the product is scalable or has potential to scale.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R4",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states the language of pitch or application documents.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R5",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states the pitch or Q&A duration.",
+   "forced": false
+  }
+ ],
+ "drafts": [
+  {
+   "question": "What does your company do?",
+   "status": "pending",
+   "text": "We connect smallholder farmers with buyers through simple SMS messages.",
+   "sentences": [
+    {
+     "text": "We connect smallholder farmers with buyers through simple SMS messages.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What problem do you solve, and for whom?",
+   "status": "pending",
+   "text": "We connect smallholder farmers with buyers through simple SMS messages. We serve smallholder farmers in Kenya, including the 120 farmers who have registered in our pilot in Kiambu County.",
+   "sentences": [
+    {
+     "text": "We connect smallholder farmers with buyers through simple SMS messages.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We serve smallholder farmers in Kenya, including the 120 farmers who have registered in our pilot in Kiambu County.",
+     "fact_ids": [
+      "F2",
+      "F8"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What traction do you have so far?",
+   "status": "pending",
+   "text": "We have 120 farmers in Kiambu County registered in our pilot. We have not earned any revenue yet.",
+   "sentences": [
+    {
+     "text": "We have 120 farmers in Kiambu County registered in our pilot.",
+     "fact_ids": [
+      "F2"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have not earned any revenue yet.",
+     "fact_ids": [
+      "F3"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Who is on your team?",
+   "status": "pending",
+   "text": "We are Brian Otieno, the founder, and a part-time developer.",
+   "sentences": [
+    {
+     "text": "We are Brian Otieno, the founder, and a part-time developer.",
+     "fact_ids": [
+      "F4"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Why is this program a good fit for your company?",
+   "status": "pending",
+   "text": "We connect smallholder farmers with buyers through simple SMS messages. We have 120 farmers in Kiambu County registered in our pilot. We are a Pre-seed Agritech sole proprietorship in Kenya with a 2‑person team and 8 months of operation. We have not yet generated revenue and our pilot is funded by $6,000 of personal savings. We do not currently use machine learning or AI, and our founder has agricultural economics expertise and cooperative experience.",
+   "sentences": [
+    {
+     "text": "We connect smallholder farmers with buyers through simple SMS messages.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have 120 farmers in Kiambu County registered in our pilot.",
+     "fact_ids": [
+      "F2"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We are a Pre-seed Agritech sole proprietorship in Kenya with a 2‑person team and 8 months of operation.",
+     "fact_ids": [
+      "F12",
+      "F11",
+      "F9",
+      "F8",
+      "F13",
+      "F10"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have not yet generated revenue and our pilot is funded by $6,000 of personal savings.",
+     "fact_ids": [
+      "F3",
+      "F7"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We do not currently use machine learning or AI, and our founder has agricultural economics expertise and cooperative experience.",
+     "fact_ids": [
+      "F5",
+      "F6"
+     ],
+     "unsupported": true,
+     "issues": [
+      "name 'ai' is not in the cited facts"
+     ],
+     "edited": false
+    }
+   ],
+   "flags": [
+    "Sentence 5: name 'ai' is not in the cited facts"
+   ]
+  }
+ ],
+ "warnings": [],
+ "ablation": [
+  {
+   "requirement_id": "R2",
+   "before": "met",
+   "removed": [
+    "F7"
+   ],
+   "after": "unknown",
+   "after_cites": []
+  }
+ ],
+ "match_warnings": [],
+ "matcher": 2,
+ "rematch_seconds": 28.0
+}

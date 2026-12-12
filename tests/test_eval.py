@@ -91,3 +91,9 @@ def test_report_says_not_measured_without_gold():
 def test_form_lists_the_kinds_the_app_uses():
     assert "criterion" in KINDS and "scoring" not in KINDS
     assert " | ".join(KINDS) in template("c", ["f"])
+
+
+def test_exclusions_are_recognised_from_quote_or_meaning():
+    bare = {"quote": "pre-revenue concepts", "text": "Pre‑revenue concepts are not eligible."}
+    assert metrics.is_exclusion(bare)
+    assert not metrics.is_exclusion({"quote": "Be registered in Kenya", "text": "Registration."})

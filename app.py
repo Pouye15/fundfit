@@ -472,7 +472,8 @@ def item_card(item: dict, facts: dict) -> None:
         st.html(
             f"<div><b>{esc(req.id)}</b> &nbsp; {status_badge(vd['status'])} "
             f"{requirement_badges(req)}"
-            f'<div class="ff-quote">{esc(req.quote)}</div>{why}{forced}'
+            f'<div class="ff-quote">{esc(req.quote)}</div>'
+            f'<div class="ff-metric-hint">In short: {esc(req.text)}</div>{why}{forced}'
             f"<div>{chips}</div>{cited}</div>"
         )
 

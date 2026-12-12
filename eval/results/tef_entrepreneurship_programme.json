@@ -1,0 +1,557 @@
+{
+ "call": "tef_entrepreneurship_programme",
+ "url": "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme",
+ "date": "2026-12-12",
+ "call_sha": "ee1d955fe0c36e90",
+ "characters": 16713,
+ "seconds": 181.1,
+ "usage": {
+  "calls": 4,
+  "errors": 0,
+  "prompt_tokens": 8415,
+  "completion_tokens": 22198,
+  "model_seconds": 120.6,
+  "answered_by": [
+   "groq:openai/gpt-oss-120b",
+   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+  ]
+ },
+ "extraction": {
+  "requirements": [
+   {
+    "id": "R1",
+    "kind": "deadline",
+    "text": "Application portal opens 1 January and closes 1 March midnight",
+    "quote": "Every year, the application portal for our flagship TEF Entrepreneurship Programme opens on the 1st of January till midnight on the 1st of March at Midnight, on our digital platform, www.TEFConnect.com.",
+    "start": 2093,
+    "end": 2295,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R2",
+    "kind": "document",
+    "text": "Applicants must register on TEFConnect and complete the application form with valid and accurate responses",
+    "quote": "In this phase, applicants are required to register on the platform and complete our programme’s application form by providing valid and accurate responses.",
+    "start": 2296,
+    "end": 2451,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R3",
+    "kind": "knockout",
+    "text": "Applicant must be African and at least 18 years old",
+    "quote": "Applications from Africans who are 18 years and above.",
+    "start": 2767,
+    "end": 2821,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R4",
+    "kind": "knockout",
+    "text": "Applicant must have a business idea or a business no older than 5 years",
+    "quote": "Applications from applicants who either have a business idea or have a business no older than 5 years.",
+    "start": 2827,
+    "end": 2929,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R5",
+    "kind": "knockout",
+    "text": "Applicant must reside in Africa and plan to establish business in Africa",
+    "quote": "Applications from Africans who reside in Africa and plan to establish their business in Africa.",
+    "start": 2935,
+    "end": 3030,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R6",
+    "kind": "knockout",
+    "text": "Applicant must not have previously benefited from any TEF programmes",
+    "quote": "Applications from applicants who have never benefitted from any of our previous programmes.",
+    "start": 3036,
+    "end": 3127,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R7",
+    "kind": "knockout",
+    "text": "Applicant must not have applied in the same application window of the same year",
+    "quote": "Applications from applicants who have not previously applied in the same application window of the same year.",
+    "start": 3133,
+    "end": 3242,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R8",
+    "kind": "document",
+    "text": "Upload a valid, clear, government‑issued ID showing date of birth and photo",
+    "quote": "all applicants are required to upload a valid, clear, and accessible government-issued ID that displays their date of birth and photo, along with a high-resolution headshot.",
+    "start": 3310,
+    "end": 3483,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R9",
+    "kind": "document",
+    "text": "Ensure name and personal details on TEFConnect exactly match ID",
+    "quote": "applicants must ensure that their name and personal details registered on TEFConnect exactly match the information on their government-issued ID.",
+    "start": 3498,
+    "end": 3643,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R10",
+    "kind": "document",
+    "text": "Complete all mandatory fields in the online application form on TEFConnect",
+    "quote": "Complete all mandatory fields in the online application form on TEFConnect.",
+    "start": 3926,
+    "end": 4001,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R11",
+    "kind": "document",
+    "text": "Attach the requested documents (ID and headshot) and upload them",
+    "quote": "Attach all the requested documents (valid identity card and photo headshot) and upload the required documents.",
+    "start": 4007,
+    "end": 4117,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R12",
+    "kind": "document",
+    "text": "Submit the completed application form",
+    "quote": "Submit the form.",
+    "start": 4123,
+    "end": 4139,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R13",
+    "kind": "knockout",
+    "text": "Applicants must meet the minimum required score in the application business assessment test",
+    "quote": "Applicants who receive an ineligibility notification via TEFConnect and email did not meet the minimum required score in the application business assessment test.",
+    "start": 4501,
+    "end": 4663,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R14",
+    "kind": "criterion",
+    "text": "Business idea is assessed by independent experts for feasibility, scalability, market potential, and financial viability",
+    "quote": "Our independent third-party experts assess the business idea for feasibility, scalability, market potential, and financial viability.",
+    "start": 5399,
+    "end": 5532,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R15",
+    "kind": "criterion",
+    "text": "Business feasibility is assessed including viability, practicality, sustainability, risks, value proposition, and business model",
+    "quote": "The viability of the business idea is assessed to determine whether it can operate effectively in its current environment.",
+    "start": 6672,
+    "end": 6794,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R16",
+    "kind": "criterion",
+    "text": "Market opportunity is assessed based on target market, demand, size, accessibility, growth, and differentiation",
+    "quote": "A strong business must have a well-defined target market with substantial demand for its products or services.",
+    "start": 7081,
+    "end": 7191,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R17",
+    "kind": "criterion",
+    "text": "Applicants must demonstrate strong grasp of financial management and ability to make informed financial decisions",
+    "quote": "Applicants must exhibit a strong grasp of financial management and demonstrate the ability to make informed financial decisions.",
+    "start": 7487,
+    "end": 7615,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R18",
+    "kind": "criterion",
+    "text": "Scalability and potential for business growth and expansion are critical selection factors",
+    "quote": "The potential for business growth and expansion is a critical factor in the selection process.",
+    "start": 7866,
+    "end": 7960,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R19",
+    "kind": "criterion",
+    "text": "Leadership and entrepreneurial skills including resilience and proactive mindset are assessed",
+    "quote": "A successful entrepreneur must possess strong leadership qualities, resilience, and a proactive mindset to navigate challenges and drive business growth.",
+    "start": 8243,
+    "end": 8396,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R20",
+    "kind": "deadline",
+    "text": "Successful applicants are notified of participation confirmation on 22 March",
+    "quote": "Every year, successful applicants who have been shortlisted to participate in our flagship TEF Entrepreneurship Programme are notified of their participation confirmation on the 22nd of March.",
+    "start": 8706,
+    "end": 8898,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R21",
+    "kind": "criterion",
+    "text": "Must complete all training modules fully on TEFConnect",
+    "quote": "Achieve 100% completion of all training modules on TEFConnect, which cover key areas such as business development, financial management, market research, and leadership.",
+    "start": 11910,
+    "end": 12079,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R22",
+    "kind": "criterion",
+    "text": "Must attend the coaching sessions",
+    "quote": "Participate in coaching sessions, where seasoned entrepreneurs and industry professionals provide deeper insights into specific business challenges and opportunities.",
+    "start": 12085,
+    "end": 12251,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R23",
+    "kind": "criterion",
+    "text": "Must engage with the assigned mentors",
+    "quote": "Engage with assigned mentors, who provide tailored guidance, feedback, and support to help refine business strategies.",
+    "start": 12257,
+    "end": 12375,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R24",
+    "kind": "criterion",
+    "text": "Must fulfil any additional activities required for the next phase",
+    "quote": "Complete any additional activities officially stated as requirements for progressing to the next phase, including assessments and interactive discussions.",
+    "start": 12381,
+    "end": 12535,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R25",
+    "kind": "document",
+    "text": "Submit a cohesive business plan, financial projection, and 2-3-minute pitch video.",
+    "quote": "with which they are develop and submit a cohesive business plan, financial projection of the business, and a 2-3-minute pitch video",
+    "start": 12942,
+    "end": 13073,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R26",
+    "kind": "criterion",
+    "text": "Be deemed investment-ready to advance to the seed capital disbursement phase.",
+    "quote": "Programme Participants who are deemed investment-ready will be notified of their eligibility to move on to the seed capital disbursement phase.",
+    "start": 13468,
+    "end": 13611,
+    "found_by": [
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R27",
+    "kind": "document",
+    "text": "Provide a valid government‑issued ID matching TEFConnect details",
+    "quote": "A valid government-issued ID that clearly displays the participant’s headshot and full name, matching the details registered on TEFConnect.",
+    "start": 14066,
+    "end": 14205,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R28",
+    "kind": "document",
+    "text": "Provide a Business Registration Certificate showing the business name",
+    "quote": "A Business Registration Certificate that clearly captures the name of the business.",
+    "start": 14382,
+    "end": 14465,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R29",
+    "kind": "document",
+    "text": "Provide evidence of tax registration in the business name",
+    "quote": "Evidence of tax registration, which must be in the business name.",
+    "start": 14471,
+    "end": 14536,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R30",
+    "kind": "document",
+    "text": "Provide a valid bank reference letter with required details",
+    "quote": "A valid reference letter from their Business’ bank, which clearly captures the Programme Participant’s name (which matches the name registered on TEFConnect as well as the name captured on their submitted ID), the name of their business, and the bank details for the business.",
+    "start": 14542,
+    "end": 14818,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R31",
+    "kind": "document",
+    "text": "Submit a completed Partner Consent form if co‑owner of the business",
+    "quote": "A duly completed Partner Consent form (applies only to Programme Participants that are co-owners of their business).",
+    "start": 14824,
+    "end": 14940,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R32",
+    "kind": "document",
+    "text": "Submit a valid medical report if living with disabilities",
+    "quote": "A valid medical report from a reputable hospital (applies only to Programme Participants living with disabilities).",
+    "start": 14946,
+    "end": 15061,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R33",
+    "kind": "knockout",
+    "text": "Disqualified if submitted documents are inauthentic, contain discrepancies, or duplicate past beneficiaries' documents",
+    "quote": "Programme Participants whose documents are discovered to be inauthentic, reflect discrepancies in information, or match the document details of past TEF Entrepreneurship Programme beneficiaries are immediately disqualified.",
+    "start": 15676,
+    "end": 15899,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R34",
+    "kind": "document",
+    "text": "Sign the seed capital undertaking to receive payment",
+    "quote": "Programme Participants are required to sign the TEF Entrepreneurship Programme seed capital undertaking in order for payment to be processed into the business account provided to us.",
+    "start": 15986,
+    "end": 16168,
+    "found_by": [
+     "groq:openai/gpt-oss-120b",
+     "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "confidence": "high",
+    "approx": false,
+    "soft": false
+   },
+   {
+    "id": "R35",
+    "kind": "document",
+    "text": "Provide an acknowledgement form to receive the completion certificate and alumni onboarding",
+    "quote": "Programme Participants are provided with an acknowledgement form after which they are granted the TEF Entrepreneurship Programme Certificate of Completion and Achievement and are onboarded into our 21,000+ strong TEF Alumni network of business leaders.",
+    "start": 16247,
+    "end": 16499,
+    "found_by": [
+     "groq:openai/gpt-oss-120b"
+    ],
+    "confidence": "medium",
+    "approx": false,
+    "soft": false
+   }
+  ],
+  "rejected": [],
+  "stats": {
+   "groq:openai/gpt-oss-120b": {
+    "proposed": 26,
+    "located": 26,
+    "rejected": 0,
+    "approx": 0
+   },
+   "openrouter:nvidia/nemotron-3.5-super-vl:free": {
+    "proposed": 34,
+    "located": 34,
+    "rejected": 0,
+    "approx": 0
+   }
+  },
+  "warnings": [],
+  "calls": 4,
+  "prompt_tokens": 8415,
+  "completion_tokens": 22198,
+  "cache_hits": 0
+ }
+}

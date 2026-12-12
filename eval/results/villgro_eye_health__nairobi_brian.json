@@ -1,0 +1,495 @@
+{
+ "call": "villgro_eye_health",
+ "founder": "nairobi_brian",
+ "date": "2026-12-12",
+ "call_sha": "71331da35ef98210",
+ "seconds": {
+  "match": 113.8,
+  "draft": 10.1
+ },
+ "usage": {
+  "match": {
+   "calls": 5,
+   "errors": 0,
+   "prompt_tokens": 4028,
+   "completion_tokens": 5207,
+   "model_seconds": 13.9,
+   "answered_by": [
+    "groq:openai/gpt-oss-120b"
+   ]
+  },
+  "draft": {
+   "calls": 5,
+   "errors": 0,
+   "prompt_tokens": 3031,
+   "completion_tokens": 1723,
+   "model_seconds": 4.4,
+   "answered_by": [
+    "groq:openai/gpt-oss-120b"
+   ]
+  }
+ },
+ "ablation_usage": {
+  "calls": 2,
+  "errors": 0,
+  "prompt_tokens": 1376,
+  "completion_tokens": 558,
+  "model_seconds": 1.5,
+  "answered_by": [
+   "groq:openai/gpt-oss-120b"
+  ]
+ },
+ "verdicts": [
+  {
+   "requirement_id": "R19",
+   "status": "met",
+   "fact_ids": [
+    "F11"
+   ],
+   "reason": "Sector is agritech, not biotech.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R20",
+   "status": "not_met",
+   "fact_ids": [
+    "F3"
+   ],
+   "reason": "No revenue indicates pre‑revenue concept.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R21",
+   "status": "not_met",
+   "fact_ids": [
+    "F3"
+   ],
+   "reason": "No revenue.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R22",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No information on academic prototype.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R23",
+   "status": "met",
+   "fact_ids": [
+    "F7"
+   ],
+   "reason": "Funding from personal savings, not donor‑dependent.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R24",
+   "status": "not_met",
+   "fact_ids": [
+    "F11"
+   ],
+   "reason": "Sector agritech unrelated to eye care.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R25",
+   "status": "met",
+   "fact_ids": [
+    "F8"
+   ],
+   "reason": "Company based in Kenya, a Sub‑Saharan African country.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R26",
+   "status": "met",
+   "fact_ids": [
+    "F9"
+   ],
+   "reason": "Legal status is sole proprietorship, not a non-profit, consultancy, intermediary or consortium.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R27",
+   "status": "not_met",
+   "fact_ids": [
+    "F9"
+   ],
+   "reason": "Legal status not incorporated, so no formal legal entity.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R2",
+   "status": "met",
+   "fact_ids": [
+    "F8",
+    "F9"
+   ],
+   "reason": "Company is a sole proprietorship in Kenya, a Sub‑Saharan African country.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R3",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "Founder residence not specified.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R4",
+   "status": "not_met",
+   "fact_ids": [
+    "F1"
+   ],
+   "reason": "Solution connects farmers via SMS, not an eye‑health technology.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R5",
+   "status": "not_met",
+   "fact_ids": [
+    "F2",
+    "F3"
+   ],
+   "reason": "Adoption shown but no revenue yet.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R6",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No information on scaling potential to LMIC markets.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R7",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No data on responsible innovation or data protection.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R8",
+   "status": "not_met",
+   "fact_ids": [
+    "F2"
+   ],
+   "reason": "Impact shown for farmers, not for eye‑health access.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R9",
+   "status": "not_met",
+   "fact_ids": [
+    "F1"
+   ],
+   "reason": "Innovation is agritech, not aligned with eye‑health needs.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R10",
+   "status": "met",
+   "fact_ids": [
+    "F2"
+   ],
+   "reason": "120 farmers registered in pilot",
+   "forced": false
+  },
+  {
+   "requirement_id": "R11",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R12",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R13",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R14",
+   "status": "not_met",
+   "fact_ids": [
+    "F11"
+   ],
+   "reason": "Sector is agritech, not eye-health",
+   "forced": false
+  },
+  {
+   "requirement_id": "R15",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R16",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R17",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R18",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact about document provision.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R28",
+   "status": "met",
+   "fact_ids": [
+    "F1"
+   ],
+   "reason": "Solution relies on SMS technology.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R30",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R31",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R32",
+   "status": "not_met",
+   "fact_ids": [
+    "F11"
+   ],
+   "reason": "Sector is agritech, not eye care.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R33",
+   "status": "met",
+   "fact_ids": [
+    "F2"
+   ],
+   "reason": "120 farmers registered in pilot shows adoption.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R34",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R35",
+   "status": "met",
+   "fact_ids": [
+    "F6",
+    "F4"
+   ],
+   "reason": "Founder has 3 years cooperative experience and leads product development (F6, F4).",
+   "forced": false
+  },
+  {
+   "requirement_id": "R36",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts about health priorities.",
+   "forced": false
+  }
+ ],
+ "drafts": [
+  {
+   "question": "What does your company do?",
+   "status": "pending",
+   "text": "We connect smallholder farmers with buyers through simple SMS messages.",
+   "sentences": [
+    {
+     "text": "We connect smallholder farmers with buyers through simple SMS messages.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What problem do you solve, and for whom?",
+   "status": "pending",
+   "text": "We connect smallholder farmers with buyers through simple SMS messages. We serve smallholder farmers in Kenya, including the 120 farmers who have registered in our pilot in Kiambu County.",
+   "sentences": [
+    {
+     "text": "We connect smallholder farmers with buyers through simple SMS messages.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We serve smallholder farmers in Kenya, including the 120 farmers who have registered in our pilot in Kiambu County.",
+     "fact_ids": [
+      "F2",
+      "F8"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What traction do you have so far?",
+   "status": "pending",
+   "text": "We have 120 farmers in Kiambu County registered in our pilot. Our pilot is funded by 6,000 USD of personal savings.",
+   "sentences": [
+    {
+     "text": "We have 120 farmers in Kiambu County registered in our pilot.",
+     "fact_ids": [
+      "F2"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our pilot is funded by 6,000 USD of personal savings.",
+     "fact_ids": [
+      "F7"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Who is on your team?",
+   "status": "pending",
+   "text": "We are Brian Otieno, the founder, and a part‑time developer.",
+   "sentences": [
+    {
+     "text": "We are Brian Otieno, the founder, and a part‑time developer.",
+     "fact_ids": [
+      "F4",
+      "F13"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Why is this program a good fit for your company?",
+   "status": "pending",
+   "text": "We are an agritech startup in Kenya that has been operating for eight months. We have a pilot connecting 120 smallholder farmers with buyers via SMS. Our team consists of two people and we have not yet generated revenue. The pilot is currently funded by $6,000 of personal savings, and we are at the pre‑seed stage. We do not use machine learning, so a program focused on basic technology and market access would align with our needs.",
+   "sentences": [
+    {
+     "text": "We are an agritech startup in Kenya that has been operating for eight months.",
+     "fact_ids": [
+      "F8",
+      "F10",
+      "F11"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have a pilot connecting 120 smallholder farmers with buyers via SMS.",
+     "fact_ids": [
+      "F2",
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our team consists of two people and we have not yet generated revenue.",
+     "fact_ids": [
+      "F13",
+      "F3"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "The pilot is currently funded by $6,000 of personal savings, and we are at the pre‑seed stage.",
+     "fact_ids": [
+      "F7",
+      "F12"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We do not use machine learning, so a program focused on basic technology and market access would align with our needs.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  }
+ ],
+ "ablation": [
+  {
+   "requirement_id": "R10",
+   "before": "met",
+   "removed": [
+    "F2"
+   ],
+   "after": "met",
+   "after_cites": [
+    "F7"
+   ]
+  },
+  {
+   "requirement_id": "R14",
+   "before": "not_met",
+   "removed": [
+    "F11"
+   ],
+   "after": "unknown",
+   "after_cites": []
+  }
+ ],
+ "matcher": 1,
+ "match_warnings": []
+}

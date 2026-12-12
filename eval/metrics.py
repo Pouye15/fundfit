@@ -2,11 +2,23 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 
 from fundfit.citations import find_quote
 
 MIN_OVERLAP = 0.5  # share of the shorter quote that must be common to call two spans the same
+
+
+_EXCLUSION = re.compile(
+    r"not eligible|non-eligible|ineligible|not accepted|excluded|disqualif", re.I
+)
+
+
+def is_exclusion(requirement: dict) -> bool:
+    """True when the requirement says who is left out (its quote or its paraphrase)."""
+    text = f"{requirement['quote']} {requirement.get('text', '')}".replace("\u2011", "-")
+    return bool(_EXCLUSION.search(text))
 
 
 def pct(part: int, whole: int) -> str:

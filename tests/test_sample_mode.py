@@ -14,7 +14,7 @@ from fundfit.sample_mode import (
     load_precomputed,
     save_precomputed,
 )
-from fundfit.wiring import NoProviderError, deps_from_env
+from fundfit.wiring import NoProviderError, deps_from_env, offline_deps
 
 
 def test_sample_calls_and_founders_load():
@@ -84,3 +84,12 @@ def test_stored_offsets_still_match_the_call_texts():
         text = payload["values"]["call_text"]
         for r in payload["values"]["requirements"]:
             assert text[r["start"] : r["end"]] == r["quote"], (call, founder, r["id"])
+
+
+def test_every_stored_example_reaches_both_checkpoints():
+    for call, founder in list_precomputed():
+        run = FundFitRun(offline_deps())
+        snap = run.seed(load_precomputed(call, founder)["values"])
+        assert snap.pending["checkpoint"] == 1, (call, founder)
+        snap = run.resume({"choice": "apply", "note": "test only"})
+        assert snap.pending["checkpoint"] == 2, (call, founder)

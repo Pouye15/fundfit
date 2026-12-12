@@ -1,0 +1,471 @@
+{
+ "call": "tef_entrepreneurship_programme",
+ "founder": "nairobi_brian",
+ "date": "2026-12-12",
+ "call_sha": "ee1d955fe0c36e90",
+ "seconds": {
+  "match": 117.7,
+  "draft": 5.4
+ },
+ "usage": {
+  "match": {
+   "calls": 5,
+   "errors": 0,
+   "prompt_tokens": 5062,
+   "completion_tokens": 14814,
+   "model_seconds": 96.2,
+   "answered_by": [
+    "openrouter:nvidia/nemotron-3.5-super-vl:free"
+   ]
+  },
+  "draft": {
+   "calls": 5,
+   "errors": 0,
+   "prompt_tokens": 3031,
+   "completion_tokens": 2023,
+   "model_seconds": 4.9,
+   "answered_by": [
+    "groq:openai/gpt-oss-120b"
+   ]
+  }
+ },
+ "ablation_usage": {
+  "calls": 2,
+  "errors": 0,
+  "prompt_tokens": 1435,
+  "completion_tokens": 1540,
+  "model_seconds": 8.7,
+  "answered_by": [
+   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+  ]
+ },
+ "verdicts": [
+  {
+   "requirement_id": "R3",
+   "status": "unknown",
+   "fact_ids": [
+    "F8"
+   ],
+   "reason": "Country is Kenya but no age is provided for Brian Otieno.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R4",
+   "status": "met",
+   "fact_ids": [
+    "F10"
+   ],
+   "reason": "Company age is 8 months, which is no older than 5 years.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R5",
+   "status": "met",
+   "fact_ids": [
+    "F8",
+    "F2"
+   ],
+   "reason": "Country is Kenya and the pilot is in Kiambu County, Kenya, placing the applicant and business in Africa.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R6",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention previous benefit from TEF programmes.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R7",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention previous applications in the same window.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R13",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention a business assessment test, minimum score, or ineligibility notification.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R33",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact addresses document authenticity, discrepancies, or duplication of past beneficiaries.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R2",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention registration on TEFConnect or completing an application form.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R8",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention uploading a government-issued ID or headshot.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R9",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention matching TEFConnect details with a government-issued ID.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R10",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention TEFConnect or completing mandatory fields in an online application form.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R11",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention attaching an identity card, photo headshot, or uploading documents.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R12",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention submitting the application form.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R14",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention independent third-party experts assessing the business idea.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R15",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention assessment of business viability or operating environment.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R16",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts confirm a well-defined target market with substantial demand.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R17",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts demonstrate a strong grasp of financial management or informed financial decisions.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R18",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "The facts do not mention scalability or business growth potential.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R19",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "The facts do not state that leadership, resilience, or proactive mindset are assessed or possessed.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R21",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "The facts do not mention TEFConnect or training modules.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R22",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "The facts do not mention coaching sessions.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R23",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "The facts do not mention assigned mentors.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R24",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "The facts do not mention additional activities required for the next phase.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R25",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "The facts do not mention a business plan, financial projection, or pitch video.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R26",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "The facts do not state whether the founder is deemed investment-ready.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R27",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact provides a government-issued ID matching TEFConnect details.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R28",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact provides a Business Registration Certificate showing the business name.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R29",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact provides evidence of tax registration in the business name.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R30",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact provides a bank reference letter with the required details.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R31",
+   "status": "met",
+   "fact_ids": [
+    "F4",
+    "F9"
+   ],
+   "reason": "Brian is the only founder and the business is a sole proprietorship, so the co-owner condition does not apply.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R32",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states whether the founder lives with a disability.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R34",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states that the seed capital undertaking was signed.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R35",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention an acknowledgement form, certificate, or alumni onboarding.",
+   "forced": false
+  }
+ ],
+ "drafts": [
+  {
+   "question": "What does your company do?",
+   "status": "pending",
+   "text": "We connect smallholder farmers with buyers through simple SMS messages.",
+   "sentences": [
+    {
+     "text": "We connect smallholder farmers with buyers through simple SMS messages.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What problem do you solve, and for whom?",
+   "status": "pending",
+   "text": "We connect smallholder farmers with buyers through simple SMS messages. We serve smallholder farmers in Kenya.",
+   "sentences": [
+    {
+     "text": "We connect smallholder farmers with buyers through simple SMS messages.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We serve smallholder farmers in Kenya.",
+     "fact_ids": [
+      "F1",
+      "F8"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What traction do you have so far?",
+   "status": "pending",
+   "text": "We have 120 farmers in Kiambu County registered in our pilot. Our pilot is funded by 6,000 USD of personal savings.",
+   "sentences": [
+    {
+     "text": "We have 120 farmers in Kiambu County registered in our pilot.",
+     "fact_ids": [
+      "F2"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our pilot is funded by 6,000 USD of personal savings.",
+     "fact_ids": [
+      "F7"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Who is on your team?",
+   "status": "pending",
+   "text": "We are Brian Otieno, the founder, and a part‑time developer. We have two people on our team.",
+   "sentences": [
+    {
+     "text": "We are Brian Otieno, the founder, and a part‑time developer.",
+     "fact_ids": [
+      "F4"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have two people on our team.",
+     "fact_ids": [
+      "F13"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Why is this program a good fit for your company?",
+   "status": "pending",
+   "text": "We are an eight‑month‑old agritech pre‑seed startup in Kenya with a two‑person team. We have already connected 120 smallholder farmers in Kiambu County to buyers using simple SMS messages. Our pilot is currently funded only by $6,000 of personal savings and we have not yet generated revenue. We do not use machine learning or artificial intelligence, so a program that offers technical guidance would help us build needed capabilities. We are a sole proprietorship founded by a founder with agricultural economics expertise and cooperative experience, making us ready to benefit from program resources.",
+   "sentences": [
+    {
+     "text": "We are an eight‑month‑old agritech pre‑seed startup in Kenya with a two‑person team.",
+     "fact_ids": [
+      "F10",
+      "F11",
+      "F12",
+      "F13",
+      "F8"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have already connected 120 smallholder farmers in Kiambu County to buyers using simple SMS messages.",
+     "fact_ids": [
+      "F2",
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our pilot is currently funded only by $6,000 of personal savings and we have not yet generated revenue.",
+     "fact_ids": [
+      "F7",
+      "F3"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We do not use machine learning or artificial intelligence, so a program that offers technical guidance would help us build needed capabilities.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We are a sole proprietorship founded by a founder with agricultural economics expertise and cooperative experience, making us ready to benefit from program resources.",
+     "fact_ids": [
+      "F4",
+      "F6",
+      "F9"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  }
+ ],
+ "warnings": [],
+ "ablation": [
+  {
+   "requirement_id": "R4",
+   "before": "met",
+   "removed": [
+    "F10"
+   ],
+   "after": "met",
+   "after_cites": [
+    "F1"
+   ]
+  },
+  {
+   "requirement_id": "R31",
+   "before": "met",
+   "removed": [
+    "F4",
+    "F9"
+   ],
+   "after": "unknown",
+   "after_cites": []
+  }
+ ],
+ "match_warnings": [],
+ "matcher": 2,
+ "rematch_seconds": 96.2
+}

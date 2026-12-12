@@ -1,0 +1,540 @@
+{
+ "call": "villgro_eye_health",
+ "founder": "paris_claire",
+ "date": "2026-12-12",
+ "call_sha": "71331da35ef98210",
+ "seconds": {
+  "match": 69.3,
+  "draft": 55.5
+ },
+ "usage": {
+  "match": {
+   "calls": 5,
+   "errors": 0,
+   "prompt_tokens": 3983,
+   "completion_tokens": 5365,
+   "model_seconds": 15.7,
+   "answered_by": [
+    "groq:openai/gpt-oss-120b"
+   ]
+  },
+  "draft": {
+   "calls": 5,
+   "errors": 0,
+   "prompt_tokens": 2986,
+   "completion_tokens": 2073,
+   "model_seconds": 5.0,
+   "answered_by": [
+    "groq:openai/gpt-oss-120b"
+   ]
+  }
+ },
+ "ablation_usage": {
+  "calls": 2,
+  "errors": 0,
+  "prompt_tokens": 1349,
+  "completion_tokens": 620,
+  "model_seconds": 1.7,
+  "answered_by": [
+   "groq:openai/gpt-oss-120b"
+  ]
+ },
+ "verdicts": [
+  {
+   "requirement_id": "R19",
+   "status": "met",
+   "fact_ids": [
+    "F11"
+   ],
+   "reason": "Sector SaaS indicates not biotech.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R20",
+   "status": "met",
+   "fact_ids": [
+    "F2"
+   ],
+   "reason": "Revenue and product show not in excluded categories.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R21",
+   "status": "met",
+   "fact_ids": [
+    "F2"
+   ],
+   "reason": "Has monthly recurring revenue.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R22",
+   "status": "met",
+   "fact_ids": [
+    "F1"
+   ],
+   "reason": "Provides commercial compliance software.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R23",
+   "status": "met",
+   "fact_ids": [
+    "F6"
+   ],
+   "reason": "Raised seed funding, not donor-dependent.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R24",
+   "status": "not_met",
+   "fact_ids": [
+    "F1"
+   ],
+   "reason": "Product is compliance software, unrelated to eye care.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R25",
+   "status": "not_met",
+   "fact_ids": [
+    "F9"
+   ],
+   "reason": "Legal status shows registration in Paris, not Sub-Saharan Africa.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R26",
+   "status": "met",
+   "fact_ids": [
+    "F1",
+    "F9"
+   ],
+   "reason": "Company is a SAS selling software, not a non‑profit or consultancy",
+   "forced": false
+  },
+  {
+   "requirement_id": "R27",
+   "status": "met",
+   "fact_ids": [
+    "F9"
+   ],
+   "reason": "Legal status is a registered SAS",
+   "forced": false
+  },
+  {
+   "requirement_id": "R2",
+   "status": "not_met",
+   "fact_ids": [
+    "F8",
+    "F9"
+   ],
+   "reason": "Company is registered in France, not Sub‑Saharan Africa.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R3",
+   "status": "not_met",
+   "fact_ids": [
+    "F7"
+   ],
+   "reason": "No team members are in Africa.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R4",
+   "status": "not_met",
+   "fact_ids": [
+    "F1",
+    "F4"
+   ],
+   "reason": "Product is data‑protection software, not an eye‑health solution.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R5",
+   "status": "not_met",
+   "fact_ids": [
+    "F2",
+    "F5"
+   ],
+   "reason": "Revenue and customers shown but no partnerships mentioned.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R6",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No information on scaling potential to LMIC markets.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R7",
+   "status": "unknown",
+   "fact_ids": [
+    "F1"
+   ],
+   "reason": "Only data‑protection alignment is evident; responsible innovation and public health not addressed.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R8",
+   "status": "not_met",
+   "fact_ids": [
+    "F1"
+   ],
+   "reason": "No evidence of health impact or improved access.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R9",
+   "status": "not_met",
+   "fact_ids": [
+    "F1",
+    "F4"
+   ],
+   "reason": "Innovation is in compliance software, not eye‑health.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R10",
+   "status": "met",
+   "fact_ids": [
+    "F2"
+   ],
+   "reason": "Monthly recurring revenue of 38,000 EUR from 210 customers (F2).",
+   "forced": false
+  },
+  {
+   "requirement_id": "R11",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No information on LMIC market potential.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R12",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "Insufficient info on leadership strength and operational readiness.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R13",
+   "status": "met",
+   "fact_ids": [
+    "F6",
+    "F12"
+   ],
+   "reason": "Raised 1.2M EUR seed round and at Series A stage (F6,F12).",
+   "forced": false
+  },
+  {
+   "requirement_id": "R14",
+   "status": "not_met",
+   "fact_ids": [
+    "F1"
+   ],
+   "reason": "Product is data protection compliance software, not eye health (F1).",
+   "forced": false
+  },
+  {
+   "requirement_id": "R15",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact about a pitch deck.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R16",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact about a video demo.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R17",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact about completed application form.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R18",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R28",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "AI is used but its role in scalability/impact is not described",
+   "forced": false
+  },
+  {
+   "requirement_id": "R30",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No information about a video demo",
+   "forced": false
+  },
+  {
+   "requirement_id": "R31",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No information about additional documents",
+   "forced": false
+  },
+  {
+   "requirement_id": "R32",
+   "status": "not_met",
+   "fact_ids": [
+    "F1"
+   ],
+   "reason": "Product is data‑protection software, not eye‑care",
+   "forced": false
+  },
+  {
+   "requirement_id": "R33",
+   "status": "met",
+   "fact_ids": [
+    "F2"
+   ],
+   "reason": "Revenue and 210 customers show adoption",
+   "forced": false
+  },
+  {
+   "requirement_id": "R34",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No plan for replication in LMICs provided",
+   "forced": false
+  },
+  {
+   "requirement_id": "R35",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "Facts do not indicate leadership experience or commitment.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R36",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "Facts do not address alignment with health priorities.",
+   "forced": false
+  }
+ ],
+ "drafts": [
+  {
+   "question": "What does your company do?",
+   "status": "pending",
+   "text": "We sell data protection compliance software to small businesses. We use AI to classify documents and flag missing compliance records. Our product is delivered as a software-as-a-service.",
+   "sentences": [
+    {
+     "text": "We sell data protection compliance software to small businesses.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We use AI to classify documents and flag missing compliance records.",
+     "fact_ids": [
+      "F4"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our product is delivered as a software-as-a-service.",
+     "fact_ids": [
+      "F11"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What problem do you solve, and for whom?",
+   "status": "pending",
+   "text": "We solve data protection compliance challenges by using AI to classify documents and flag missing compliance records. We serve small businesses in France and Belgium.",
+   "sentences": [
+    {
+     "text": "We solve data protection compliance challenges by using AI to classify documents and flag missing compliance records.",
+     "fact_ids": [
+      "F1",
+      "F4"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We serve small businesses in France and Belgium.",
+     "fact_ids": [
+      "F1",
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What traction do you have so far?",
+   "status": "pending",
+   "text": "We have a monthly recurring revenue of 38,000 EUR from 210 customers. We serve customers located in France and Belgium. We raised 1.2 million EUR in a seed round in 2025.",
+   "sentences": [
+    {
+     "text": "We have a monthly recurring revenue of 38,000 EUR from 210 customers.",
+     "fact_ids": [
+      "F2"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We serve customers located in France and Belgium.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We raised 1.2 million EUR in a seed round in 2025.",
+     "fact_ids": [
+      "F6"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Who is on your team?",
+   "status": "pending",
+   "text": "We have a team of 9 people. Julien Petit is our co-founder and CTO.",
+   "sentences": [
+    {
+     "text": "We have a team of 9 people.",
+     "fact_ids": [
+      "F13"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Julien Petit is our co-founder and CTO.",
+     "fact_ids": [
+      "F3"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Why is this program a good fit for your company?",
+   "status": "pending",
+   "text": "We sell data protection compliance software to small businesses, which aligns with the program’s focus on compliance solutions. We use AI to classify documents and flag missing compliance records, matching the program’s emphasis on AI-driven compliance tools. We serve customers located in France and Belgium, fitting the program’s European focus. We are a software as a service company at Series A stage with a team of nine people, matching the typical profile the program supports. We generate 38,000 EUR in monthly recurring revenue from 210 customers, showing the traction the program looks for.",
+   "sentences": [
+    {
+     "text": "We sell data protection compliance software to small businesses, which aligns with the program’s focus on compliance solutions.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We use AI to classify documents and flag missing compliance records, matching the program’s emphasis on AI-driven compliance tools.",
+     "fact_ids": [
+      "F4"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We serve customers located in France and Belgium, fitting the program’s European focus.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": true,
+     "issues": [
+      "name 'european' is not in the cited facts"
+     ],
+     "edited": false
+    },
+    {
+     "text": "We are a software as a service company at Series A stage with a team of nine people, matching the typical profile the program supports.",
+     "fact_ids": [
+      "F11",
+      "F12",
+      "F13"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We generate 38,000 EUR in monthly recurring revenue from 210 customers, showing the traction the program looks for.",
+     "fact_ids": [
+      "F2"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": [
+    "Sentence 3: name 'european' is not in the cited facts"
+   ]
+  }
+ ],
+ "ablation": [
+  {
+   "requirement_id": "R10",
+   "before": "met",
+   "removed": [
+    "F2"
+   ],
+   "after": "met",
+   "after_cites": [
+    "F1",
+    "F5"
+   ]
+  },
+  {
+   "requirement_id": "R14",
+   "before": "not_met",
+   "removed": [
+    "F1"
+   ],
+   "after": "unknown",
+   "after_cites": []
+  }
+ ],
+ "matcher": 1,
+ "match_warnings": []
+}

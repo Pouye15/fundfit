@@ -1,0 +1,486 @@
+{
+ "call": "tef_entrepreneurship_programme",
+ "founder": "paris_claire",
+ "date": "2026-12-12",
+ "call_sha": "ee1d955fe0c36e90",
+ "seconds": {
+  "match": 63.5,
+  "draft": 59.0
+ },
+ "usage": {
+  "match": {
+   "calls": 5,
+   "errors": 0,
+   "prompt_tokens": 4330,
+   "completion_tokens": 3634,
+   "model_seconds": 8.6,
+   "answered_by": [
+    "groq:openai/gpt-oss-120b"
+   ]
+  },
+  "draft": {
+   "calls": 5,
+   "errors": 0,
+   "prompt_tokens": 2986,
+   "completion_tokens": 1862,
+   "model_seconds": 6.8,
+   "answered_by": [
+    "groq:openai/gpt-oss-120b"
+   ]
+  }
+ },
+ "ablation_usage": {
+  "calls": 2,
+  "errors": 0,
+  "prompt_tokens": 1381,
+  "completion_tokens": 641,
+  "model_seconds": 2.0,
+  "answered_by": [
+   "groq:openai/gpt-oss-120b"
+  ]
+ },
+ "verdicts": [
+  {
+   "requirement_id": "R3",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R4",
+   "status": "met",
+   "fact_ids": [
+    "F10"
+   ],
+   "reason": "Company age is 30 months (<5 years).",
+   "forced": false
+  },
+  {
+   "requirement_id": "R5",
+   "status": "not_met",
+   "fact_ids": [
+    "F8"
+   ],
+   "reason": "Country is France, not Africa.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R6",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R7",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R13",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts about ineligibility notification or test score.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R33",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No information on document authenticity.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R2",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R8",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R9",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
+   "forced": false
+  },
+  {
+   "requirement_id": "R10",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts about completing mandatory fields.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R11",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts about attaching documents.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R12",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts about submitting the form.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R14",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts about third‑party expert assessment.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R15",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts about viability assessment.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R16",
+   "status": "met",
+   "fact_ids": [
+    "F1",
+    "F2",
+    "F5"
+   ],
+   "reason": "F1, F2 and F5 show a defined target market with demand.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R17",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts about financial management capability.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R18",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "facts do not mention growth potential",
+   "forced": false
+  },
+  {
+   "requirement_id": "R19",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "facts do not describe entrepreneur qualities",
+   "forced": false
+  },
+  {
+   "requirement_id": "R21",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "no information on TEFConnect training completion",
+   "forced": false
+  },
+  {
+   "requirement_id": "R22",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "no information on participation in coaching sessions",
+   "forced": false
+  },
+  {
+   "requirement_id": "R23",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "no information on engagement with mentors",
+   "forced": false
+  },
+  {
+   "requirement_id": "R24",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "no information on completing additional activities",
+   "forced": false
+  },
+  {
+   "requirement_id": "R25",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "no information on business plan, financial projection, or pitch video",
+   "forced": false
+  },
+  {
+   "requirement_id": "R26",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "no information on investment‑ready notification",
+   "forced": false
+  },
+  {
+   "requirement_id": "R27",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No information on ID.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R28",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No information on business registration certificate.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R29",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No information on tax registration.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R30",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No information on bank reference letter.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R31",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No information on partner consent form.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R32",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No information on medical report.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R34",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No information on seed capital undertaking signature.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R35",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts address the requirement",
+   "forced": false
+  }
+ ],
+ "drafts": [
+  {
+   "question": "What does your company do?",
+   "status": "pending",
+   "text": "We sell data protection compliance software to small businesses. We use AI to classify documents and flag missing compliance records. Our product is delivered as a software-as-a-service.",
+   "sentences": [
+    {
+     "text": "We sell data protection compliance software to small businesses.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We use AI to classify documents and flag missing compliance records.",
+     "fact_ids": [
+      "F4"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our product is delivered as a software-as-a-service.",
+     "fact_ids": [
+      "F11"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What problem do you solve, and for whom?",
+   "status": "pending",
+   "text": "We solve data protection compliance challenges by using AI to classify documents and flag missing compliance records. We serve small businesses in France and Belgium.",
+   "sentences": [
+    {
+     "text": "We solve data protection compliance challenges by using AI to classify documents and flag missing compliance records.",
+     "fact_ids": [
+      "F1",
+      "F4"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We serve small businesses in France and Belgium.",
+     "fact_ids": [
+      "F1",
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What traction do you have so far?",
+   "status": "pending",
+   "text": "We have a monthly recurring revenue of 38,000 EUR from 210 customers. We serve customers located in France and Belgium. We raised 1.2 million EUR in a seed round in 2025.",
+   "sentences": [
+    {
+     "text": "We have a monthly recurring revenue of 38,000 EUR from 210 customers.",
+     "fact_ids": [
+      "F2"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We serve customers located in France and Belgium.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We raised 1.2 million EUR in a seed round in 2025.",
+     "fact_ids": [
+      "F6"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Who is on your team?",
+   "status": "pending",
+   "text": "We have a team of nine people. Julien Petit is our co‑founder and CTO.",
+   "sentences": [
+    {
+     "text": "We have a team of nine people.",
+     "fact_ids": [
+      "F13"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Julien Petit is our co‑founder and CTO.",
+     "fact_ids": [
+      "F3"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Why is this program a good fit for your company?",
+   "status": "pending",
+   "text": "We sell data protection compliance software to small businesses. We use AI to classify documents and flag missing compliance records. Our business is a software as a service company. We have a team of nine people. All of our customers are located in France and Belgium.",
+   "sentences": [
+    {
+     "text": "We sell data protection compliance software to small businesses.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We use AI to classify documents and flag missing compliance records.",
+     "fact_ids": [
+      "F4"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our business is a software as a service company.",
+     "fact_ids": [
+      "F11"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have a team of nine people.",
+     "fact_ids": [
+      "F13"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "All of our customers are located in France and Belgium.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  }
+ ],
+ "ablation": [
+  {
+   "requirement_id": "R4",
+   "before": "met",
+   "removed": [
+    "F10"
+   ],
+   "after": "unknown",
+   "after_cites": []
+  },
+  {
+   "requirement_id": "R5",
+   "before": "not_met",
+   "removed": [
+    "F8"
+   ],
+   "after": "not_met",
+   "after_cites": [
+    "F7"
+   ]
+  }
+ ],
+ "matcher": 1,
+ "match_warnings": []
+}

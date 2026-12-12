@@ -1,0 +1,302 @@
+{
+ "call": "google_startups_africa",
+ "founder": "dakar_amina",
+ "date": "2026-12-12",
+ "call_sha": "9192851ffc926015",
+ "seconds": {
+  "match": 2.5,
+  "draft": 60.2
+ },
+ "usage": {
+  "match": {
+   "calls": 2,
+   "errors": 1,
+   "prompt_tokens": 1026,
+   "completion_tokens": 3932,
+   "model_seconds": 41.0,
+   "answered_by": [
+    "openrouter:nvidia/nemotron-3.5-super-vl:free"
+   ]
+  },
+  "draft": {
+   "calls": 5,
+   "errors": 0,
+   "prompt_tokens": 3126,
+   "completion_tokens": 2059,
+   "model_seconds": 6.6,
+   "answered_by": [
+    "groq:openai/gpt-oss-120b"
+   ]
+  }
+ },
+ "ablation_usage": {
+  "calls": 2,
+  "errors": 0,
+  "prompt_tokens": 1486,
+  "completion_tokens": 4593,
+  "model_seconds": 28.4,
+  "answered_by": [
+   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+  ]
+ },
+ "verdicts": [
+  {
+   "requirement_id": "R1",
+   "status": "met",
+   "fact_ids": [
+    "F2",
+    "F3"
+   ],
+   "reason": "F2 and F3 show 350 paying merchants and monthly revenue, demonstrating traction.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R2",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states the total addressable market size or that the growth model is defensible.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R3",
+   "status": "met",
+   "fact_ids": [
+    "F4",
+    "F5"
+   ],
+   "reason": "F4 shows a full-time CTO and F5 shows machine learning use for fraud detection.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R4",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states that the CTO or technical roles commit to program sessions.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R7",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states that founders or team members are available for all program elements.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R8",
+   "status": "met",
+   "fact_ids": [
+    "F5"
+   ],
+   "reason": "F5 shows the startup uses machine learning to detect fraudulent transactions.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R9",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact addresses eligibility criteria for Google product credit offerings.",
+   "forced": false
+  }
+ ],
+ "drafts": [
+  {
+   "question": "What does your company do?",
+   "status": "pending",
+   "text": "We provide a mobile payments app for market traders in Dakar. We use machine learning to detect fraudulent transactions.",
+   "sentences": [
+    {
+     "text": "We provide a mobile payments app for market traders in Dakar.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We use machine learning to detect fraudulent transactions.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What problem do you solve, and for whom?",
+   "status": "pending",
+   "text": "We provide a mobile payments app that enables market traders in Dakar to accept digital payments and protect them from fraud using machine learning.",
+   "sentences": [
+    {
+     "text": "We provide a mobile payments app that enables market traders in Dakar to accept digital payments and protect them from fraud using machine learning.",
+     "fact_ids": [
+      "F1",
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What traction do you have so far?",
+   "status": "pending",
+   "text": "We have 350 paying merchants who pay a monthly subscription. Our monthly revenue is 2,600,000 XOF. We have been operating for 20 months. Our team consists of 5 people.",
+   "sentences": [
+    {
+     "text": "We have 350 paying merchants who pay a monthly subscription.",
+     "fact_ids": [
+      "F2"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our monthly revenue is 2,600,000 XOF.",
+     "fact_ids": [
+      "F3"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have been operating for 20 months.",
+     "fact_ids": [
+      "F11"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our team consists of 5 people.",
+     "fact_ids": [
+      "F14"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Who is on your team?",
+   "status": "pending",
+   "text": "We have Moussa Ndiaye as our co‑founder and CTO, working full time on the product. We have Amina Diallo as our CEO, who previously worked for 4 years in a retail bank. Our team consists of five people.",
+   "sentences": [
+    {
+     "text": "We have Moussa Ndiaye as our co‑founder and CTO, working full time on the product.",
+     "fact_ids": [
+      "F4"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have Amina Diallo as our CEO, who previously worked for 4 years in a retail bank.",
+     "fact_ids": [
+      "F6"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our team consists of five people.",
+     "fact_ids": [
+      "F14"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Why is this program a good fit for your company?",
+   "status": "pending",
+   "text": "We are a mobile payments app for market traders in Dakar, operating as a SARL registered in Senegal. We have 350 paying merchants who generate monthly revenue of 2,600,000 XOF, showing traction for a seed‑stage fintech. We use machine learning to detect fraudulent transactions, aligning with programs that support advanced technology development. We plan to expand to Ivory Coast and Ghana within 18 months, and the program could help us scale this regional growth.",
+   "sentences": [
+    {
+     "text": "We are a mobile payments app for market traders in Dakar, operating as a SARL registered in Senegal.",
+     "fact_ids": [
+      "F1",
+      "F9",
+      "F10"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have 350 paying merchants who generate monthly revenue of 2,600,000 XOF, showing traction for a seed‑stage fintech.",
+     "fact_ids": [
+      "F2",
+      "F3",
+      "F13",
+      "F12"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We use machine learning to detect fraudulent transactions, aligning with programs that support advanced technology development.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We plan to expand to Ivory Coast and Ghana within 18 months, and the program could help us scale this regional growth.",
+     "fact_ids": [
+      "F7"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  }
+ ],
+ "warnings": [],
+ "ablation": [
+  {
+   "requirement_id": "R8",
+   "before": "met",
+   "removed": [
+    "F5"
+   ],
+   "after": "unknown",
+   "after_cites": []
+  },
+  {
+   "requirement_id": "R1",
+   "before": "met",
+   "removed": [
+    "F2",
+    "F3"
+   ],
+   "after": "unknown",
+   "after_cites": [
+    "F13"
+   ]
+  }
+ ],
+ "match_warnings": [],
+ "matcher": 2,
+ "rematch_seconds": 41.0
+}

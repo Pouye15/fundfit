@@ -36,6 +36,9 @@ Rules:
 - "fact_ids" lists the ids of the facts you relied on. Use only ids from the fact list.
 - "met" and "not_met" need at least one fact id. Without a fact, answer "unknown".
 - "reason" is one short sentence that points to the fact. Do not add information.
+- "meaning" says how to read the quoted words. A quote can be one item of a list of EXCLUDED
+  applicants or projects. For an exclusion, "met" means the founder is NOT in the excluded
+  group, and "not_met" means the founder IS in it.
 - A requirement marked "preference" is a wish of the call, not a condition. Judge it the same
   way (met, not_met or unknown); the human decides how much it matters.
 - Return one verdict per requirement, using the requirement id exactly.
@@ -59,7 +62,8 @@ class MatchResult(BaseModel):
 
 def build_messages(requirements: Sequence[Requirement], facts: Sequence[Fact]) -> list[dict]:
     reqs = "\n".join(
-        f'{r.id} [{r.kind}{", preference" if r.soft else ""}] "{r.quote}"' for r in requirements
+        f'{r.id} [{r.kind}{", preference" if r.soft else ""}] "{r.quote}" (meaning: {r.text})'
+        for r in requirements
     )
     fact_lines = "\n".join(f"{f.id}: {f.text}" for f in facts)
     return [

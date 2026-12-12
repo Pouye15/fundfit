@@ -1,0 +1,521 @@
+{
+ "call": "tef_entrepreneurship_programme",
+ "founder": "dakar_amina",
+ "date": "2026-12-12",
+ "call_sha": "ee1d955fe0c36e90",
+ "seconds": {
+  "match": 62.4,
+  "draft": 60.5
+ },
+ "usage": {
+  "match": {
+   "calls": 5,
+   "errors": 0,
+   "prompt_tokens": 5187,
+   "completion_tokens": 14158,
+   "model_seconds": 89.1,
+   "answered_by": [
+    "openrouter:nvidia/nemotron-3.5-super-vl:free"
+   ]
+  },
+  "draft": {
+   "calls": 5,
+   "errors": 0,
+   "prompt_tokens": 3126,
+   "completion_tokens": 2322,
+   "model_seconds": 5.6,
+   "answered_by": [
+    "groq:openai/gpt-oss-120b"
+   ]
+  }
+ },
+ "ablation_usage": {
+  "calls": 2,
+  "errors": 0,
+  "prompt_tokens": 1486,
+  "completion_tokens": 4713,
+  "model_seconds": 29.9,
+  "answered_by": [
+   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+  ]
+ },
+ "verdicts": [
+  {
+   "requirement_id": "R3",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states the founder is African or at least 18 years old.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R4",
+   "status": "met",
+   "fact_ids": [
+    "F11"
+   ],
+   "reason": "Company age is 20 months, which is no older than 5 years.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R5",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states the founder resides in Africa or plans to establish the business in Africa.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R6",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states whether the founder previously benefited from any TEF programme.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R7",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states whether the founder previously applied in the same application window of the same year.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R13",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention the business assessment test or minimum score.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R33",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention document authenticity or past beneficiaries.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R2",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states the founder registered on TEFConnect or completed the application form.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R8",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states the founder uploaded a government-issued ID or headshot.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R9",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states the founder's TEFConnect details match their government-issued ID.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R10",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention TEFConnect or the online application form.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R11",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention identity card, photo headshot, or document uploads.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R12",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention submitting the application form.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R14",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention independent third-party experts assessing the business idea.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R15",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention viability assessment of the business idea.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R16",
+   "status": "met",
+   "fact_ids": [
+    "F1",
+    "F2"
+   ],
+   "reason": "F1 identifies market traders in Dakar as the target market and F2 shows 350 paying merchants, indicating demand.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R17",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts demonstrate a strong grasp of financial management or informed financial decisions.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R18",
+   "status": "met",
+   "fact_ids": [
+    "F2",
+    "F3",
+    "F7"
+   ],
+   "reason": "Facts show 350 paying merchants, monthly revenue, and explicit plans to expand to Ivory Coast and Ghana within 18 months.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R19",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact mentions leadership qualities, resilience, or a proactive mindset.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R21",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact mentions completion of TEFConnect training modules.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R22",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact mentions participation in coaching sessions.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R23",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact mentions engagement with assigned mentors.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R24",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact mentions completion of additional required activities or assessments.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R25",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact mentions submission of a business plan, financial projection, or pitch video.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R26",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact states the founder is deemed investment-ready for seed capital disbursement.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R27",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention a government-issued ID.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R28",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention a Business Registration Certificate.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R29",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention tax registration.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R30",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention a bank reference letter.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R31",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention a Partner Consent form.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R32",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention a medical report or disability.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R34",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No facts mention signing the seed capital undertaking.",
+   "forced": false
+  },
+  {
+   "requirement_id": "R35",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No fact mentions an acknowledgement form, certificate, or alumni onboarding.",
+   "forced": false
+  }
+ ],
+ "drafts": [
+  {
+   "question": "What does your company do?",
+   "status": "pending",
+   "text": "We provide a mobile payments app for market traders in Dakar. We use machine learning to detect fraudulent transactions.",
+   "sentences": [
+    {
+     "text": "We provide a mobile payments app for market traders in Dakar.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We use machine learning to detect fraudulent transactions.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What problem do you solve, and for whom?",
+   "status": "pending",
+   "text": "We provide a mobile payments app for market traders in Dakar. We address fraud risk by using machine learning to detect fraudulent transactions.",
+   "sentences": [
+    {
+     "text": "We provide a mobile payments app for market traders in Dakar.",
+     "fact_ids": [
+      "F1"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We address fraud risk by using machine learning to detect fraudulent transactions.",
+     "fact_ids": [
+      "F5"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "What traction do you have so far?",
+   "status": "pending",
+   "text": "We have 350 paying merchants who pay a monthly subscription. Our monthly revenue is 2,600,000 XOF. We have been operating for 20 months. Our team consists of 5 people. We have not received any grant or outside investment so far.",
+   "sentences": [
+    {
+     "text": "We have 350 paying merchants who pay a monthly subscription.",
+     "fact_ids": [
+      "F2"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our monthly revenue is 2,600,000 XOF.",
+     "fact_ids": [
+      "F3"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have been operating for 20 months.",
+     "fact_ids": [
+      "F11"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our team consists of 5 people.",
+     "fact_ids": [
+      "F14"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have not received any grant or outside investment so far.",
+     "fact_ids": [
+      "F8"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Who is on your team?",
+   "status": "pending",
+   "text": "We have Moussa Ndiaye as our co‑founder and CTO, working full time on the product. We have Amina Diallo as our CEO, who previously worked for 4 years in a retail bank. Our team consists of five people.",
+   "sentences": [
+    {
+     "text": "We have Moussa Ndiaye as our co‑founder and CTO, working full time on the product.",
+     "fact_ids": [
+      "F4"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have Amina Diallo as our CEO, who previously worked for 4 years in a retail bank.",
+     "fact_ids": [
+      "F6"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our team consists of five people.",
+     "fact_ids": [
+      "F14"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  },
+  {
+   "question": "Why is this program a good fit for your company?",
+   "status": "pending",
+   "text": "We are a mobile payments app for market traders in Dakar, operating in Senegal. We have 350 paying merchants who pay a monthly subscription and generate monthly revenue of 2,600,000 XOF. Our team includes a full‑time CTO who leads product development and a CEO with four years of retail banking experience, and we use machine learning to detect fraudulent transactions. We are a seed‑stage fintech with a SARL legal status, a five‑person team, and we have not received any grant or outside investment, so we are seeking support to expand to Ivory Coast and Ghana within 18 months. The program aligns with our need for resources to scale our solution across new markets while leveraging our existing traction and technology.",
+   "sentences": [
+    {
+     "text": "We are a mobile payments app for market traders in Dakar, operating in Senegal.",
+     "fact_ids": [
+      "F1",
+      "F9"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We have 350 paying merchants who pay a monthly subscription and generate monthly revenue of 2,600,000 XOF.",
+     "fact_ids": [
+      "F2",
+      "F3"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "Our team includes a full‑time CTO who leads product development and a CEO with four years of retail banking experience, and we use machine learning to detect fraudulent transactions.",
+     "fact_ids": [
+      "F4",
+      "F5",
+      "F6"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "We are a seed‑stage fintech with a SARL legal status, a five‑person team, and we have not received any grant or outside investment, so we are seeking support to expand to Ivory Coast and Ghana within 18 months.",
+     "fact_ids": [
+      "F8",
+      "F7",
+      "F10",
+      "F13",
+      "F14"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    },
+    {
+     "text": "The program aligns with our need for resources to scale our solution across new markets while leveraging our existing traction and technology.",
+     "fact_ids": [
+      "F2",
+      "F3",
+      "F5",
+      "F7",
+      "F8"
+     ],
+     "unsupported": false,
+     "issues": [],
+     "edited": false
+    }
+   ],
+   "flags": []
+  }
+ ],
+ "warnings": [],
+ "ablation": [
+  {
+   "requirement_id": "R4",
+   "before": "met",
+   "removed": [
+    "F11"
+   ],
+   "after": "unknown",
+   "after_cites": [
+    "F1",
+    "F2",
+    "F3",
+    "F10"
+   ]
+  },
+  {
+   "requirement_id": "R16",
+   "before": "met",
+   "removed": [
+    "F1",
+    "F2"
+   ],
+   "after": "unknown",
+   "after_cites": []
+  }
+ ],
+ "match_warnings": [],
+ "matcher": 2,
+ "rematch_seconds": 89.1
+}
