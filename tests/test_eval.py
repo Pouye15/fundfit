@@ -3,7 +3,7 @@
 import yaml
 
 from eval import metrics
-from eval.gold import check_gold, is_filled, template
+from eval.gold import KINDS, check_gold, is_filled, template
 from eval.report import build_report
 
 TEXT = "Applicants must be registered in Kenya. Teams should ideally include a woman founder."
@@ -86,3 +86,8 @@ def test_report_says_not_measured_without_gold():
     assert "Extraction and citations" in report
     if "Gold lists filled and valid: **0 of" in report:
         assert "not measured" in report
+
+
+def test_form_lists_the_kinds_the_app_uses():
+    assert "criterion" in KINDS and "scoring" not in KINDS
+    assert " | ".join(KINDS) in template("c", ["f"])

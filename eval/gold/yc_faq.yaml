@@ -9,7 +9,7 @@ requirements: []
 # requirements:
 #   - id: G1
 #     quote: "one sentence or list item copied from samples/calls/yc_faq.txt"
-#     kind: eligibility             # knockout | eligibility | scoring | document | deadline
+#     kind: eligibility             # eligibility | knockout | document | criterion | deadline
 #     soft: false                   # true for a preference ("ideally", "preferably")
 founders:
   dakar_amina:

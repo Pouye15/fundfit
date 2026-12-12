@@ -9,14 +9,16 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from typing import get_args
 
 import yaml
 
 from fundfit.citations import find_quote
 from fundfit.sample_mode import list_calls, list_founders, load_call
+from fundfit.schemas import RequirementKind
 
 GOLD_DIR = Path(__file__).resolve().parent / "gold"
-KINDS = ("knockout", "eligibility", "scoring", "document", "deadline")
+KINDS = get_args(RequirementKind)
 STATUSES = ("met", "not_met", "unknown")
 OVERALL = ("eligible", "not_eligible", "unclear")
 CASE_MINUTES = (
@@ -50,7 +52,7 @@ requirements: []
 # requirements:
 #   - id: G1
 #     quote: "one sentence or list item copied from samples/calls/{call}.txt"
-#     kind: eligibility             # knockout | eligibility | scoring | document | deadline
+#     kind: eligibility             # {" | ".join(KINDS)}
 #     soft: false                   # true for a preference ("ideally", "preferably")
 founders:
 {blocks}"""
