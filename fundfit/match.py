@@ -3,7 +3,8 @@
 The model proposes a verdict, but the code has the last word. Hard rules:
 - a verdict that cites no fact id is forced to ``unknown``;
 - a verdict that cites a fact id that does not exist is forced to ``unknown``.
-Knockout requirements are listed first. All calls go through the provider
+Knockout requirements are listed first. Requirements that are only informative (deadlines)
+are never sent to the model: they get no verdict. All calls go through the provider
 objects given by the caller, so they share the rate limiter and the cache of
 the extraction calls.
 """
@@ -35,6 +36,8 @@ Rules:
 - "fact_ids" lists the ids of the facts you relied on. Use only ids from the fact list.
 - "met" and "not_met" need at least one fact id. Without a fact, answer "unknown".
 - "reason" is one short sentence that points to the fact. Do not add information.
+- A requirement marked "preference" is a wish of the call, not a condition. Judge it the same
+  way (met, not_met or unknown); the human decides how much it matters.
 - Return one verdict per requirement, using the requirement id exactly.
 
 REQUIREMENTS:
@@ -55,7 +58,9 @@ class MatchResult(BaseModel):
 
 
 def build_messages(requirements: Sequence[Requirement], facts: Sequence[Fact]) -> list[dict]:
-    reqs = "\n".join(f'{r.id} [{r.kind}] "{r.quote}"' for r in requirements)
+    reqs = "\n".join(
+        f'{r.id} [{r.kind}{", preference" if r.soft else ""}] "{r.quote}"' for r in requirements
+    )
     fact_lines = "\n".join(f"{f.id}: {f.text}" for f in facts)
     return [
         {"role": "system", "content": SYSTEM},
@@ -139,6 +144,7 @@ def match_requirements(
     step: str = "match",
 ) -> MatchResult:
     result = MatchResult()
+    requirements = [r for r in requirements if not r.informative]  # deadlines: informative only
     facts = profile.fact_table()
     valid = {f.id for f in facts}
     verdicts: list[Verdict] = []

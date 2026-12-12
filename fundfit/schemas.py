@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 
 RequirementKind = Literal["eligibility", "knockout", "document", "criterion", "deadline"]
 Confidence = Literal["high", "medium"]
+INFORMATIVE_KINDS = ("deadline",)  # displayed as "informative", not matched with facts
 VerdictStatus = Literal["met", "not_met", "unknown"]
 
 FACT_ID_PATTERN = r"^F[0-9]+$"
@@ -20,6 +21,11 @@ class RawRequirement(BaseModel):
     kind: RequirementKind
     text: str = Field(min_length=1, description="Short paraphrase of the requirement")
     quote: str = Field(min_length=1, description="Exact words copied from the call")
+    soft: bool = Field(
+        default=False,
+        description="True for a preference or wish (ideally, preferably, should), "
+        "false for an obligation (must, required, only)",
+    )
 
 
 class ExtractionOutput(BaseModel):
@@ -40,6 +46,12 @@ class Requirement(BaseModel):
     found_by: list[str] = Field(min_length=1, description="Models that found it")
     confidence: Confidence
     approx: bool = Field(default=False, description="Quote matched only approximately")
+    soft: bool = Field(default=False, description="A preference, not a knockout")
+
+    @property
+    def informative(self) -> bool:
+        """Shown to the human but never compared with the founder's facts."""
+        return self.kind in INFORMATIVE_KINDS
 
 
 class RejectedRequirement(BaseModel):

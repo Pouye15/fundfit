@@ -180,3 +180,30 @@ def test_matching_shares_limiter_and_cache_with_other_calls(tmp_path):
     before = len(t["slept"])
     res = match_requirements([req(1)], PROFILE, chat)
     assert res.cache_hits == 1 and res.calls == 0 and len(t["slept"]) == before
+
+
+def test_deadlines_are_informative_and_never_sent_to_the_model():
+    reqs = [req(1), req(2, "deadline"), req(3)]
+    chat = FakeProvider(script=[reply(("R1", "unknown", [], ""), ("R3", "unknown", [], ""))])
+    res = match_requirements(reqs, PROFILE, chat)
+    assert [v.requirement_id for v in res.verdicts] == ["R1", "R3"]  # no verdict for R2
+    user = chat.calls[0][-1]["content"]
+    assert "R2" not in user and "R1" in user and "R3" in user
+
+
+def test_only_deadlines_means_no_model_call_and_no_verdict():
+    chat = FakeProvider(script=[])
+    res = match_requirements([req(1, "deadline")], PROFILE, chat)
+    assert chat.calls == [] and res.verdicts == []
+
+
+def test_deadlines_are_skipped_even_when_there_are_no_facts():
+    res = match_requirements([req(1), req(2, "deadline")], FounderProfile(), FakeProvider())
+    assert [v.requirement_id for v in res.verdicts] == ["R1"]
+
+
+def test_preference_is_marked_in_the_prompt():
+    soft = req(1).model_copy(update={"soft": True})
+    chat = FakeProvider(script=[reply(("R1", "unknown", [], ""))])
+    match_requirements([soft], PROFILE, chat)
+    assert 'R1 [eligibility, preference] "quote 1"' in chat.calls[0][-1]["content"]

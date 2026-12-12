@@ -256,3 +256,43 @@ def test_list_marker_is_left_out_of_the_highlight():
     res = extract_requirements(text, [a])
     assert [r.quote for r in res.requirements] == ["Startups demonstrating traction", "Deeply"]
     assert all(text[r.start : r.end] == r.quote for r in res.requirements)
+
+
+def reply_soft(*items):
+    """Items are (kind, quote, soft)."""
+    return json.dumps(
+        {
+            "requirements": [
+                {"kind": k, "text": "t", "quote": q, "soft": soft} for k, q, soft in items
+            ]
+        }
+    )
+
+
+def test_soft_flag_is_kept_and_defaults_to_false():
+    a = FakeProvider("groq", "a", script=[reply(("eligibility", Q_REG))])  # no "soft" key at all
+    assert extract_requirements(CALL, [a]).requirements[0].soft is False
+    a = FakeProvider("groq", "a", script=[reply_soft(("criterion", Q_DECK, True))])
+    assert extract_requirements(CALL, [a]).requirements[0].soft is True
+
+
+def test_a_requirement_is_soft_only_if_every_finder_says_so():
+    a, b = two_models(
+        [reply_soft(("criterion", Q_DECK, True), ("criterion", Q_AGE, True))],
+        [reply_soft(("criterion", Q_DECK, True), ("criterion", Q_AGE, False))],
+    )
+    res = extract_requirements(CALL, [a, b])
+    assert by_quote(res, Q_DECK).soft is True
+    assert by_quote(res, Q_AGE).soft is False  # when in doubt, the stricter reading
+
+
+def test_a_knockout_is_never_soft():
+    a, b = two_models([reply_soft(("knockout", Q_SIZE, True))], [reply()])
+    (req,) = extract_requirements(CALL, [a, b]).requirements
+    assert req.kind == "knockout" and req.soft is False
+
+
+def test_prompt_explains_the_soft_flag():
+    a, b = two_models([reply()], [reply()])
+    extract_requirements(CALL, [a, b])
+    assert '"soft"' in a.calls[0][-1]["content"] and "preferably" in a.calls[0][-1]["content"]

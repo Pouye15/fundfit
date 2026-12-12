@@ -33,6 +33,7 @@ from .export import render_markdown
 from .extract import Chat, ExtractionResult, merge_candidates, run_models
 from .match import match_requirements
 from .schemas import (
+    INFORMATIVE_KINDS,
     Decision,
     Draft,
     DraftSentence,
@@ -212,7 +213,8 @@ def build_graph(deps: Deps, checkpointer: Any = None):
         items = review_items(state["requirements"], state["verdicts"])
         payload = {
             "checkpoint": 1,
-            "items": items,  # knockouts first
+            "items": items,  # knockouts first; informative requirements have no verdict
+            "informative": [r for r in state["requirements"] if r["kind"] in INFORMATIVE_KINDS],
             "knockouts": [i for i in items if i["requirement"]["kind"] == "knockout"],
             "unknowns": [i for i in items if i["verdict"]["status"] == "unknown"],
             "to_confirm": [i for i in items if i["requirement"]["confidence"] == "medium"],

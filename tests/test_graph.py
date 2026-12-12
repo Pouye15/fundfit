@@ -28,6 +28,7 @@ CALL = (
 Q_REG = "Applicants must be registered companies in an African country."
 Q_AGE = "Founders must be at least 18 years old."
 Q_SIZE = "Startups with more than 50 employees are not eligible."
+Q_DATE = "Applications close on March 18, 2026."
 Q_FAKE = "Founders must have raised at least $1 million."  # not in the call
 
 PROFILE = FounderProfile(
@@ -363,3 +364,36 @@ def test_bad_inputs_are_rejected_before_any_model_call():
     with pytest.raises(ValueError, match="too long"):
         FundFitRun(deps).start(call_text="x" * 60_001, profile=PROFILE)
     assert parts["a"].calls == []
+
+
+def test_deadline_requirements_are_informative_at_checkpoint_1_and_in_the_export():
+    a = FakeProvider(
+        "groq",
+        "a",
+        script=[
+            json.dumps(
+                {
+                    "requirements": [
+                        {"kind": "deadline", "text": "closing", "quote": Q_DATE},
+                        {"kind": "eligibility", "text": "reg", "quote": Q_REG, "soft": True},
+                    ]
+                }
+            )
+        ],
+    )
+    m = FakeProvider("groq", "m", script=[verdicts(("R1", "not_met", ["F3"]))])
+    d = FakeProvider("groq", "d", script=[GOOD_DRAFT_1])
+    run = FundFitRun(Deps(extractors=[a], matcher=m, drafter=d))
+    snap = run.start(
+        call_text=CALL, profile=PROFILE, call_name="Soft call", questions=QUESTIONS[:1]
+    )
+    pending = snap.pending
+    assert [r["id"] for r in pending["informative"]] == ["R2"]  # the deadline
+    assert [i["requirement"]["id"] for i in pending["items"]] == ["R1"]  # it has no verdict
+    assert pending["items"][0]["requirement"]["soft"] is True
+    assert "Applications close" not in m.calls[0][-1]["content"]  # never sent to the model
+    run.resume({"choice": "apply", "note": "Fine."})
+    done = run.resume([{"index": 0, "action": "approve"}])
+    md = done.values["export_markdown"]
+    assert "1 requirements compared" in md and "preferences, not knockouts" in md
+    assert "Key dates (informative" in md and "- Applications close on March 18, 2026." in md

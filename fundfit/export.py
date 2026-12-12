@@ -33,13 +33,21 @@ def render_markdown(
     lines += [f"Exported on {now:%Y-%m-%d %H:%M} UTC.", ""]
 
     counts = {s: sum(v.status == s for v in verdicts) for s in ("met", "not_met", "unknown")}
+    soft_ids = {r.id for r in requirements if r.soft}
+    soft_not_met = sum(v.status == "not_met" and v.requirement_id in soft_ids for v in verdicts)
     lines += [
         "## Eligibility summary",
         "",
-        f"{len(requirements)} requirements: {counts['met']} met, {counts['not_met']} not met, "
-        f"{counts['unknown']} unknown.",
+        f"{len(verdicts)} requirements compared with the founder's facts: {counts['met']} met, "
+        f"{counts['not_met']} not met, {counts['unknown']} unknown.",
         "",
     ]
+    if soft_not_met:
+        lines += [f"{soft_not_met} of the unmet requirements are preferences, not knockouts.", ""]
+    dates = [r for r in requirements if r.informative]
+    if dates:
+        lines += ["Key dates (informative, not compared with facts):", ""]
+        lines += [f"- {r.quote}" for r in dates] + [""]
 
     approved = [d for d in drafts if d.status in ("approved", "edited")]
     removed = 0

@@ -49,6 +49,9 @@ Rules:
 - "quote" must be copied from the call EXACTLY, character for character: one sentence or one
   clause, never a summary, never several separate passages joined together.
 - "text" is a short paraphrase in your own words.
+- "soft" is true when the call only states a preference or wish ("ideally", "preferably",
+  "should", "encouraged", "if possible"), and false for an obligation ("must", "required",
+  "only", "not eligible"). A knockout is never soft.
 - One requirement per item. Do not repeat a requirement.
 - If the call contains no requirement, return {"requirements": []}.
 
@@ -97,6 +100,7 @@ class Candidate(BaseModel):
     end: int
     approx: bool
     model: str
+    soft: bool = False
 
 
 class ExtractionRun(BaseModel):
@@ -119,6 +123,7 @@ class _Cluster:
     end: int
     approx: bool
     kind: RequirementKind
+    soft: bool = False
     found_by: list[str] = field(default_factory=list)
 
 
@@ -185,10 +190,13 @@ def _merge(candidates: list[Candidate], call_text: str) -> list[_Cluster]:
                     cluster.start, cluster.end, cluster.approx = cand.start, cand.end, False
                 if cand.kind == "knockout":  # when in doubt, show the stricter reading
                     cluster.kind = "knockout"
+                cluster.soft = cluster.soft and cand.soft  # soft only if every finder says so
                 break
         else:
             clusters.append(
-                _Cluster(cand, cand.start, cand.end, cand.approx, cand.kind, [cand.model])
+                _Cluster(
+                    cand, cand.start, cand.end, cand.approx, cand.kind, cand.soft, [cand.model]
+                )
             )
     return clusters
 
@@ -258,6 +266,7 @@ def merge_candidates(call_text: str, run: ExtractionRun) -> ExtractionResult:
                 found_by=cluster.found_by,
                 confidence="high" if len(cluster.found_by) >= 2 else "medium",
                 approx=cluster.approx,
+                soft=cluster.soft and cluster.kind != "knockout",
             )
         )
     if len(run.stats) < 2:
@@ -296,6 +305,7 @@ def _locate(
         end=match.end,
         approx=match.approx,
         model=model,
+        soft=raw.soft,
     )
     return candidate, None
 
