@@ -4,6 +4,7 @@ from fundfit.ui_helpers import (
     facts_to_text,
     highlight_html,
     md_escape,
+    merge_env,
     requirement_labels,
 )
 
@@ -50,3 +51,10 @@ def test_facts_roundtrip():
     facts = facts_from_text("  first fact \n\nsecond fact\n")
     assert [f.id for f in facts] == ["F1", "F2"]
     assert facts_from_text(facts_to_text(facts)) == facts
+
+
+def test_hosting_secrets_complete_the_environment():
+    env = merge_env({"GROQ_API_KEY": "from-env"}, {"GROQ_API_KEY": "x", "FUNDFIT_HOSTED": 1})
+    assert env["GROQ_API_KEY"] == "from-env"
+    assert env["FUNDFIT_HOSTED"] == "1"
+    assert "OTHER" not in merge_env({}, {"OTHER": "y"})

@@ -6,8 +6,32 @@ FundFit reads a call, finds its requirements with **exact quotes**, compares the
 founder's facts, and drafts application answers using **only those facts**. A human decides at
 two checkpoints: (1) apply or not, (2) validate each answer.
 
-Status: work in progress (hackathon project). See [docs/DEVLOG.md](docs/DEVLOG.md) for the
-current state and next steps.
+Hackathon project. State and next steps: [docs/DEVLOG.md](docs/DEVLOG.md). Measured results:
+[eval/REPORT.md](eval/REPORT.md). Hosting: [docs/DEPLOY.md](docs/DEPLOY.md).
+
+## The problem
+
+A small team loses hours reading a funding call to learn whether it may apply, then writes
+answers under pressure. FundFit shortens the first read and shows its evidence, so that the
+founder can check it. It never decides for them and never invents a fact.
+
+## How it works
+
+```
+call (text, PDF, web page) ─► extract (2 models) ─► merge ─► match ─► CHECKPOINT 1 (apply?)
+                                                                        │
+                export ◄─ CHECKPOINT 2 (each answer) ◄─ check ◄─ draft ◄┘
+```
+
+| Step | Who | Guard rail |
+| --- | --- | --- |
+| Extract | two models, independently | a quote that is not in the call text is dropped |
+| Merge | code | one model only = "to confirm" |
+| Match | a model | no valid fact cited = `unknown`; dates are not compared |
+| Checkpoint 1 | **the founder** | a reason is required |
+| Draft | a model | receives only the founder's facts |
+| Check | code | numbers, names, currencies and months must be in the cited facts |
+| Checkpoint 2 | **the founder** | nothing is approved automatically |
 
 ## Quick start
 
@@ -31,6 +55,28 @@ Without any key, use **Sample mode** in the sidebar: it loads a result computed 
 with real models. No model is called, and you still make both decisions yourself.
 
 Screenshots of the wizard (sample data) are in `docs/screenshots/`.
+
+![Requirements with highlighted quotes](docs/screenshots/step3_requirements.png)
+
+## Evaluation
+
+```bash
+make gold-template   # empty forms in eval/gold/, to be filled by people
+make gold-check      # checks the filled forms
+make eval            # real run on the stored calls (uses your free quota), then the report
+make report          # report only, no model call
+```
+
+Read [eval/gold/README.md](eval/gold/README.md) before filling a form. What is not measured is
+written as "not measured".
+
+## Responsible use
+
+- Evidence first: every requirement carries the exact words of the call.
+- Uncertainty is shown: `unknown`, "to confirm", "preference", "unsupported claim".
+- Two human checkpoints; the summary card gives counts and no advice.
+- The trace keeps metadata only (step, model, time, tokens), never prompts or founder facts.
+- A person must read the official call: FundFit can miss a requirement.
 
 ## Free model providers
 
@@ -70,7 +116,6 @@ public pages, and the source URL is stored next to each text.
 - The web address reader checks addresses before connecting but does not defend against DNS
   rebinding. Some sites block automated readers: paste the text instead.
 - The number of requirements found varies between runs and models. Quotes are always checked
-  against the call text, but a requirement can be missed. The evaluation (milestone M4) will
-  publish measured numbers.
+  against the call text, but a requirement can be missed (see `eval/REPORT.md`).
 - The unsupported-claim check compares words and numbers, not meaning.
 - The interface was tested with scripted sessions, not yet with real users.

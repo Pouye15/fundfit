@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import html
 import re
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 
 from .providers.errors import (
     AllProvidersFailed,
@@ -161,3 +161,23 @@ def insight_text(values: dict) -> str:
             f"{flagged} flagged as unsupported."
         )
     return " ".join(parts)
+
+
+# Settings a hosting service may give as "secrets" instead of environment variables.
+SERVER_SETTINGS = (
+    "GROQ_API_KEY",
+    "GEMINI_API_KEY",
+    "OPENROUTER_API_KEY",
+    "FUNDFIT_HOSTED",
+    "FUNDFIT_CACHE",
+    "FUNDFIT_MAX_CALLS",
+)
+
+
+def merge_env(environ: Mapping[str, str], secrets: Mapping[str, object]) -> dict[str, str]:
+    """The environment, completed with the known settings found in the host's secrets."""
+    env = dict(environ)
+    for name in SERVER_SETTINGS:
+        if not env.get(name) and name in secrets:
+            env[name] = str(secrets[name])
+    return env

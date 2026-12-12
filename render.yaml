@@ -1,0 +1,19 @@
+# Render blueprint (backup host). Docker build, free plan. See docs/DEPLOY.md.
+services:
+  - type: web
+    name: fundfit
+    runtime: docker
+    plan: free
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PORT
+        value: "8501"
+      - key: FUNDFIT_HOSTED
+        value: "1"
+      # Values are typed in the Render dashboard, never written here.
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

@@ -34,6 +34,7 @@ from fundfit.ui_helpers import (
     highlight_html,
     insight_text,
     md_escape,
+    merge_env,
     requirement_badges,
     status_badge,
     trace_table,
@@ -50,6 +51,15 @@ st.set_page_config(page_title="FundFit", layout="wide")
 def shared_limiters() -> dict:
     """One rate limiter per provider for every visitor of this server (one free quota)."""
     return {}
+
+
+def server_env() -> dict[str, str]:
+    """Settings of this server: environment variables, then the host's secrets (if any)."""
+    try:
+        secrets = dict(st.secrets)
+    except Exception:  # no secrets file: Streamlit raises its own error types
+        secrets = {}
+    return merge_env(os.environ, secrets)
 
 
 # ----------------------------------------------------------------------------- state
@@ -306,7 +316,7 @@ def analyse() -> None:
         st.error("Give at least one fact or field, so there is something to compare.")
         return
     own_provider, own_key = ss.get("own_provider"), (ss.get("own_key") or "").strip()
-    env = dict(os.environ)
+    env = server_env()
     own = frozenset()
     if own_key:
         env[KEY_ENV[own_provider]] = own_key

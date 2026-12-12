@@ -1,0 +1,88 @@
+"""Evaluation maths and forms, offline: fake results, no model call."""
+
+import yaml
+
+from eval import metrics
+from eval.gold import check_gold, is_filled, template
+from eval.report import build_report
+
+TEXT = "Applicants must be registered in Kenya. Teams should ideally include a woman founder."
+
+
+def req(rid, quote, **kw):
+    start = TEXT.index(quote)
+    base = {"id": rid, "kind": "eligibility", "soft": False, "start": start}
+    return {**base, "end": start + len(quote), "quote": quote, **kw}
+
+
+GOLD = [
+    {"id": "G1", "quote": "Applicants must be registered in Kenya", "kind": "knockout"},
+    {"id": "G2", "quote": "Teams should ideally include a woman founder", "kind": "eligibility"},
+]
+
+
+def test_gold_matching_is_one_to_one_and_tolerates_a_shorter_quote():
+    found = [req("R1", "must be registered in Kenya")]
+    assert metrics.match_gold(TEXT, GOLD, found) == {"G1": "R1"}
+
+
+def test_outcome_ignores_preferences_and_dates():
+    reqs = [
+        req("R1", "must be registered in Kenya"),
+        req("R2", "ideally include a woman founder", soft=True),
+    ]
+    verdicts = [
+        {"requirement_id": "R1", "status": "met"},
+        {"requirement_id": "R2", "status": "not_met"},
+    ]
+    assert metrics.outcome(reqs, verdicts) == "eligible"
+    verdicts[0]["status"] = "unknown"
+    assert metrics.outcome(reqs, verdicts) == "unclear"
+    verdicts[0]["status"] = "not_met"
+    assert metrics.outcome(reqs, verdicts) == "not_eligible"
+
+
+def test_compare_verdicts_counts_human_against_tool():
+    case = {"verdicts": {"G1": "unknown", "G2": "met"}}
+    table = metrics.compare_verdicts(
+        {"G1": "R1"}, case, [{"requirement_id": "R1", "status": "met"}]
+    )
+    assert dict(table) == {("unknown", "met"): 1}
+
+
+def test_time_saved_needs_every_time():
+    assert metrics.time_saved([10, 5], [1, 4]) == 10
+    assert metrics.time_saved([10, None], [1, 4]) is None
+    assert metrics.time_saved([10], [1, None]) is None
+
+
+def test_checker_quality_uses_only_judged_rows():
+    rows = [
+        {"flagged": "no", "human_supported": "no"},
+        {"flagged": "yes", "human_supported": "yes"},
+        {"flagged": "yes", "human_supported": ""},
+    ]
+    q = metrics.checker_quality(rows)
+    assert (q["reviewed"], q["caught"], q["false_alarms"]) == (2, 0, 1)
+    assert metrics.checker_quality([{"flagged": "no", "human_supported": ""}]) is None
+
+
+def test_empty_form_is_valid_yaml_and_not_filled():
+    form = yaml.safe_load(template("some_call", ["a_founder"]))
+    assert not is_filled(form)
+    assert form["founders"]["a_founder"]["manual_minutes"] is None
+
+
+def test_form_checks_find_mistakes():
+    bad = {
+        "requirements": [{"id": "G1", "quote": "not in the text at all here", "kind": "x"}],
+        "founders": {"a": {"verdicts": {"G9": "maybe"}, "overall": "yes"}},
+    }
+    assert len(check_gold(bad, TEXT)) == 5
+
+
+def test_report_says_not_measured_without_gold():
+    report = build_report()
+    assert "Extraction and citations" in report
+    if "Gold lists filled and valid: **0 of" in report:
+        assert "not measured" in report
