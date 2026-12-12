@@ -3,7 +3,7 @@
 Neutral running notes: state, next steps, decisions, measurements, how to resume, open questions.
 Updated at every commit.
 
-## State (2026-12-12, milestone M2)
+## State (2026-12-12, milestone M3)
 
 Done:
 - M0: skeleton, pinned dependencies, make targets, provider check.
@@ -13,13 +13,24 @@ Done:
   checkpoints), `sample_mode.py`, `wiring.py`, three fictional founders, precomputed results for
   the sample call. 188 tests, all offline.
 
-Not started: Streamlit wizard, Dockerfile (M3); gold lists, runner, REPORT.md, deployment files (M4).
+- M3: soft flag on requirements ("Preference, not a knockout" in the UI); deadlines are shown as
+  informative and are not compared with facts; `ingest.py` (text, PDF, public URL with address
+  checks) and `scripts/fetch_call(s).py`; Streamlit wizard in `app.py` (6 steps, two checkpoints,
+  highlighted quotes, Trace tab, sample mode, optional own key); `Dockerfile` (hosted mode,
+  non-root), `docker-compose.yml`, `.streamlit/config.toml`. 230 tests, all offline.
+
+The UI was tested headlessly (Streamlit `AppTest`: sample flow through both checkpoints, empty
+decisions refused, no-key message) and the container was built and answered on its health URL.
+It has NOT been looked at in a real browser by me, so layout and colours are unchecked.
+
+Not started: gold lists, runner, REPORT.md, deployment files (M4).
 
 ## Next steps
 
-1. M3: wizard (call input: text, PDF, URL; facts; requirements with highlighted quotes; two
-   checkpoints; export; Trace tab; sample mode button), Dockerfile and docker-compose.
-2. Add more public calls (M4 needs 5) and recompute the precomputed results with `make precompute`.
+1. Store the 5 public calls: TEF and Orange Corners texts are pasted by the owner
+   (`scripts/fetch_call.py NAME URL --text-file FILE`); two more pages are proposed in
+   `samples/calls/sources.yaml` (Villgro Eye Health, YC FAQ) and wait for confirmation.
+2. M4: gold lists, runner, `eval/REPORT.md`, deployment files, final README.
 3. Gemini key still refused by the free tier (see open questions).
 
 ## Decisions
@@ -137,6 +148,31 @@ One extraction uses about 2,700 tokens, so about 3 extractions per minute at mos
 
 OpenRouter free catalog on 2026-12-11 (ids with `:free`): 11 models; the two above were chosen
 as open-weight candidates that accept `response_format`.
+
+### Precomputed sample results, recomputed after the soft/informative change (2026-12-12)
+
+Same models. 5 model calls, 19 cache hits, 5,199 prompt and 24,645 completion tokens, 0 errors.
+The extraction found **9** requirements this time (Groq 9, OpenRouter 5; earlier run: 15). The
+count changes from run to run and with the prompt, so it is not a stable number: M4 will measure it
+against a gold list. 5 of the 9 are marked soft; 1 is a deadline (informative).
+
+| Founder | met / not met / unknown | Draft sentences | Flagged unsupported |
+| --- | --- | --- | --- |
+| Dakar | 4 / 1 / 3 | 14 | 0 |
+| Nairobi | 1 / 3 / 4 | 12 | 0 |
+| Paris | 4 / 0 / 4 | 14 | 2 |
+
+### UI and hosting decisions (M3)
+
+- Soft rule: a requirement is soft only if every model that found it says so; a knockout is never
+  soft. Soft requirements are still compared, but shown as preferences.
+- Informative kinds (`deadline`) are not sent to the matcher; the summary counts only compared ones.
+- Sessions share one rate limiter per provider for the server key (one free quota). A visitor who
+  gives their own key gets a private limiter. The key lives in session memory only.
+- Hosted mode (`FUNDFIT_HOSTED=1`, set in the Dockerfile): disk cache off. Local runs keep it on.
+- Call text is HTML-escaped before display. The URL reader accepts public http/https addresses on
+  ports 80/443, checks every resolved address and every redirect (max 3), 3 MB cap. Known limit:
+  DNS rebinding between the check and the request is not covered.
 
 ## Resume commands
 

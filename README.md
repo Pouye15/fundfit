@@ -21,6 +21,15 @@ make run              # starts the Streamlit app
 make check-providers  # tests which free model providers work today
 ```
 
+Docker (same app, hosted settings):
+
+```bash
+docker compose up --build   # http://localhost:8501, FUNDFIT_HOSTED=1 (disk cache off)
+```
+
+Without any key, use **Sample mode** in the sidebar: it loads a result computed ahead of time
+with real models. No model is called, and you still make both decisions yourself.
+
 ## Free model providers
 
 FundFit only uses free open-weight models or free tiers. Keys are read from environment
@@ -56,4 +65,10 @@ public pages, and the source URL is stored next to each text.
 
 ## Limits
 
-Early development: the extraction, matching, drafting and wizard are not implemented yet.
+- The web address reader checks addresses before connecting but does not defend against DNS
+  rebinding. Some sites block automated readers: paste the text instead.
+- The number of requirements found varies between runs and models. Quotes are always checked
+  against the call text, but a requirement can be missed. The evaluation (milestone M4) will
+  publish measured numbers.
+- The unsupported-claim check compares words and numbers, not meaning.
+- The interface was tested with scripted sessions, not yet with real users.
