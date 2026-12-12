@@ -23,6 +23,8 @@ class FallbackChain:
       backoff), then move to the next provider.
     - A refused key or free tier (``AuthError``): the provider is disabled for the
       rest of the session.
+    - A provider that kept failing (429, 5xx, timeouts) rests for ``cooldown`` seconds: it is
+      tried last, so the next questions do not wait for it again.
     - Any other provider error: move to the next provider.
     - The session call limit is never swallowed.
     """
@@ -35,6 +37,8 @@ class FallbackChain:
         base_delay: float = 1.0,
         max_delay: float = 20.0,
         sleep: Callable[[float], None] = time.sleep,
+        clock: Callable[[], float] = time.monotonic,
+        cooldown: float = 30.0,
     ):
         if not providers:
             raise ValueError("a fallback chain needs at least one provider")
@@ -43,6 +47,9 @@ class FallbackChain:
         self.base_delay = base_delay
         self.max_delay = max_delay
         self._sleep = sleep
+        self._clock = clock
+        self.cooldown = cooldown
+        self._resting: dict[str, float] = {}  # label -> time until which it is tried last
         self.errors: list[tuple[str, str]] = []  # (label, message) of every failure
 
     @property
@@ -59,9 +66,7 @@ class FallbackChain:
         step: str = "",
     ) -> tuple[BaseModel | str, Usage]:
         failures: list[tuple[str, str]] = []
-        for provider in self.providers:
-            if provider.disabled:
-                continue
+        for provider in self._ordered():
             for attempt in range(self.attempts):
                 try:
                     return provider.chat(
@@ -75,7 +80,10 @@ class FallbackChain:
                     break
                 except ProviderError as exc:
                     failures.append((provider.label, str(exc)))
-                    if not exc.retryable or attempt + 1 >= self.attempts:
+                    if not exc.retryable:
+                        break
+                    if attempt + 1 >= self.attempts:
+                        self._resting[provider.label] = self._clock() + self.cooldown
                         break
                     delay = self._delay(exc, attempt)
                     if delay is None:  # the provider asks for a very long pause
@@ -83,6 +91,13 @@ class FallbackChain:
                     self._sleep(delay)
         self.errors.extend(failures)
         raise AllProvidersFailed(failures)
+
+    def _ordered(self) -> list[Provider]:
+        """Usable providers: those not resting first, then the resting ones."""
+        now = self._clock()
+        usable = [p for p in self.providers if not p.disabled]
+        ready = [p for p in usable if self._resting.get(p.label, 0) <= now]
+        return ready + [p for p in usable if p not in ready]
 
     def _delay(self, exc: ProviderError, attempt: int) -> float | None:
         asked = getattr(exc, "retry_after", None)

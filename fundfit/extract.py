@@ -88,8 +88,9 @@ class ExtractionResult(BaseModel):
     cache_hits: int = 0
 
 
-@dataclass
-class _Candidate:
+class Candidate(BaseModel):
+    """A requirement proposed by one model, with its quote located in the call text."""
+
     kind: RequirementKind
     text: str
     start: int
@@ -98,9 +99,22 @@ class _Candidate:
     model: str
 
 
+class ExtractionRun(BaseModel):
+    """Output of the model step, before the merge."""
+
+    candidates: list[Candidate] = []
+    rejected: list[RejectedRequirement] = []
+    stats: dict[str, ModelStats] = {}
+    warnings: list[str] = []
+    calls: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    cache_hits: int = 0
+
+
 @dataclass
 class _Cluster:
-    first: _Candidate
+    first: Candidate
     start: int
     end: int
     approx: bool
@@ -152,7 +166,7 @@ def _overlap(a_start: int, a_end: int, b_start: int, b_end: int) -> float:
     return inter / union if union else 0.0
 
 
-def _same_requirement(cand: _Candidate, cluster: _Cluster, call_text: str) -> bool:
+def _same_requirement(cand: Candidate, cluster: _Cluster, call_text: str) -> bool:
     if _overlap(cand.start, cand.end, cluster.start, cluster.end) >= SAME_SPAN_OVERLAP:
         return True
     quote_a = call_text[cand.start : cand.end]
@@ -160,7 +174,7 @@ def _same_requirement(cand: _Candidate, cluster: _Cluster, call_text: str) -> bo
     return similarity(quote_a, quote_b) >= SAME_TEXT_SIMILARITY
 
 
-def _merge(candidates: list[_Candidate], call_text: str) -> list[_Cluster]:
+def _merge(candidates: list[Candidate], call_text: str) -> list[_Cluster]:
     clusters: list[_Cluster] = []
     for cand in candidates:
         for cluster in clusters:
@@ -179,20 +193,17 @@ def _merge(candidates: list[_Candidate], call_text: str) -> list[_Cluster]:
     return clusters
 
 
-def extract_requirements(
+def run_models(
     call_text: str,
     chats: Sequence[Chat],
     *,
     max_chunk_chars: int = DEFAULT_CHUNK_CHARS,
     step: str = "extract",
-) -> ExtractionResult:
-    """Extract requirements with every chat independently, then merge."""
+) -> ExtractionRun:
+    """Step 1: every chat reads the call on its own. Quotes are located or rejected."""
     if not call_text.strip():
         raise ValueError("the call text is empty")
-    result = ExtractionResult()
-    candidates: list[_Candidate] = []
-    rejected: list[RejectedRequirement] = []
-
+    run = ExtractionRun()
     for chat in chats:
         for chunk in split_text(call_text, max_chunk_chars):
             try:
@@ -200,27 +211,40 @@ def extract_requirements(
             except CallLimitReached:
                 raise
             except ProviderError as exc:
-                result.warnings.append(f"A model failed and was skipped: {exc}")
+                run.warnings.append(f"A model failed and was skipped: {exc}")
                 continue
             assert isinstance(parsed, ExtractionOutput)
-            result.calls += usage.calls
-            result.prompt_tokens += usage.prompt_tokens
-            result.completion_tokens += usage.completion_tokens
-            result.cache_hits += int(usage.cache_hit)
+            run.calls += usage.calls
+            run.prompt_tokens += usage.prompt_tokens
+            run.completion_tokens += usage.completion_tokens
+            run.cache_hits += int(usage.cache_hit)
             label = usage.label
-            stats = result.stats.setdefault(label, ModelStats())
+            stats = run.stats.setdefault(label, ModelStats())
             for raw in parsed.requirements:
                 stats.proposed += 1
                 cand, reject = _locate(raw, call_text, label)
                 if cand:
                     stats.located += 1
                     stats.approx += int(cand.approx)
-                    candidates.append(cand)
+                    run.candidates.append(cand)
                 else:
                     stats.rejected += 1
-                    rejected.append(reject)
+                    run.rejected.append(reject)
+    return run
 
-    clusters = sorted(_merge(candidates, call_text), key=lambda c: (c.start, c.end))
+
+def merge_candidates(call_text: str, run: ExtractionRun) -> ExtractionResult:
+    """Step 2: merge what the models found. Agreement of two models gives ``high``."""
+    result = ExtractionResult(
+        rejected=_dedupe_rejected(run.rejected),
+        stats=run.stats,
+        warnings=list(run.warnings),
+        calls=run.calls,
+        prompt_tokens=run.prompt_tokens,
+        completion_tokens=run.completion_tokens,
+        cache_hits=run.cache_hits,
+    )
+    clusters = sorted(_merge(run.candidates, call_text), key=lambda c: (c.start, c.end))
     for i, cluster in enumerate(clusters, start=1):
         cluster.start = _trim_list_marker(call_text, cluster.start, cluster.end)
         result.requirements.append(
@@ -236,8 +260,7 @@ def extract_requirements(
                 approx=cluster.approx,
             )
         )
-    result.rejected = _dedupe_rejected(rejected)
-    if len(result.stats) < 2:
+    if len(run.stats) < 2:
         result.warnings.append(
             "Fewer than two different models answered: every requirement is 'medium' "
             "and must be confirmed by a human."
@@ -245,16 +268,36 @@ def extract_requirements(
     return result
 
 
+def extract_requirements(
+    call_text: str,
+    chats: Sequence[Chat],
+    *,
+    max_chunk_chars: int = DEFAULT_CHUNK_CHARS,
+    step: str = "extract",
+) -> ExtractionResult:
+    """Extract requirements with every chat independently, then merge."""
+    run = run_models(call_text, chats, max_chunk_chars=max_chunk_chars, step=step)
+    return merge_candidates(call_text, run)
+
+
 def _locate(
     raw: RawRequirement, call_text: str, model: str
-) -> tuple[_Candidate | None, RejectedRequirement | None]:
+) -> tuple[Candidate | None, RejectedRequirement | None]:
     match = find_quote(call_text, raw.quote)
     if match is None:
         reason = "quote not found in the call text (not exact, no close match)"
         return None, RejectedRequirement(
             kind=raw.kind, text=raw.text, quote=raw.quote, found_by=[model], reason=reason
         )
-    return _Candidate(raw.kind, raw.text, match.start, match.end, match.approx, model), None
+    candidate = Candidate(
+        kind=raw.kind,
+        text=raw.text,
+        start=match.start,
+        end=match.end,
+        approx=match.approx,
+        model=model,
+    )
+    return candidate, None
 
 
 def _dedupe_rejected(items: list[RejectedRequirement]) -> list[RejectedRequirement]:

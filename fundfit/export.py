@@ -1,0 +1,79 @@
+"""Markdown export: approved answers only, plus the decision log."""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from datetime import UTC, datetime
+
+from .checks import exportable
+from .schemas import Decision, Draft, Requirement, Verdict
+
+
+def _cell(text: str) -> str:
+    return text.replace("|", "\\|").replace("\n", " ").strip()
+
+
+def render_markdown(
+    *,
+    call_name: str,
+    call_url: str,
+    requirements: Sequence[Requirement],
+    verdicts: Sequence[Verdict],
+    drafts: Sequence[Draft],
+    decisions: Sequence[Decision],
+    usage: dict | None = None,
+    now: datetime | None = None,
+) -> str:
+    """Only approved or edited drafts are exported. Unsupported sentences are left out
+    unless the human edited them. The decision log is always included."""
+    now = now or datetime.now(UTC)
+    lines = [f"# Application answers: {call_name or 'funding call'}", ""]
+    if call_url:
+        lines += [f"Source of the call: {call_url}", ""]
+    lines += [f"Exported on {now:%Y-%m-%d %H:%M} UTC.", ""]
+
+    counts = {s: sum(v.status == s for v in verdicts) for s in ("met", "not_met", "unknown")}
+    lines += [
+        "## Eligibility summary",
+        "",
+        f"{len(requirements)} requirements: {counts['met']} met, {counts['not_met']} not met, "
+        f"{counts['unknown']} unknown.",
+        "",
+    ]
+
+    approved = [d for d in drafts if d.status in ("approved", "edited")]
+    removed = 0
+    lines += ["## Answers", ""]
+    if not approved:
+        lines += ["_No answer was approved._", ""]
+    for draft in approved:
+        kept = exportable(draft)
+        removed += len(draft.sentences) - len(kept)
+        lines += [f"### {draft.question}", "", " ".join(s.text for s in kept) or "_(empty)_", ""]
+        if draft.status == "edited":
+            lines += ["_Edited by the founder._", ""]
+    rejected = [d.question for d in drafts if d.status == "rejected"]
+    if rejected:
+        lines += ["Rejected by the founder (not exported): " + "; ".join(rejected), ""]
+    if removed:
+        lines += [
+            f"{removed} sentence(s) were left out because they were not supported by the "
+            "founder's facts.",
+            "",
+        ]
+
+    lines += ["## Decision log", "", "| Time (UTC) | Checkpoint | About | Choice | Note |",
+              "| --- | --- | --- | --- | --- |"]  # fmt: skip
+    for d in decisions:
+        lines.append(
+            f"| {d.timestamp:%Y-%m-%d %H:%M:%S} | {d.checkpoint} | {_cell(d.subject)} | "
+            f"{_cell(d.choice)} | {_cell(d.note)} |"
+        )
+    lines.append("")
+    if usage:
+        lines += [
+            f"Model calls: {usage.get('calls', 0)}, cache hits: {usage.get('cache_hits', 0)}, "
+            f"tokens: {usage.get('total_tokens', 0)}.",
+            "",
+        ]
+    return "\n".join(lines)

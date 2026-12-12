@@ -332,3 +332,28 @@ def test_chain_does_not_swallow_session_call_limit():
     with pytest.raises(CallLimitReached):
         FallbackChain([a, b], sleep=lambda s: None).chat(MSGS, Item)
     assert b.calls == []
+
+
+def test_failing_provider_rests_and_is_tried_last_then_again_after_cooldown():
+    clock = Clock()
+    sleeps = []
+    a = FakeProvider("groq", "m", script=[ServerError("x"), ServerError("x"), GOOD])
+    b = FakeProvider("openrouter", "n", script=[GOOD, GOOD])
+    chain = FallbackChain([a, b], sleep=sleeps.append, clock=clock.now, cooldown=30)
+    chain.chat(MSGS, Item)  # a fails twice, b answers
+    assert len(a.calls) == 2
+    chain.chat([{"role": "user", "content": "second"}], Item)  # a rests: b is tried first
+    assert len(a.calls) == 2 and len(b.calls) == 2
+    clock.t += 31
+    _, usage = chain.chat([{"role": "user", "content": "third"}], Item)
+    assert usage.provider == "groq"  # rested long enough: first choice again
+
+
+def test_resting_provider_is_still_used_when_nothing_else_is_left():
+    clock = Clock()
+    a = FakeProvider("groq", "m", script=[ServerError("x"), ServerError("x"), GOOD])
+    chain = FallbackChain([a], sleep=lambda s: None, clock=clock.now)
+    with pytest.raises(AllProvidersFailed):
+        chain.chat(MSGS, Item)
+    _, usage = chain.chat(MSGS, Item)
+    assert usage.provider == "groq"

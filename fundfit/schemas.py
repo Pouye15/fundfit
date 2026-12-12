@@ -147,8 +147,12 @@ class DraftSentence(RawSentence):
         return self.text.lstrip().startswith(GAP_PREFIX)
 
 
+DraftStatus = Literal["pending", "approved", "edited", "rejected"]
+
+
 class Draft(BaseModel):
     question: str
+    status: DraftStatus = "pending"
     text: str = ""
     sentences: list[DraftSentence] = Field(default_factory=list)
     flags: list[str] = Field(default_factory=list, description="Unsupported claims")
@@ -160,4 +164,5 @@ class Decision(BaseModel):
     checkpoint: Literal[1, 2]
     choice: str
     note: str = ""
+    subject: str = Field(default="", description="What was decided on (a question, a call)")
     timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
