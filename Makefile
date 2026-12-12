@@ -3,7 +3,7 @@ PY := .venv/bin/python
 # Load keys from a local .env file when it exists (the file is not tracked).
 ENVLOAD := set -a; [ -f .env ] && . ./.env; set +a;
 
-.PHONY: setup test lint format run check-providers
+.PHONY: setup test lint format run check-providers extract-demo
 
 setup:
 	bash scripts/setup.sh
@@ -24,3 +24,6 @@ run:
 
 check-providers:
 	$(ENVLOAD) $(PY) scripts/check_providers.py --json .cache/provider_check.json
+
+extract-demo:
+	$(ENVLOAD) $(PY) scripts/run_extraction.py

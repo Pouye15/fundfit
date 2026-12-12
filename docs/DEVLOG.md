@@ -3,25 +3,22 @@
 Neutral running notes: state, next steps, decisions, measurements, how to resume, open questions.
 Updated at every commit.
 
-## State (2026-12-11, milestone M0)
+## State (2026-12-12, milestone M1)
 
 Done:
-- Repository skeleton, pinned dependencies (`requirements.txt`, `requirements-dev.txt`).
-- `make setup`, `make test`, `make lint`, `make run`, `make check-providers`.
-- `scripts/check_providers.py`: one structured extraction per provider key found in the
-  environment. `scripts/fetch_call.py`: stores a public call text with its source URL.
-- First sample call: `samples/calls/google_startups_africa.txt` (+ `.url`).
-- Placeholder Streamlit page with the privacy banner.
+- M0: skeleton, pinned dependencies, `make setup/test/lint/run/check-providers`, provider check.
+- M1: `schemas.py`, `citations.py`, provider layer (`fundfit/providers/`), `extract.py`,
+  `scripts/run_extraction.py` (`make extract-demo`). 108 tests, all offline.
+- Live run of the dual-model extraction on the sample call (see Measurements).
 
-Not started: schemas, citations, providers, extraction (M1); matching, graph, drafting (M2);
-wizard (M3); evaluation (M4).
+Not started: matching, graph, drafting, checks, trace (M2); wizard (M3); evaluation (M4).
 
 ## Next steps
 
-1. M1 (in progress): `schemas.py` and `citations.py` done. Next: provider adapters with a rate
-   limiter, disk cache and fake providers for tests; dual-model extraction with merge and
-   rejected list.
-2. Find a second Gemini-free setup or keep OpenRouter as the second provider (see open questions).
+1. M2: `match.py` (hard rules on fact ids), `graph.py` with two interrupts, `draft.py`,
+   `checks.py`, `trace.py` (uses the observer hook already in the provider layer).
+2. Tests with a scripted fake provider for each failure case listed in the plan.
+3. Gemini key still refused by the free tier (see open questions).
 
 ## Decisions
 
@@ -31,6 +28,27 @@ wizard (M3); evaluation (M4).
 - Keys come from environment variables only. `make` targets load a local `.env` if present.
 - Provider check uses JSON mode and validates the reply with Pydantic (provider-side
   structure is never trusted).
+
+- Provider layer: every adapter extends `Provider`, which adds the session call limit, the
+  per-provider rate limiter (sliding windows), the disk cache, the schema instruction, Pydantic
+  validation and the repair loop (2 retries max). Adapters only implement one HTTP call.
+- Rate limits per provider (`providers/registry.py`): Groq 8,000 tokens/minute and 1,000
+  requests/day (read from headers). OpenRouter 20 requests/minute (documented limit for free
+  models, not measured). Gemini 10 requests/minute (a guess; the key is refused). The limiter
+  reserves an estimate (prompt chars / 3.5 + 2,500 output tokens), then replaces it by the
+  real count. Waits longer than 90 s raise `RateLimited`, so the chain moves to the next provider.
+- Cache: `.cache/llm/<sha256>.json` holding only the validated reply text (never the prompt),
+  keyed by provider, model, messages, temperature and schema. Off with `FUNDFIT_CACHE=off`.
+  Repeated runs cost no call.
+- Fallback chain: retry with backoff (1 s, 2 s...) on 429/5xx/timeouts, then next provider.
+  A refused key or free tier disables that provider for the session. The model that really
+  answered is credited in `found_by`, so two chains that end on the same model do not count as
+  agreement.
+- Extraction splits long calls at line breaks (9,000 characters) to stay under the Groq token
+  limit. Returned quotes are always the slice of the original call text, not the model's copy.
+  A leading list bullet is left out of the highlighted span.
+- Merge rule: same requirement if spans overlap by 50% (intersection over union) or quotes are
+  at least 85% similar. If kinds differ, `knockout` wins.
 
 ## Measurements (provider check, 2026-12-11, sample call of 3,779 characters)
 
@@ -56,6 +74,22 @@ Today two providers work (Groq and OpenRouter), so two-provider extraction is po
 Output varies between runs even at temperature 0: the disk cache is needed for repeatable
 evaluation runs.
 
+### Dual-model extraction, live (2026-12-12, sample call, Groq gpt-oss-120b + OpenRouter nemotron)
+
+| Measure | Value |
+| --- | --- |
+| Requirements after merge | 15 |
+| Found by both models (high) | 6 (40%) |
+| Groq only / OpenRouter only | 6 / 3 |
+| Quotes proposed / located / rejected | Groq 12/12/0, OpenRouter 9/9/0 |
+| Approximate matches | 0 |
+| Model calls, tokens in/out | 2 calls, 2,347 / 6,800 |
+| Wall time | 38.7 s (OpenRouter is the slow one); second run 0.1 s from cache, 0 calls |
+
+One run on one call: no conclusion on quality yet. The gold lists (M4) will give recall.
+Both models copied every quote verbatim on this call, so the rejected list was empty; the
+rejection path is covered by tests only.
+
 Groq free limits seen in response headers: 1,000 requests per day, 8,000 tokens per minute.
 One extraction uses about 2,700 tokens, so about 3 extractions per minute at most.
 
@@ -70,6 +104,7 @@ make setup
 make test && make lint
 set -a; . ./.env; set +a    # if keys are in a local .env
 make check-providers
+make extract-demo      # live dual-model extraction on the sample call
 ```
 
 ## Open questions
@@ -77,6 +112,8 @@ make check-providers
 - Gemini: the key in use is refused by the free tier. Check that it was created in Google AI
   Studio, in a project where the free tier is available. If billing is requested, stop: only
   free tiers are allowed.
-- OpenRouter is now the second working provider, but one call took 26 s and used 4.5k output
+- OpenRouter is the second working provider, but one call took 26 s and used 4.5k output
   tokens. Check whether another free OpenRouter model is faster.
+- The tests show the cache would also be shared between users of a hosted app (same prompt,
+  same reply). Decide before M3 whether to turn it off there.
 - Gemma on OpenRouter was rate-limited upstream once: retry later before judging it.

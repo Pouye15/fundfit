@@ -1,0 +1,272 @@
+"""Dual-model extraction of requirements, with quote checking and merge.
+
+Each model reads the same call text on its own and returns requirements with
+verbatim quotes. Every quote goes through ``citations.find_quote`` first:
+a quote that cannot be located is dropped and listed as rejected. Requirements
+found by two different models are ``high`` confidence; the others are ``medium``
+and shown to the human as "to confirm".
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Sequence
+from dataclasses import dataclass, field
+from typing import Protocol
+
+from pydantic import BaseModel
+
+from .citations import find_quote, similarity
+from .providers.base import Usage
+from .providers.errors import CallLimitReached, ProviderError
+from .schemas import (
+    ExtractionOutput,
+    RawRequirement,
+    RejectedRequirement,
+    Requirement,
+    RequirementKind,
+)
+
+SAME_SPAN_OVERLAP = 0.5  # intersection over union of two spans
+SAME_TEXT_SIMILARITY = 0.85
+DEFAULT_CHUNK_CHARS = 9000  # keeps one request well under a 8,000 tokens/minute limit
+
+SYSTEM = (
+    "You are a careful analyst. You read a funding call (grant or accelerator) and list "
+    "its requirements. You never invent anything that is not written in the call."
+)
+
+TASK = """List every requirement of the funding call below.
+
+Kinds:
+- knockout: a condition that excludes an applicant who does not meet it
+- eligibility: who may apply (country, legal status, age of the company, sector, stage, team)
+- document: something the applicant must provide or submit
+- criterion: something the selection committee evaluates
+- deadline: a date or time limit
+
+Rules:
+- "quote" must be copied from the call EXACTLY, character for character: one sentence or one
+  clause, never a summary, never several separate passages joined together.
+- "text" is a short paraphrase in your own words.
+- One requirement per item. Do not repeat a requirement.
+- If the call contains no requirement, return {"requirements": []}.
+
+CALL TEXT:
+"""
+
+
+class Chat(Protocol):
+    """A provider or a fallback chain."""
+
+    def chat(
+        self,
+        messages: list[dict],
+        schema: type[BaseModel] | None = None,
+        temperature: float = 0,
+        *,
+        max_tokens: int | None = None,
+        step: str = "",
+    ) -> tuple[BaseModel | str, Usage]: ...
+
+
+class ModelStats(BaseModel):
+    proposed: int = 0  # requirements returned by the model
+    located: int = 0  # quote found in the call text (exact or approximate)
+    rejected: int = 0  # quote not found
+    approx: int = 0  # located only approximately
+
+
+class ExtractionResult(BaseModel):
+    requirements: list[Requirement] = []
+    rejected: list[RejectedRequirement] = []
+    stats: dict[str, ModelStats] = {}
+    warnings: list[str] = []
+    calls: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    cache_hits: int = 0
+
+
+@dataclass
+class _Candidate:
+    kind: RequirementKind
+    text: str
+    start: int
+    end: int
+    approx: bool
+    model: str
+
+
+@dataclass
+class _Cluster:
+    first: _Candidate
+    start: int
+    end: int
+    approx: bool
+    kind: RequirementKind
+    found_by: list[str] = field(default_factory=list)
+
+
+def split_text(text: str, max_chars: int = DEFAULT_CHUNK_CHARS) -> list[str]:
+    """Cut a long call at line breaks into pieces of at most ``max_chars``."""
+    if len(text) <= max_chars:
+        return [text]
+    chunks: list[str] = []
+    current = ""
+    for line in text.splitlines(keepends=True):
+        while len(line) > max_chars:  # a single huge line: cut at a space
+            cut = line.rfind(" ", 0, max_chars)
+            cut = cut if cut > 0 else max_chars
+            line, rest = line[:cut], line[cut:]
+            chunks.extend([current + line] if current else [line])
+            current, line = "", rest
+        if len(current) + len(line) > max_chars and current:
+            chunks.append(current)
+            current = ""
+        current += line
+    if current.strip():
+        chunks.append(current)
+    return [c for c in chunks if c.strip()]
+
+
+def build_messages(chunk: str) -> list[dict]:
+    return [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": TASK + chunk},
+    ]
+
+
+_LIST_MARKER = re.compile(r"^[-\u2022*\u2013]\s+")
+
+
+def _trim_list_marker(text: str, start: int, end: int) -> int:
+    """Move ``start`` past a bullet such as "- " so the highlight shows the words only."""
+    m = _LIST_MARKER.match(text[start:end])
+    return start + m.end() if m else start
+
+
+def _overlap(a_start: int, a_end: int, b_start: int, b_end: int) -> float:
+    inter = max(0, min(a_end, b_end) - max(a_start, b_start))
+    union = max(a_end, b_end) - min(a_start, b_start)
+    return inter / union if union else 0.0
+
+
+def _same_requirement(cand: _Candidate, cluster: _Cluster, call_text: str) -> bool:
+    if _overlap(cand.start, cand.end, cluster.start, cluster.end) >= SAME_SPAN_OVERLAP:
+        return True
+    quote_a = call_text[cand.start : cand.end]
+    quote_b = call_text[cluster.start : cluster.end]
+    return similarity(quote_a, quote_b) >= SAME_TEXT_SIMILARITY
+
+
+def _merge(candidates: list[_Candidate], call_text: str) -> list[_Cluster]:
+    clusters: list[_Cluster] = []
+    for cand in candidates:
+        for cluster in clusters:
+            if _same_requirement(cand, cluster, call_text):
+                if cand.model not in cluster.found_by:
+                    cluster.found_by.append(cand.model)
+                if cluster.approx and not cand.approx:  # prefer an exact location
+                    cluster.start, cluster.end, cluster.approx = cand.start, cand.end, False
+                if cand.kind == "knockout":  # when in doubt, show the stricter reading
+                    cluster.kind = "knockout"
+                break
+        else:
+            clusters.append(
+                _Cluster(cand, cand.start, cand.end, cand.approx, cand.kind, [cand.model])
+            )
+    return clusters
+
+
+def extract_requirements(
+    call_text: str,
+    chats: Sequence[Chat],
+    *,
+    max_chunk_chars: int = DEFAULT_CHUNK_CHARS,
+    step: str = "extract",
+) -> ExtractionResult:
+    """Extract requirements with every chat independently, then merge."""
+    if not call_text.strip():
+        raise ValueError("the call text is empty")
+    result = ExtractionResult()
+    candidates: list[_Candidate] = []
+    rejected: list[RejectedRequirement] = []
+
+    for chat in chats:
+        for chunk in split_text(call_text, max_chunk_chars):
+            try:
+                parsed, usage = chat.chat(build_messages(chunk), ExtractionOutput, 0, step=step)
+            except CallLimitReached:
+                raise
+            except ProviderError as exc:
+                result.warnings.append(f"A model failed and was skipped: {exc}")
+                continue
+            assert isinstance(parsed, ExtractionOutput)
+            result.calls += usage.calls
+            result.prompt_tokens += usage.prompt_tokens
+            result.completion_tokens += usage.completion_tokens
+            result.cache_hits += int(usage.cache_hit)
+            label = usage.label
+            stats = result.stats.setdefault(label, ModelStats())
+            for raw in parsed.requirements:
+                stats.proposed += 1
+                cand, reject = _locate(raw, call_text, label)
+                if cand:
+                    stats.located += 1
+                    stats.approx += int(cand.approx)
+                    candidates.append(cand)
+                else:
+                    stats.rejected += 1
+                    rejected.append(reject)
+
+    clusters = sorted(_merge(candidates, call_text), key=lambda c: (c.start, c.end))
+    for i, cluster in enumerate(clusters, start=1):
+        cluster.start = _trim_list_marker(call_text, cluster.start, cluster.end)
+        result.requirements.append(
+            Requirement(
+                id=f"R{i}",
+                kind=cluster.kind,
+                text=cluster.first.text,
+                quote=call_text[cluster.start : cluster.end],
+                start=cluster.start,
+                end=cluster.end,
+                found_by=cluster.found_by,
+                confidence="high" if len(cluster.found_by) >= 2 else "medium",
+                approx=cluster.approx,
+            )
+        )
+    result.rejected = _dedupe_rejected(rejected)
+    if len(result.stats) < 2:
+        result.warnings.append(
+            "Fewer than two different models answered: every requirement is 'medium' "
+            "and must be confirmed by a human."
+        )
+    return result
+
+
+def _locate(
+    raw: RawRequirement, call_text: str, model: str
+) -> tuple[_Candidate | None, RejectedRequirement | None]:
+    match = find_quote(call_text, raw.quote)
+    if match is None:
+        reason = "quote not found in the call text (not exact, no close match)"
+        return None, RejectedRequirement(
+            kind=raw.kind, text=raw.text, quote=raw.quote, found_by=[model], reason=reason
+        )
+    return _Candidate(raw.kind, raw.text, match.start, match.end, match.approx, model), None
+
+
+def _dedupe_rejected(items: list[RejectedRequirement]) -> list[RejectedRequirement]:
+    """Same invented quote from several models is listed once, with all its finders."""
+    merged: list[RejectedRequirement] = []
+    for item in items:
+        for known in merged:
+            if similarity(known.quote, item.quote) >= SAME_TEXT_SIMILARITY:
+                for model in item.found_by:
+                    if model not in known.found_by:
+                        known.found_by.append(model)
+                break
+        else:
+            merged.append(item)
+    return merged
