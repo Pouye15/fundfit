@@ -1,0 +1,7 @@
+*
+!app.py
+!requirements.txt
+!fundfit/
+!samples/
+!.streamlit/
+**/__pycache__

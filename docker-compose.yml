@@ -1,0 +1,11 @@
+services:
+  fundfit:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      FUNDFIT_HOSTED: ${FUNDFIT_HOSTED:-1}
+      # Names only: values come from your shell or a local .env file.
+      GROQ_API_KEY:
+      GEMINI_API_KEY:
+      OPENROUTER_API_KEY:
