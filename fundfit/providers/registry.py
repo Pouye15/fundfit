@@ -50,8 +50,15 @@ def build_providers(
     services: Services | None = None,
     client: httpx.Client | None = None,
     sleep: Callable[[float], None] | None = None,
+    limiters: dict[str, RateLimiter] | None = None,
+    private_limiters: frozenset[str] = frozenset(),
 ) -> list[Provider]:
-    """One provider per key found in ``env``, in ``PREFERENCE`` order."""
+    """One provider per key found in ``env``, in ``PREFERENCE`` order.
+
+    ``limiters`` lets several sessions share one rate limiter per provider (a free key has
+    one quota for everybody who uses it). A provider listed in ``private_limiters`` uses a
+    key of its own session, so it gets its own limiter.
+    """
     env = os.environ if env is None else env
     services = services or default_services(env)
     providers: list[Provider] = []
@@ -60,6 +67,8 @@ def build_providers(
         if not key:
             continue
         limiter = RateLimiter(LIMIT_WINDOWS[name], **({"sleep": sleep} if sleep else {}))
+        if limiters is not None and name not in private_limiters:
+            limiter = limiters.setdefault(name, limiter)
         common = {"limiter": limiter, "services": services}
         if client:
             common["client"] = client

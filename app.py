@@ -1,16 +1,627 @@
-"""FundFit Streamlit app (wizard added in milestone M3)."""
+"""FundFit: check a funding call against a founder's facts, then draft answers from those facts.
+
+Step-by-step wizard. The human decides at two checkpoints (apply or not; validate each answer).
+"""
+
+from __future__ import annotations
+
+import os
+import uuid
+from pathlib import Path
 
 import streamlit as st
 
-st.set_page_config(page_title="FundFit", page_icon=None)
+from fundfit.graph import MAX_CALL_CHARS, FundFitRun, Snapshot
+from fundfit.ingest import IngestError, clean_text, fetch_url_text, text_from_pdf
+from fundfit.providers.errors import ProviderError
+from fundfit.providers.registry import KEY_ENV
+from fundfit.sample_mode import (
+    list_founders,
+    list_precomputed,
+    load_founder,
+    load_precomputed,
+)
+from fundfit.schemas import Draft, FounderProfile, Requirement
+from fundfit.trace import Trace
+from fundfit.ui_helpers import (
+    BANNER,
+    STATUS_TEXT,
+    STEPS,
+    facts_from_text,
+    facts_to_text,
+    friendly_error,
+    highlight_html,
+    md_escape,
+    requirement_labels,
+    trace_table,
+)
+from fundfit.wiring import NoProviderError, deps_from_env, offline_deps
 
-st.warning(
-    "Demo data only. Free AI providers may use inputs to improve their models. "
-    "Do not enter personal data."
-)
-st.title("FundFit")
-st.write(
-    "Check whether a funding call fits your startup, with exact quotes as evidence, "
-    "then draft answers from your own facts. You decide at every checkpoint."
-)
-st.info("The step-by-step wizard is under construction.")
+TRACE_DIR = Path("traces")
+MAX_PDF_BYTES = 5_000_000
+STATUS_COLOR = {"met": "green", "not_met": "red", "unknown": "orange"}
+
+st.set_page_config(page_title="FundFit", layout="wide")
+
+
+@st.cache_resource
+def shared_limiters() -> dict:
+    """One rate limiter per provider for every visitor of this server (one free quota)."""
+    return {}
+
+
+# ----------------------------------------------------------------------------- state
+
+
+def init_state() -> None:
+    ss = st.session_state
+    ss.setdefault("step", 1)
+    ss.setdefault("call_text", "")
+    ss.setdefault("call_url", "")
+    ss.setdefault("call_name", "My funding call")
+    ss.setdefault("run", None)
+    ss.setdefault("snap", None)
+    ss.setdefault("trace", None)
+    ss.setdefault("sample", None)
+    ss.setdefault("notice", None)
+
+
+def reset_session() -> None:
+    keep = {k: st.session_state[k] for k in ("own_provider", "own_key") if k in st.session_state}
+    st.session_state.clear()
+    st.session_state.update(keep)
+
+
+def goto(step: int) -> None:
+    st.session_state.step = step
+    st.rerun()
+
+
+def values() -> dict:
+    snap: Snapshot = st.session_state.snap
+    return snap.values
+
+
+def show_error(exc: BaseException) -> None:
+    st.error(friendly_error(exc))
+
+
+# ----------------------------------------------------------------------------- sidebar
+
+
+def render_sidebar() -> None:
+    ss = st.session_state
+    with st.sidebar:
+        st.header("FundFit")
+        for i, name in enumerate(STEPS, start=1):
+            if i == ss.step:
+                st.markdown(f"**{i}. {name}** (you are here)")
+            else:
+                st.markdown(f"{i}. {name}")
+        st.divider()
+
+        st.subheader("Sample mode")
+        st.caption(
+            "Loads a precomputed result (computed ahead of time with real models). "
+            "No model is called, and you still decide at both checkpoints."
+        )
+        pairs = list_precomputed()
+        if pairs:
+            pair = st.selectbox(
+                "Example",
+                pairs,
+                format_func=lambda p: f"{p[0].replace('_', ' ')} x {p[1].replace('_', ' ')}",
+                key="sample_choice",
+            )
+            if st.button("Load the precomputed example", key="load_sample"):
+                load_sample(*pair)
+        else:
+            st.caption("No precomputed example is stored yet.")
+        st.divider()
+
+        with st.expander("Use your own free API key (optional)"):
+            st.caption(
+                "Kept in this browser session's memory only. It is never saved or logged, "
+                "and only sent to the provider you choose."
+            )
+            st.selectbox("Provider", list(KEY_ENV), key="own_provider")
+            st.text_input("Key", type="password", key="own_key")
+        st.divider()
+        if st.button("Start over", key="start_over"):
+            reset_session()
+            st.rerun()
+
+
+def load_sample(call: str, founder: str) -> None:
+    payload = load_precomputed(call, founder)
+    if payload is None:
+        st.error("This example is not available.")
+        return
+    reset_session()
+    trace = Trace()
+    run = FundFitRun(offline_deps(trace))
+    snap = run.seed(payload["values"])
+    ss = st.session_state
+    ss.update(
+        run=run,
+        snap=snap,
+        trace=trace,
+        call_text=payload["values"]["call_text"],
+        call_name=payload["values"].get("call_name", call),
+        call_url=payload["values"].get("call_url", ""),
+        sample={"generated": payload["generated"], "models": payload["models"]},
+        step=3,
+    )
+    st.rerun()
+
+
+# ----------------------------------------------------------------------------- step 1
+
+
+def step_call() -> None:
+    ss = st.session_state
+    st.subheader("1. The funding call")
+    mode = st.radio(
+        "How do you give the call?",
+        ["Paste the text", "Upload a PDF", "Web address"],
+        horizontal=True,
+        key="call_mode",
+    )
+    if mode == "Paste the text":
+        ss.call_text = clean_text(st.text_area("Text of the call", height=280, key="call_paste"))
+        ss.call_url = ""
+    elif mode == "Upload a PDF":
+        up = st.file_uploader("PDF of the call", type=["pdf"], key="call_pdf")
+        if up is not None:
+            if up.size > MAX_PDF_BYTES:
+                st.error("This PDF is larger than 5 MB.")
+            else:
+                try:
+                    ss.call_text = text_from_pdf(up.getvalue())
+                    ss.call_url = ""
+                except IngestError as exc:
+                    st.error(str(exc))
+    else:
+        url = st.text_input("Public web address of the call", key="call_address")
+        if st.button("Read this page", key="read_url", disabled=not url.strip()):
+            with st.spinner("Reading the page..."):
+                try:
+                    ss.call_text, ss.call_url = fetch_url_text(url)
+                except IngestError as exc:
+                    st.error(str(exc))
+    st.text_input("Name of the call", key="call_name")
+
+    text = ss.call_text
+    if text:
+        st.caption(f"{len(text):,} characters read.")
+        with st.expander("Preview of the text"):
+            st.text(text[:1500] + ("..." if len(text) > 1500 else ""))
+    too_long = len(text) > MAX_CALL_CHARS
+    if too_long:
+        st.error(
+            f"This call is too long ({len(text):,} characters). The limit is {MAX_CALL_CHARS:,}."
+        )
+    if st.button("Continue", key="to_facts", disabled=not text.strip() or too_long):
+        goto(2)
+
+
+# ----------------------------------------------------------------------------- step 2
+
+
+def load_example_into_form() -> None:
+    ss = st.session_state
+    p = load_founder(ss.example_founder)
+    ss.f_country = p.country or ""
+    ss.f_legal = p.legal_status or ""
+    ss.f_age = p.company_age_months
+    ss.f_sector = p.sector or ""
+    ss.f_stage = p.stage or ""
+    ss.f_team = p.team_size
+    ss.f_facts = facts_to_text(p.facts)
+
+
+def profile_from_form() -> FounderProfile:
+    ss = st.session_state
+    return FounderProfile(
+        country=ss.get("f_country") or None,
+        legal_status=ss.get("f_legal") or None,
+        company_age_months=ss.get("f_age"),
+        sector=ss.get("f_sector") or None,
+        stage=ss.get("f_stage") or None,
+        team_size=ss.get("f_team"),
+        facts=facts_from_text(ss.get("f_facts", "")),
+    )
+
+
+def step_facts() -> None:
+    st.subheader("2. Founder facts")
+    st.caption(
+        "Drafts can use only what you write here. Use invented or demo data: "
+        "the free AI providers may keep what they receive."
+    )
+    col_a, col_b = st.columns([3, 1])
+    with col_a:
+        st.selectbox(
+            "Fictional example founder",
+            list_founders(),
+            key="example_founder",
+            format_func=lambda n: n.replace("_", " "),
+        )
+    with col_b:
+        st.write("")
+        st.write("")
+        st.button("Load this example", key="load_founder", on_click=load_example_into_form)
+
+    left, right = st.columns(2)
+    with left:
+        st.text_input("Country", key="f_country")
+        st.text_input("Legal status", key="f_legal")
+        st.number_input("Company age (months)", min_value=0, step=1, value=None, key="f_age")
+        st.text_input("Sector", key="f_sector")
+        st.text_input("Stage", key="f_stage")
+        st.number_input("Team size", min_value=0, step=1, value=None, key="f_team")
+    with right:
+        st.text_area(
+            "Facts, one per line",
+            height=330,
+            key="f_facts",
+            help="Each line becomes a numbered fact (F1, F2...). Answers cite these numbers.",
+        )
+
+    if st.button("Analyse the call", key="analyse", type="primary"):
+        analyse()
+
+
+def analyse() -> None:
+    ss = st.session_state
+    profile = profile_from_form()
+    if not profile.fact_table():
+        st.error("Give at least one fact or field, so there is something to compare.")
+        return
+    own_provider, own_key = ss.get("own_provider"), (ss.get("own_key") or "").strip()
+    env = dict(os.environ)
+    own = frozenset()
+    if own_key:
+        env[KEY_ENV[own_provider]] = own_key
+        own = frozenset({own_provider})
+    trace = Trace(TRACE_DIR / f"run-{uuid.uuid4().hex[:8]}.jsonl")
+    try:
+        deps = deps_from_env(env, trace, shared_limiters=shared_limiters(), own_key_providers=own)
+        run = FundFitRun(deps)
+        with st.spinner("Reading the call with two models, then comparing with your facts..."):
+            snap = run.start(
+                call_text=ss.call_text,
+                profile=profile,
+                call_name=ss.call_name,
+                call_url=ss.call_url,
+            )
+    except NoProviderError:
+        st.error(
+            "No AI provider key is configured on this server. Add your own free key in the "
+            "sidebar, or use the sample mode."
+        )
+        return
+    except (ProviderError, ValueError) as exc:
+        show_error(exc)
+        return
+    ss.update(run=run, snap=snap, trace=trace, sample=None, step=3)
+    st.rerun()
+
+
+# ----------------------------------------------------------------------------- step 3
+
+
+def step_requirements() -> None:
+    v = values()
+    reqs = [Requirement.model_validate(r) for r in v["requirements"]]
+    rejected = v.get("rejected", [])
+    st.subheader("3. Requirements found in the call")
+    c = st.columns(4)
+    c[0].metric("Requirements", len(reqs))
+    c[1].metric("Two models agree", sum(r.confidence == "high" for r in reqs))
+    c[2].metric("To confirm", sum(r.confidence == "medium" for r in reqs))
+    c[3].metric("Quotes not found", len(rejected))
+    for w in v.get("extraction", {}).get("warnings", []):
+        st.warning(w)
+
+    st.markdown("**The call, with each requirement highlighted**")
+    st.caption(
+        "Green: two models agree. Yellow: found by one model, please confirm. "
+        "Dotted underline: a preference, not a knockout. The label after each quote is its number."
+    )
+    with st.container(height=380, border=True):
+        st.markdown(highlight_html(st.session_state.call_text, reqs), unsafe_allow_html=True)
+
+    st.markdown("**The requirements**")
+    for r in reqs:
+        with st.container(border=True):
+            st.markdown(f"**{r.id}** · " + " · ".join(requirement_labels(r)))
+            st.markdown("> " + md_escape(r.quote))
+            st.caption(f"In short: {r.text}  (found by {', '.join(r.found_by)})")
+    if rejected:
+        with st.expander(f"Quotes that could not be found in the call ({len(rejected)})"):
+            st.caption(
+                "A model proposed these, but its quote is not in the text. They are dropped "
+                "and never shown as requirements."
+            )
+            for r in rejected:
+                st.markdown(f"- “{md_escape(r['quote'])}” ({', '.join(r['found_by'])})")
+    if st.button("Continue to eligibility", key="to_eligibility", type="primary"):
+        goto(4)
+
+
+# ----------------------------------------------------------------------------- step 4
+
+
+def item_card(item: dict, facts: dict) -> None:
+    r, vd = item["requirement"], item["verdict"]
+    req = Requirement.model_validate(r)
+    with st.container(border=True):
+        color = STATUS_COLOR[vd["status"]]
+        st.markdown(
+            f"**{req.id}** · :{color}[**{STATUS_TEXT[vd['status']]}**] · "
+            + " · ".join(requirement_labels(req))
+        )
+        st.markdown("> " + md_escape(req.quote))
+        if vd["reason"]:
+            st.markdown("Why: " + md_escape(vd["reason"]))
+        if vd["forced"]:
+            st.caption("Set to unknown by a rule: the model cited no valid fact.")
+        for fid in vd["fact_ids"]:
+            st.caption(f"{fid}: {facts.get(fid, '')}")
+
+
+def step_eligibility() -> None:
+    ss = st.session_state
+    snap: Snapshot = ss.snap
+    v = snap.values
+    st.subheader("4. Eligibility, and your first decision")
+    if snap.pending is None or snap.pending.get("checkpoint") != 1:
+        st.info("This step is finished.")
+        if st.button("Continue", key="after_c1"):
+            goto(5 if v.get("drafts") and v.get("status") != "stopped" else 6)
+        return
+    pending = snap.pending
+    facts = {f.id: f.text for f in FounderProfile.model_validate(v["profile"]).fact_table()}
+    items = pending["items"]
+    knock = [i for i in items if i["requirement"]["kind"] == "knockout"]
+    other = [i for i in items if i["requirement"]["kind"] != "knockout"]
+    unknown = sum(i["verdict"]["status"] == "unknown" for i in items)
+
+    st.markdown(f"### Knockout requirements ({len(knock)})")
+    st.caption("A knockout excludes an applicant who does not meet it.")
+    for item in knock:
+        item_card(item, facts)
+    if not knock:
+        st.write("None found.")
+    st.markdown(f"### Other requirements ({len(other)})")
+    for item in other:
+        item_card(item, facts)
+    if unknown:
+        st.info(f"{unknown} requirement(s) are unknown: your facts do not decide them.")
+    informative = pending.get("informative", [])
+    if informative:
+        st.markdown("### Key dates (informative)")
+        st.caption("Shown for your information. They are not compared with your facts.")
+        for r in informative:
+            st.markdown("- " + md_escape(r["quote"]))
+    for w in v.get("match_warnings", []):
+        st.warning(w)
+
+    st.divider()
+    st.markdown("### Your decision")
+    st.write("The agent never decides this. You do.")
+    choice = st.radio("Do you apply?", ["Apply", "Do not apply"], index=None, key="c1_choice")
+    note = st.text_input("A short reason (required)", key="c1_note")
+    left, right = st.columns([1, 1])
+    with left:
+        if st.button("Confirm my decision", key="c1_submit", type="primary"):
+            if choice is None or len(note.strip()) < 3:
+                st.error("Choose Apply or Do not apply, and write a short reason.")
+            else:
+                answer = {"choice": "apply" if choice == "Apply" else "do_not_apply", "note": note}
+                resume_run(answer, next_step=5 if choice == "Apply" else 6)
+    with right:
+        if st.button("Change my facts and analyse again", key="back_to_facts"):
+            ss.update(run=None, snap=None, step=2)
+            st.rerun()
+
+
+def resume_run(answer, next_step: int) -> None:
+    ss = st.session_state
+    try:
+        with st.spinner("Working..."):
+            ss.snap = ss.run.resume(answer)
+    except (ProviderError, ValueError) as exc:
+        show_error(exc)
+        return
+    goto(next_step)
+
+
+# ----------------------------------------------------------------------------- step 5
+
+
+ACTIONS = {"Approve": "approve", "Edit": "edit", "Reject": "reject"}
+
+
+def step_drafts() -> None:
+    snap: Snapshot = st.session_state.snap
+    st.subheader("5. Draft answers, and your second decision")
+    if snap.pending is None or snap.pending.get("checkpoint") != 2:
+        goto(6)
+        return
+    v = snap.values
+    profile = FounderProfile.model_validate(v["profile"])
+    facts = {f.id: f.text for f in profile.fact_table()}
+    drafts = [Draft.model_validate(d) for d in snap.pending["drafts"]]
+    for w in v.get("draft_warnings", []):
+        st.warning(w)
+    st.caption(
+        "Each sentence lists the facts it relies on. Red sentences are not supported by those "
+        "facts: they are left out of the export unless you edit them. [MISSING: ...] marks "
+        "information you still need to provide."
+    )
+
+    for i, d in enumerate(drafts):
+        with st.container(border=True):
+            st.markdown(f"**{i + 1}. {md_escape(d.question)}**")
+            for s in d.sentences:
+                cited = ", ".join(s.fact_ids) or "none"
+                text = md_escape(s.text)
+                if s.unsupported:
+                    st.markdown(f":red[**Not supported:** {text}]")
+                    for issue in s.issues:
+                        st.caption(f"Problem: {issue}")
+                elif s.is_gap:
+                    st.markdown(f":orange[**Missing information:** {text}]")
+                else:
+                    st.markdown(text)
+                st.caption(f"Facts: {cited}")
+            action = st.radio(
+                "Your decision on this answer",
+                list(ACTIONS),
+                index=None,
+                horizontal=True,
+                key=f"d{i}_action",
+            )
+            if action == "Edit":
+                for j, s in enumerate(d.sentences):
+                    st.text_area(f"Sentence {j + 1}", value=s.text, key=f"d{i}_s{j}_text")
+                    st.multiselect(
+                        f"Facts sentence {j + 1} relies on",
+                        list(facts),
+                        default=[f for f in s.fact_ids if f in facts],
+                        format_func=lambda fid: f"{fid}: {facts[fid][:70]}",
+                        key=f"d{i}_s{j}_ids",
+                    )
+            st.text_input("Note (optional)", key=f"d{i}_note")
+
+    if st.button("Finish my review", key="c2_submit", type="primary"):
+        answers = collect_answers(drafts)
+        if answers is not None:
+            resume_run(answers, next_step=6)
+
+
+def collect_answers(drafts: list[Draft]) -> list[dict] | None:
+    ss = st.session_state
+    answers = []
+    for i, d in enumerate(drafts):
+        label = ss.get(f"d{i}_action")
+        if label is None:
+            st.error(f"Choose Approve, Edit or Reject for answer {i + 1}. Nothing is automatic.")
+            return None
+        item = {"index": i, "action": ACTIONS[label], "note": ss.get(f"d{i}_note", "")}
+        if label == "Edit":
+            sentences = []
+            for j in range(len(d.sentences)):
+                text = (ss.get(f"d{i}_s{j}_text") or "").strip()
+                if text:  # an emptied sentence is removed
+                    sentences.append({"text": text, "fact_ids": ss.get(f"d{i}_s{j}_ids", [])})
+            if not sentences:
+                st.error(f"Answer {i + 1} has no sentence left. Reject it instead.")
+                return None
+            item["sentences"] = sentences
+        answers.append(item)
+    return answers
+
+
+# ----------------------------------------------------------------------------- step 6
+
+
+def step_export() -> None:
+    ss = st.session_state
+    v = values()
+    st.subheader("6. Export and decision log")
+    if v.get("status") == "stopped":
+        st.info("You decided not to apply. No answer was drafted. Your decision is logged below.")
+    elif v.get("export_markdown"):
+        md = v["export_markdown"]
+        st.download_button(
+            "Download the answers (Markdown)",
+            md,
+            file_name="fundfit_answers.md",
+            mime="text/markdown",
+            key="download",
+        )
+        with st.container(border=True):
+            st.markdown(md)
+    st.markdown("**Decision log**")
+    rows = [
+        {
+            "Time (UTC)": d["timestamp"][:19].replace("T", " "),
+            "Checkpoint": d["checkpoint"],
+            "About": d["subject"],
+            "Choice": d["choice"],
+            "Note": d["note"],
+        }
+        for d in v.get("decisions", [])
+    ]
+    st.dataframe(rows, hide_index=True, use_container_width=True)
+    if ss.sample:
+        st.caption("Sample mode: no model was called in this session.")
+    elif ss.trace:
+        s = ss.trace.summary()
+        st.caption(
+            f"Model calls: {s['calls']}, cache hits: {s['cache_hits']}, "
+            f"tokens: {s['total_tokens']}, errors: {s['errors']}."
+        )
+
+
+# ----------------------------------------------------------------------------- trace tab
+
+
+def render_trace() -> None:
+    ss = st.session_state
+    trace: Trace | None = ss.trace
+    st.subheader("Trace")
+    if ss.sample:
+        st.info("Sample mode: the results were precomputed, so this session made no model call.")
+    if trace is None or not trace.events:
+        st.write("Nothing to show yet. Steps and model calls appear here as they happen.")
+        return
+    s = trace.summary()
+    c = st.columns(5)
+    c[0].metric("Model calls", s["calls"])
+    c[1].metric("Prompt tokens", s["prompt_tokens"])
+    c[2].metric("Completion tokens", s["completion_tokens"])
+    c[3].metric("Cache hits", s["cache_hits"])
+    c[4].metric("Errors", s["errors"])
+    st.dataframe(trace_table(trace.events), hide_index=True, use_container_width=True)
+    st.caption(
+        "The trace holds metadata only (step, provider, model, time, tokens). "
+        "It never stores prompts, answers or your facts."
+    )
+
+
+# ----------------------------------------------------------------------------- main
+
+
+def main() -> None:
+    init_state()
+    st.warning(BANNER)
+    ss = st.session_state
+    if ss.sample:
+        st.info(
+            f"Precomputed example (computed on {ss.sample['generated']} with "
+            f"{', '.join(ss.sample['models'])}). Not a live run: no model is called now. "
+            "You still make both decisions yourself."
+        )
+    st.title("FundFit")
+    render_sidebar()
+    tab_app, tab_trace = st.tabs(["Application", "Trace"])
+    with tab_app:
+        label = f"Step {ss.step} of {len(STEPS)}: {STEPS[ss.step - 1]}"
+        st.progress(ss.step / len(STEPS), text=label)
+        {
+            1: step_call,
+            2: step_facts,
+            3: step_requirements,
+            4: step_eligibility,
+            5: step_drafts,
+            6: step_export,
+        }[ss.step]()
+    with tab_trace:
+        render_trace()
+
+
+main()
