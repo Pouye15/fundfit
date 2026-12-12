@@ -3,21 +3,23 @@
 Neutral running notes: state, next steps, decisions, measurements, how to resume, open questions.
 Updated at every commit.
 
-## State (2026-12-12, milestone M1)
+## State (2026-12-12, milestone M2)
 
 Done:
-- M0: skeleton, pinned dependencies, `make setup/test/lint/run/check-providers`, provider check.
-- M1: `schemas.py`, `citations.py`, provider layer (`fundfit/providers/`), `extract.py`,
-  `scripts/run_extraction.py` (`make extract-demo`). 108 tests, all offline.
-- Live run of the dual-model extraction on the sample call (see Measurements).
+- M0: skeleton, pinned dependencies, make targets, provider check.
+- M1: schemas, citations, provider layer (adapters, rate limiter, cache, repair loop, fallback),
+  dual-model extraction with merge and rejected list.
+- M2: `match.py`, `draft.py`, `checks.py`, `trace.py`, `export.py`, `graph.py` (two human
+  checkpoints), `sample_mode.py`, `wiring.py`, three fictional founders, precomputed results for
+  the sample call. 188 tests, all offline.
 
-Not started: matching, graph, drafting, checks, trace (M2); wizard (M3); evaluation (M4).
+Not started: Streamlit wizard, Dockerfile (M3); gold lists, runner, REPORT.md, deployment files (M4).
 
 ## Next steps
 
-1. M2: `match.py` (hard rules on fact ids), `graph.py` with two interrupts, `draft.py`,
-   `checks.py`, `trace.py` (uses the observer hook already in the provider layer).
-2. Tests with a scripted fake provider for each failure case listed in the plan.
+1. M3: wizard (call input: text, PDF, URL; facts; requirements with highlighted quotes; two
+   checkpoints; export; Trace tab; sample mode button), Dockerfile and docker-compose.
+2. Add more public calls (M4 needs 5) and recompute the precomputed results with `make precompute`.
 3. Gemini key still refused by the free tier (see open questions).
 
 ## Decisions
@@ -49,6 +51,24 @@ Not started: matching, graph, drafting, checks, trace (M2); wizard (M3); evaluat
   A leading list bullet is left out of the highlighted span.
 - Merge rule: same requirement if spans overlap by 50% (intersection over union) or quotes are
   at least 85% similar. If kinds differ, `knockout` wins.
+
+- Hosted deployments set `FUNDFIT_HOSTED=1`: the disk cache is off there (decision of the
+  project owner), and stays on locally. The Docker and cloud files must set it.
+- Matching and drafting use the same provider objects as extraction (same rate limiter, cache,
+  call limit, trace). Matching sends 8 requirements per call; drafting sends one question per
+  call with `max_tokens=2000`, so the limiter reserves a small estimate.
+- Hard rules in `match.py`: no cited fact id, or a cited id that does not exist, forces
+  `unknown` (flag `forced`). Typed profile fields (country, age, sector, stage, team size)
+  become facts with ids after the free facts, so they can be cited too.
+- Checkpoints: answers are validated before they reach the graph (LangGraph replays a stored
+  bad resume value otherwise). Nothing is approved automatically: every draft needs an answer.
+  An "edit" that changes nothing counts as an approval. An unsupported sentence is exported
+  only if the human changed it.
+- The fallback chain puts a provider that failed twice in a row last for 30 seconds, so the
+  next calls do not wait for it again.
+- Trace lines carry no prompt, reply or founder text.
+- Precomputed results are stored stopped at checkpoint 2 with no decision; an automatic
+  "apply" is used only to compute the drafts and is not stored.
 
 ## Measurements (provider check, 2026-12-11, sample call of 3,779 characters)
 
@@ -90,6 +110,28 @@ One run on one call: no conclusion on quality yet. The gold lists (M4) will give
 Both models copied every quote verbatim on this call, so the rejected list was empty; the
 rejection path is covered by tests only.
 
+### Precomputed sample results (2026-12-12, one call x three fictional founders)
+
+Real pipeline run: Groq `openai/gpt-oss-120b` and OpenRouter `nvidia/nemotron-3.5-super-vl:free`
+(Gemini was configured but refused, so it never answered). The whole batch: 21 model calls, 6 cache
+hits, 13,972 prompt and 11,498 completion tokens, 0 call errors.
+
+| Founder | Requirements | met / not met / unknown | Draft sentences | Flagged unsupported |
+| --- | --- | --- | --- | --- |
+| Dakar (Seed, 5 people, CTO, uses ML) | 15 | 3 / 2 / 10 | 14 | 0 |
+| Nairobi (pre-seed, solo, no AI) | 15 | 0 / 5 / 10 | 12 | 0 |
+| Paris (Series A, 9 people) | 15 | 5 / 0 / 10 | 14 | 2 |
+
+What I see, without a gold list to compare to yet:
+- 10 of 15 verdicts are `unknown` for every founder. Five are deadlines and program dates, which
+  facts cannot answer; the rest need facts the profiles do not have. Deadlines could be
+  excluded from matching to save tokens.
+- "Ideally growth-stage" (a soft wish) was judged `not_met` for the Seed founder. This is
+  a judgement call that the human should make at checkpoint 1.
+- The two flagged sentences for Paris are real catches: "European" and "SaaS" are not in the
+  cited facts (the facts say France, Belgium and "Software as a service").
+- Mistakes of the check can go the other way: it compares words and numbers, not meaning.
+
 Groq free limits seen in response headers: 1,000 requests per day, 8,000 tokens per minute.
 One extraction uses about 2,700 tokens, so about 3 extractions per minute at most.
 
@@ -105,6 +147,7 @@ make test && make lint
 set -a; . ./.env; set +a    # if keys are in a local .env
 make check-providers
 make extract-demo      # live dual-model extraction on the sample call
+make precompute        # recompute samples/precomputed/ with the real pipeline
 ```
 
 ## Open questions
@@ -114,6 +157,7 @@ make extract-demo      # live dual-model extraction on the sample call
   free tiers are allowed.
 - OpenRouter is the second working provider, but one call took 26 s and used 4.5k output
   tokens. Check whether another free OpenRouter model is faster.
-- The tests show the cache would also be shared between users of a hosted app (same prompt,
-  same reply). Decide before M3 whether to turn it off there.
+- Only one sample call is stored; M4 needs five. Some candidate pages could not be read
+  (Tony Elumelu Foundation page failed to download) or are very short (Orange Corners, Seedstars
+  home pages): check which five are usable.
 - Gemma on OpenRouter was rate-limited upstream once: retry later before judging it.

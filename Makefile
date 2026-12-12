@@ -3,7 +3,7 @@ PY := .venv/bin/python
 # Load keys from a local .env file when it exists (the file is not tracked).
 ENVLOAD := set -a; [ -f .env ] && . ./.env; set +a;
 
-.PHONY: setup test lint format run check-providers extract-demo
+.PHONY: setup test lint format run check-providers extract-demo precompute
 
 setup:
 	bash scripts/setup.sh
@@ -27,3 +27,6 @@ check-providers:
 
 extract-demo:
 	$(ENVLOAD) $(PY) scripts/run_extraction.py
+
+precompute:
+	$(ENVLOAD) $(PY) scripts/precompute_samples.py

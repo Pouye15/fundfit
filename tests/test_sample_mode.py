@@ -1,0 +1,77 @@
+import json
+
+import pytest
+
+from fundfit.graph import Deps, FundFitRun
+from fundfit.providers.fake import FakeProvider
+from fundfit.sample_mode import (
+    PRECOMPUTED_KEYS,
+    list_calls,
+    list_founders,
+    list_precomputed,
+    load_call,
+    load_founder,
+    load_precomputed,
+    save_precomputed,
+)
+from fundfit.wiring import NoProviderError, deps_from_env
+
+
+def test_sample_calls_and_founders_load():
+    assert "google_startups_africa" in list_calls()
+    text, url = load_call("google_startups_africa")
+    assert url.startswith("https://") and len(text) > 1000
+    assert set(list_founders()) >= {"dakar_amina", "nairobi_brian", "paris_claire"}
+
+
+@pytest.mark.parametrize("name", ["dakar_amina", "nairobi_brian", "paris_claire"])
+def test_founders_are_fictional_and_valid(name):
+    profile = load_founder(name)
+    assert "(fictional)" in profile.name
+    ids = [f.id for f in profile.facts]
+    assert ids == [f"F{i}" for i in range(1, len(ids) + 1)]
+    assert profile.country and profile.company_age_months is not None
+    raw = (load_founder.__globals__["SAMPLES_DIR"] / "founders" / f"{name}.yaml").read_text()
+    assert raw.startswith("# FICTIONAL founder")
+
+
+def test_every_stored_result_loads_and_can_seed_a_run(tmp_path):
+    pairs = list_precomputed()
+    for call, founder in pairs:
+        payload = load_precomputed(call, founder)
+        assert payload["precomputed"] is True and payload["generated"]
+        assert not any(m.startswith("gemini") for m in payload["models"])  # it never answered
+        values = payload["values"]
+        assert values["call_text"] and "decisions" not in values  # no stored human decision
+        assert set(PRECOMPUTED_KEYS) >= set(values) - {"call_text"}
+        silent = FakeProvider("none", "none", script=[])
+        run = FundFitRun(Deps(extractors=[silent], matcher=silent, drafter=silent))
+        snap = run.seed(values)
+        assert snap.pending["checkpoint"] == 1 and silent.calls == []
+
+
+def test_save_and_load_roundtrip(tmp_path):
+    (tmp_path / "calls").mkdir()
+    (tmp_path / "calls" / "c.txt").write_text("call text")
+    (tmp_path / "calls" / "c.url").write_text("https://x.test\n")
+    values = {"requirements": [], "decisions": [{"x": 1}], "status": "running", "extra": 1}
+    save_precomputed("c", "f", values, models=["a:m"], usage={"calls": 1}, generated="2026-12-12",
+                     root=tmp_path)  # fmt: skip
+    stored = json.loads((tmp_path / "precomputed" / "c__f.json").read_text())
+    assert set(stored["values"]) == {"requirements"}  # decisions and extras are never stored
+    loaded = load_precomputed("c", "f", tmp_path)
+    assert loaded["values"]["call_text"] == "call text" and loaded["models"] == ["a:m"]
+    assert loaded["batch_usage"] == {"calls": 1}
+    assert load_precomputed("c", "missing", tmp_path) is None
+    assert list_precomputed(tmp_path) == [("c", "f")]
+
+
+def test_deps_from_env_shares_providers_and_needs_a_key():
+    with pytest.raises(NoProviderError):
+        deps_from_env({})
+    env = {"GROQ_API_KEY": "k" * 12, "OPENROUTER_API_KEY": "k" * 12, "FUNDFIT_CACHE": "off"}
+    deps = deps_from_env(env)
+    assert [c.providers[0].name for c in deps.extractors] == ["groq", "openrouter"]
+    assert deps.matcher is deps.extractors[0] and deps.drafter is deps.extractors[0]
+    shared = {id(p) for c in deps.extractors for p in c.providers}
+    assert len(shared) == 2  # the same two provider objects serve every step

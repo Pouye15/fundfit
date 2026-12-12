@@ -1,0 +1,25 @@
+# FICTIONAL founder, invented for demonstration. Not a real person or company.
+name: Amina Diallo (fictional)
+country: Senegal
+legal_status: SARL registered in Dakar
+company_age_months: 20
+sector: Fintech
+stage: Seed
+team_size: 5
+facts:
+  - id: F1
+    text: Teranga Pay is a mobile payments app for market traders in Dakar.
+  - id: F2
+    text: We have 350 paying merchants who pay a monthly subscription.
+  - id: F3
+    text: Our monthly revenue is 2,600,000 XOF.
+  - id: F4
+    text: Moussa Ndiaye is our co-founder and CTO, and he works full time on the product.
+  - id: F5
+    text: We use machine learning to detect fraudulent transactions.
+  - id: F6
+    text: Amina Diallo is the CEO and previously worked for 4 years in a retail bank.
+  - id: F7
+    text: We want to expand to Ivory Coast and Ghana within 18 months.
+  - id: F8
+    text: We have not received any grant or outside investment so far.

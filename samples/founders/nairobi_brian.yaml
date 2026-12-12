@@ -1,0 +1,23 @@
+# FICTIONAL founder, invented for demonstration. Not a real person or company.
+name: Brian Otieno (fictional)
+country: Kenya
+legal_status: Sole proprietorship, not yet incorporated
+company_age_months: 8
+sector: Agritech
+stage: Pre-seed
+team_size: 2
+facts:
+  - id: F1
+    text: FarmLink connects smallholder farmers with buyers through simple SMS messages.
+  - id: F2
+    text: 120 farmers in Kiambu County have registered in our pilot.
+  - id: F3
+    text: We have not earned any revenue yet.
+  - id: F4
+    text: Brian Otieno is the only founder and he builds the product with one part-time developer.
+  - id: F5
+    text: We do not use machine learning or artificial intelligence at the moment.
+  - id: F6
+    text: Brian studied agricultural economics and ran a farmers cooperative for 3 years.
+  - id: F7
+    text: Our pilot is funded by 6,000 USD of personal savings.

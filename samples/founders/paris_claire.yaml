@@ -1,0 +1,23 @@
+# FICTIONAL founder, invented for demonstration. Not a real person or company.
+name: Claire Martin (fictional)
+country: France
+legal_status: SAS registered in Paris
+company_age_months: 30
+sector: Software as a service
+stage: Series A
+team_size: 9
+facts:
+  - id: F1
+    text: Lumen Compliance sells data protection compliance software to small businesses.
+  - id: F2
+    text: Our monthly recurring revenue is 38,000 EUR from 210 customers.
+  - id: F3
+    text: Julien Petit is our co-founder and CTO.
+  - id: F4
+    text: We use AI to classify documents and flag missing compliance records.
+  - id: F5
+    text: All our customers are located in France and Belgium.
+  - id: F6
+    text: We raised 1.2 million EUR in a seed round in 2025.
+  - id: F7
+    text: We have no team members or customers in Africa today.
