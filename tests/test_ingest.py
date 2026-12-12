@@ -168,3 +168,25 @@ def test_timeouts_are_reported_without_internals():
 
     with pytest.raises(IngestError, match="too long"):
         fetch_url_text("https://example.org/a", client=client_for(slow), resolver=PUBLIC)
+
+
+def test_navigation_and_repeated_lines_are_removed():
+    raw = (
+        "Africa\nA three-month program for startups.\nAfrica\nAbout the program\n"
+        "About the program\n   \nApply now\nEntry criteria\n\nEntry criteria\n"
+        "- March 18, 2026 Applications Close Add to calendar\n"
+    )
+    out = clean_text(raw)
+    assert out.count("Africa") == 1
+    assert out.count("About the program") == 1
+    assert out.count("Entry criteria") == 1
+    assert "Apply now" not in out and "calendar" not in out
+    assert "- March 18, 2026 Applications Close" in out
+
+
+def test_repeats_far_from_the_top_and_sentences_are_kept():
+    filler = "\n".join(f"Condition number {i} applies to every applicant." for i in range(12))
+    raw = f"Intro\n{filler}\nKenya\nOther rule.\nKenya\nYou must apply online."
+    out = clean_text(raw)
+    assert out.count("Kenya") == 2
+    assert out.endswith("You must apply online.")

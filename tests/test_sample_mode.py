@@ -75,3 +75,12 @@ def test_deps_from_env_shares_providers_and_needs_a_key():
     assert deps.matcher is deps.extractors[0] and deps.drafter is deps.extractors[0]
     shared = {id(p) for c in deps.extractors for p in c.providers}
     assert len(shared) == 2  # the same two provider objects serve every step
+
+
+def test_stored_offsets_still_match_the_call_texts():
+    """Fails when a call text changes and its precomputed results were not recomputed."""
+    for call, founder in list_precomputed():
+        payload = load_precomputed(call, founder)
+        text = payload["values"]["call_text"]
+        for r in payload["values"]["requirements"]:
+            assert text[r["start"] : r["end"]] == r["quote"], (call, founder, r["id"])

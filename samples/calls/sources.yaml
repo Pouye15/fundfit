@@ -1,22 +1,21 @@
-# The 5 public funding calls used for tests and the evaluation.
+# Public funding calls used for tests and the evaluation (the plan asks for 5).
 # "fetch": downloaded by scripts/fetch_calls.py. "manual": the text is pasted by a person
 # (the site refuses automatic downloads); the address is then given with the text.
-# "proposed": candidate waiting for the owner's confirmation; not downloaded until confirmed.
+# The Seedstars FAQ replaces Orange Corners, whose public pages were too short or refused the
+# download. It is short (about 2,000 characters), and it is a FAQ rather than a dated call.
 calls:
   - name: google_startups_africa
     url: https://startup.google.com/programs/accelerator/africa/
     mode: fetch
   - name: tef_entrepreneurship_programme
-    url: null   # Tony Elumelu Foundation Entrepreneurship Programme: page refused the download
-    mode: manual
-  - name: orange_corners
-    url: null   # Orange Corners: public pages are very short or refuse the download
-    mode: manual
+    url: https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme
+    mode: fetch
   - name: villgro_eye_health
     url: https://villgroafrica.org/funding_calls/eye-health-innovation-accelerator/
     mode: fetch
-    proposed: true
   - name: yc_faq
     url: https://www.ycombinator.com/faq
     mode: fetch
-    proposed: true
+  - name: seedstars_faq
+    url: https://www.seedstarsworld.com/faqs/
+    mode: fetch

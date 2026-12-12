@@ -28,16 +28,57 @@ TIMEOUT_S = 20.0
 USER_AGENT = "FundFit/0.1 (hackathon demo; reads one public page when asked)"
 
 
+# Buttons and menu entries that web extraction keeps. A whole line must equal one of them.
+NAVIGATION_LINES = {
+    "add to calendar", "apply now", "back to top", "find out more", "home", "learn more",
+    "log in", "menu", "read more", "search", "share", "sign in", "skip to content",
+    "skip to main content",
+}  # fmt: skip
+HEADER_LINES = 10  # page title and breadcrumb live here
+HEADER_WORDS = 3
+
+
 class IngestError(ValueError):
     """The call could not be read. The message is safe to show to the user."""
 
 
 def clean_text(text: str) -> str:
-    """Normalize line breaks and remove control characters. Keeps the words unchanged."""
+    """Normalize line breaks, remove control characters, navigation lines and repeated lines.
+
+    Sentences are never rewritten: only whole lines are removed (plus a trailing
+    "Add to calendar" button label). See ``drop_noise_lines`` for the rules.
+    """
     text = text.replace("\r\n", "\n").replace("\r", "\n").replace(" ", " ")
     text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", text)
-    text = re.sub(r"[ \t]+\n", "\n", text)
+    text = drop_noise_lines(text)
     return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
+def drop_noise_lines(text: str) -> str:
+    """Remove what web pages add around the content. Three conservative rules:
+
+    1. a line that is only a button or menu label (``NAVIGATION_LINES``);
+    2. a line identical to the previous non-empty line;
+    3. near the top only, a short line that repeats an earlier one (title and breadcrumb).
+    """
+    kept: list[str] = []
+    seen: list[str] = []  # non-empty lines kept so far, case-folded
+    for raw in text.split("\n"):
+        line = re.sub(r"\s+add to calendar$", "", raw.rstrip(), flags=re.IGNORECASE)
+        key = " ".join(line.split()).casefold()
+        if not key:
+            kept.append("")
+            continue
+        if key.lstrip("-•* ") in NAVIGATION_LINES:
+            continue
+        if seen and key == seen[-1]:
+            continue
+        short = len(key.split()) <= HEADER_WORDS and key[0].isalpha() and key[-1].isalpha()
+        if short and len(seen) < HEADER_LINES and key in seen:
+            continue
+        seen.append(key)
+        kept.append(line)
+    return "\n".join(kept)
 
 
 def text_from_pdf(data: bytes) -> str:
