@@ -70,6 +70,19 @@ make report          # report only, no model call
 Read [eval/gold/README.md](eval/gold/README.md) before filling a form. What is not measured is
 written as "not measured".
 
+Measured on 2026-12-12 (5 public calls, 3 fictional founders, one run each):
+
+| Measure | Result |
+| --- | --- |
+| Proposed quotes that exist word for word in the call | 170/170 |
+| Requirements found by both models | 59/105 (56%) |
+| Verdicts turning to `unknown` when the cited facts are removed | 23/29 (79%) |
+| Requirement recall and verdict accuracy against people | not measured yet |
+| Time saved | not measured yet |
+
+The run also found that exclusion lists were read backwards; the fix is in, its effect is not
+measured yet. Details in [eval/REPORT.md](eval/REPORT.md).
+
 ## Responsible use
 
 - Evidence first: every requirement carries the exact words of the call.
