@@ -69,20 +69,82 @@ class FounderProfile(BaseModel):
     team_size: int | None = Field(default=None, ge=0)
     facts: list[Fact] = Field(default_factory=list)
 
+    def fact_table(self) -> list[Fact]:
+        """Every fact a model may cite: the free facts, then the typed fields as facts.
+
+        Typed fields get ids that follow the highest free fact id, so a model can cite
+        "Country: Senegal" like any other fact and every citation is a fact id.
+        """
+        table = list(self.facts)
+        next_id = max((int(f.id[1:]) for f in table), default=0) + 1
+        typed = [
+            ("Country", self.country),
+            ("Legal status", self.legal_status),
+            ("Company age", None if self.company_age_months is None else _months(self)),
+            ("Sector", self.sector),
+            ("Stage", self.stage),
+            ("Team size", None if self.team_size is None else _people(self.team_size)),
+        ]
+        for label, value in typed:
+            if value not in (None, ""):
+                table.append(Fact(id=f"F{next_id}", text=f"{label}: {value}"))
+                next_id += 1
+        return table
+
     def fact_ids(self) -> set[str]:
-        return {f.id for f in self.facts}
+        return {f.id for f in self.fact_table()}
 
 
-class Verdict(BaseModel):
+def _people(n: int) -> str:
+    return f"{n} person" if n == 1 else f"{n} people"
+
+
+def _months(profile: FounderProfile) -> str:
+    n = profile.company_age_months or 0
+    return f"{n} month{'s' if n != 1 else ''}"
+
+
+class RawVerdict(BaseModel):
+    """A verdict as returned by a model, before the hard rules are applied."""
+
     requirement_id: str
     status: VerdictStatus
     fact_ids: list[str] = Field(default_factory=list)
     reason: str = ""
 
 
-class DraftSentence(BaseModel):
-    text: str
+class MatchOutput(BaseModel):
+    """Schema the matching model must answer with."""
+
+    verdicts: list[RawVerdict]
+
+
+class Verdict(RawVerdict):
+    forced: bool = Field(default=False, description="Forced to unknown by a hard rule")
+
+
+GAP_PREFIX = "[MISSING:"
+
+
+class RawSentence(BaseModel):
+    text: str = Field(min_length=1)
     fact_ids: list[str] = Field(default_factory=list)
+
+
+class DraftOutput(BaseModel):
+    """Schema the drafting model must answer with."""
+
+    sentences: list[RawSentence]
+
+
+class DraftSentence(RawSentence):
+    unsupported: bool = False
+    issues: list[str] = Field(default_factory=list)
+    edited: bool = Field(default=False, description="Written or changed by the human")
+
+    @property
+    def is_gap(self) -> bool:
+        return self.text.lstrip().startswith(GAP_PREFIX)
 
 
 class Draft(BaseModel):

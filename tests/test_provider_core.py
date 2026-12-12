@@ -128,6 +128,17 @@ def test_cache_disabled_and_from_env(tmp_path):
     assert not off.enabled
 
 
+def test_cache_is_off_on_a_hosted_app_and_on_locally(tmp_path):
+    base = {"FUNDFIT_CACHE_DIR": str(tmp_path)}
+    assert DiskCache.from_env(base).enabled
+    assert not DiskCache.from_env({**base, "FUNDFIT_HOSTED": "1"}).enabled
+    assert not DiskCache.from_env({**base, "FUNDFIT_HOSTED": "true"}).enabled
+    assert DiskCache.from_env({**base, "FUNDFIT_HOSTED": "0"}).enabled
+    hosted = DiskCache.from_env({**base, "FUNDFIT_HOSTED": "1"})
+    hosted.put("k", "reply")
+    assert hosted.get("k") is None and list(tmp_path.iterdir()) == []
+
+
 # ------------------------------------------------------ chat, repair, budget
 
 

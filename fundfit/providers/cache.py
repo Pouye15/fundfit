@@ -29,9 +29,17 @@ class DiskCache:
 
     @classmethod
     def from_env(cls, env: dict[str, str] | None = None) -> DiskCache:
+        """Cache on locally. Off when ``FUNDFIT_CACHE=off`` or on a hosted app.
+
+        A hosted app is shared by many visitors: a cache there could hand one
+        visitor's reply to another, so ``FUNDFIT_HOSTED=1`` turns it off.
+        """
         env = os.environ if env is None else env
-        off = env.get("FUNDFIT_CACHE", "on").lower() in {"off", "0", "false", "no"}
-        return cls(env.get("FUNDFIT_CACHE_DIR", ".cache/llm"), enabled=not off)
+        falsy = {"off", "0", "false", "no"}
+        truthy = {"on", "1", "true", "yes"}
+        off = env.get("FUNDFIT_CACHE", "on").lower() in falsy
+        hosted = env.get("FUNDFIT_HOSTED", "").lower() in truthy
+        return cls(env.get("FUNDFIT_CACHE_DIR", ".cache/llm"), enabled=not (off or hosted))
 
     def _path(self, key: str) -> Path:
         assert self.directory is not None

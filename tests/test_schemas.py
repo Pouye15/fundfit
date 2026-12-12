@@ -55,9 +55,27 @@ def test_decision_checkpoint_and_timestamp():
         Decision(checkpoint=3, choice="apply")
 
 
-def test_profile_fact_ids():
-    p = FounderProfile(country="Senegal", facts=[Fact(id="F1", text="a"), Fact(id="F2", text="b")])
-    assert p.fact_ids() == {"F1", "F2"}
+def test_fact_table_adds_typed_fields_after_the_free_facts():
+    p = FounderProfile(
+        country="Senegal",
+        company_age_months=14,
+        team_size=1,
+        facts=[Fact(id="F1", text="a"), Fact(id="F2", text="b")],
+    )
+    table = {f.id: f.text for f in p.fact_table()}
+    assert table == {
+        "F1": "a",
+        "F2": "b",
+        "F3": "Country: Senegal",
+        "F4": "Company age: 14 months",
+        "F5": "Team size: 1 person",
+    }
+    assert p.fact_ids() == set(table)
+
+
+def test_fact_table_without_free_facts_or_typed_fields():
+    assert FounderProfile().fact_table() == []
+    assert [f.id for f in FounderProfile(sector="Fintech").fact_table()] == ["F1"]
 
 
 def test_extraction_output_rejects_empty_quote():
