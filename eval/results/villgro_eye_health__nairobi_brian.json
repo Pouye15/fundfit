@@ -1,7 +1,7 @@
 {
  "call": "villgro_eye_health",
  "founder": "nairobi_brian",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "call_sha": "71331da35ef98210",
  "seconds": {
   "match": 113.8,
@@ -11,9 +11,9 @@
   "match": {
    "calls": 5,
    "errors": 0,
-   "prompt_tokens": 4028,
-   "completion_tokens": 5207,
-   "model_seconds": 13.9,
+   "prompt_tokens": 4820,
+   "completion_tokens": 4492,
+   "model_seconds": 10.2,
    "answered_by": [
     "groq:openai/gpt-oss-120b"
    ]
@@ -32,9 +32,9 @@
  "ablation_usage": {
   "calls": 2,
   "errors": 0,
-  "prompt_tokens": 1376,
-  "completion_tokens": 558,
-  "model_seconds": 1.5,
+  "prompt_tokens": 1522,
+  "completion_tokens": 519,
+  "model_seconds": 2.9,
   "answered_by": [
    "groq:openai/gpt-oss-120b"
   ]
@@ -53,9 +53,9 @@
    "requirement_id": "R20",
    "status": "not_met",
    "fact_ids": [
-    "F3"
+    "F11"
    ],
-   "reason": "No revenue indicates pre‑revenue concept.",
+   "reason": "Sector agritech unrelated to eye care.",
    "forced": false
   },
   {
@@ -64,14 +64,14 @@
    "fact_ids": [
     "F3"
    ],
-   "reason": "No revenue.",
+   "reason": "No revenue earned yet.",
    "forced": false
   },
   {
    "requirement_id": "R22",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information on academic prototype.",
+   "reason": "",
    "forced": false
   },
   {
@@ -80,7 +80,7 @@
    "fact_ids": [
     "F7"
    ],
-   "reason": "Funding from personal savings, not donor‑dependent.",
+   "reason": "Funding from personal savings, not donors.",
    "forced": false
   },
   {
@@ -89,16 +89,17 @@
    "fact_ids": [
     "F11"
    ],
-   "reason": "Sector agritech unrelated to eye care.",
+   "reason": "Solution is agritech, not eye care.",
    "forced": false
   },
   {
    "requirement_id": "R25",
-   "status": "met",
+   "status": "not_met",
    "fact_ids": [
-    "F8"
+    "F8",
+    "F9"
    ],
-   "reason": "Company based in Kenya, a Sub‑Saharan African country.",
+   "reason": "Company not incorporated and based in Kenya.",
    "forced": false
   },
   {
@@ -107,7 +108,7 @@
    "fact_ids": [
     "F9"
    ],
-   "reason": "Legal status is sole proprietorship, not a non-profit, consultancy, intermediary or consortium.",
+   "reason": "Legal status is sole proprietorship, not a non‑profit or consultancy.",
    "forced": false
   },
   {
@@ -116,17 +117,17 @@
    "fact_ids": [
     "F9"
    ],
-   "reason": "Legal status not incorporated, so no formal legal entity.",
+   "reason": "Legal status not yet incorporated, so no formal entity.",
    "forced": false
   },
   {
    "requirement_id": "R2",
-   "status": "met",
+   "status": "not_met",
    "fact_ids": [
     "F8",
     "F9"
    ],
-   "reason": "Company is a sole proprietorship in Kenya, a Sub‑Saharan African country.",
+   "reason": "Company is in Kenya but not yet incorporated.",
    "forced": false
   },
   {
@@ -140,9 +141,10 @@
    "requirement_id": "R4",
    "status": "not_met",
    "fact_ids": [
-    "F1"
+    "F1",
+    "F11"
    ],
-   "reason": "Solution connects farmers via SMS, not an eye‑health technology.",
+   "reason": "Product is agritech SMS, not eye‑health tech.",
    "forced": false
   },
   {
@@ -159,7 +161,7 @@
    "requirement_id": "R6",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information on scaling potential to LMIC markets.",
+   "reason": "No information on scaling potential.",
    "forced": false
   },
   {
@@ -175,16 +177,17 @@
    "fact_ids": [
     "F2"
    ],
-   "reason": "Impact shown for farmers, not for eye‑health access.",
+   "reason": "Impact shown for farmers, not eye‑health.",
    "forced": false
   },
   {
    "requirement_id": "R9",
    "status": "not_met",
    "fact_ids": [
+    "F5",
     "F1"
    ],
-   "reason": "Innovation is agritech, not aligned with eye‑health needs.",
+   "reason": "Technology is simple SMS, not advanced eye‑health innovation.",
    "forced": false
   },
   {
@@ -193,7 +196,7 @@
    "fact_ids": [
     "F2"
    ],
-   "reason": "120 farmers registered in pilot",
+   "reason": "120 farmers registered in pilot shows adoption.",
    "forced": false
   },
   {
@@ -223,7 +226,7 @@
    "fact_ids": [
     "F11"
    ],
-   "reason": "Sector is agritech, not eye-health",
+   "reason": "Sector is agritech, not eye health.",
    "forced": false
   },
   {
@@ -251,7 +254,7 @@
    "requirement_id": "R18",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact about document provision.",
+   "reason": "",
    "forced": false
   },
   {
@@ -260,7 +263,7 @@
    "fact_ids": [
     "F1"
    ],
-   "reason": "Solution relies on SMS technology.",
+   "reason": "Solution uses SMS technology to connect farmers.",
    "forced": false
   },
   {
@@ -279,11 +282,9 @@
   },
   {
    "requirement_id": "R32",
-   "status": "not_met",
-   "fact_ids": [
-    "F11"
-   ],
-   "reason": "Sector is agritech, not eye care.",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
    "forced": false
   },
   {
@@ -306,17 +307,18 @@
    "requirement_id": "R35",
    "status": "met",
    "fact_ids": [
+    "F4",
     "F6",
-    "F4"
+    "F7"
    ],
-   "reason": "Founder has 3 years cooperative experience and leads product development (F6, F4).",
+   "reason": "Brian's education, cooperative experience and personal funding show experienced and committed leadership.",
    "forced": false
   },
   {
    "requirement_id": "R36",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts about health priorities.",
+   "reason": "Facts do not mention health priorities or ethical standards.",
    "forced": false
   }
  ],
@@ -490,6 +492,7 @@
    "after_cites": []
   }
  ],
- "matcher": 1,
- "match_warnings": []
+ "matcher": 2,
+ "match_warnings": [],
+ "rematch_seconds": 64.9
 }

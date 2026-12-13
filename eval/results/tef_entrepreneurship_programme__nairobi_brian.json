@@ -1,7 +1,7 @@
 {
  "call": "tef_entrepreneurship_programme",
  "founder": "nairobi_brian",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "call_sha": "ee1d955fe0c36e90",
  "seconds": {
   "match": 117.7,
@@ -11,11 +11,11 @@
   "match": {
    "calls": 5,
    "errors": 0,
-   "prompt_tokens": 5062,
-   "completion_tokens": 14814,
-   "model_seconds": 96.2,
+   "prompt_tokens": 5219,
+   "completion_tokens": 3778,
+   "model_seconds": 8.6,
    "answered_by": [
-    "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    "groq:openai/gpt-oss-120b"
    ]
   },
   "draft": {
@@ -32,21 +32,19 @@
  "ablation_usage": {
   "calls": 2,
   "errors": 0,
-  "prompt_tokens": 1435,
-  "completion_tokens": 1540,
-  "model_seconds": 8.7,
+  "prompt_tokens": 1528,
+  "completion_tokens": 697,
+  "model_seconds": 2.1,
   "answered_by": [
-   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+   "groq:openai/gpt-oss-120b"
   ]
  },
  "verdicts": [
   {
    "requirement_id": "R3",
    "status": "unknown",
-   "fact_ids": [
-    "F8"
-   ],
-   "reason": "Country is Kenya but no age is provided for Brian Otieno.",
+   "fact_ids": [],
+   "reason": "Founder age not provided.",
    "forced": false
   },
   {
@@ -55,230 +53,231 @@
    "fact_ids": [
     "F10"
    ],
-   "reason": "Company age is 8 months, which is no older than 5 years.",
+   "reason": "Company age is 8 months, under 5 years.",
    "forced": false
   },
   {
    "requirement_id": "R5",
-   "status": "met",
-   "fact_ids": [
-    "F8",
-    "F2"
-   ],
-   "reason": "Country is Kenya and the pilot is in Kiambu County, Kenya, placing the applicant and business in Africa.",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No information about plan to establish business in Africa.",
    "forced": false
   },
   {
    "requirement_id": "R6",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention previous benefit from TEF programmes.",
+   "reason": "No information about prior TEF programme participation.",
    "forced": false
   },
   {
    "requirement_id": "R7",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention previous applications in the same window.",
+   "reason": "No information about previous applications in same window.",
    "forced": false
   },
   {
    "requirement_id": "R13",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention a business assessment test, minimum score, or ineligibility notification.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R33",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact addresses document authenticity, discrepancies, or duplication of past beneficiaries.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R2",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention registration on TEFConnect or completing an application form.",
+   "reason": "No information about registration or application form completion.",
    "forced": false
   },
   {
    "requirement_id": "R8",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention uploading a government-issued ID or headshot.",
+   "reason": "No information about uploading government ID.",
    "forced": false
   },
   {
    "requirement_id": "R9",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention matching TEFConnect details with a government-issued ID.",
+   "reason": "No information about matching TEFConnect details to ID.",
    "forced": false
   },
   {
    "requirement_id": "R10",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention TEFConnect or completing mandatory fields in an online application form.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R11",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention attaching an identity card, photo headshot, or uploading documents.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R12",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention submitting the application form.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R14",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention independent third-party experts assessing the business idea.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R15",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention assessment of business viability or operating environment.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R16",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts confirm a well-defined target market with substantial demand.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R17",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts demonstrate a strong grasp of financial management or informed financial decisions.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R18",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "The facts do not mention scalability or business growth potential.",
+   "reason": "facts do not indicate growth potential",
    "forced": false
   },
   {
    "requirement_id": "R19",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "The facts do not state that leadership, resilience, or proactive mindset are assessed or possessed.",
+   "status": "met",
+   "fact_ids": [
+    "F4",
+    "F6"
+   ],
+   "reason": "founder leads product development and has cooperative leadership experience",
    "forced": false
   },
   {
    "requirement_id": "R21",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "The facts do not mention TEFConnect or training modules.",
+   "reason": "no information on TEFConnect training completion",
    "forced": false
   },
   {
    "requirement_id": "R22",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "The facts do not mention coaching sessions.",
+   "reason": "no information on coaching session participation",
    "forced": false
   },
   {
    "requirement_id": "R23",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "The facts do not mention assigned mentors.",
+   "reason": "no information on mentor engagement",
    "forced": false
   },
   {
    "requirement_id": "R24",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "The facts do not mention additional activities required for the next phase.",
+   "reason": "no information on additional required activities",
    "forced": false
   },
   {
    "requirement_id": "R25",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "The facts do not mention a business plan, financial projection, or pitch video.",
+   "reason": "no information on submission of business plan, financial projection, or pitch video",
    "forced": false
   },
   {
    "requirement_id": "R26",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "The facts do not state whether the founder is deemed investment-ready.",
+   "reason": "no information on being deemed investment-ready",
    "forced": false
   },
   {
    "requirement_id": "R27",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact provides a government-issued ID matching TEFConnect details.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R28",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "No fact provides a Business Registration Certificate showing the business name.",
+   "status": "not_met",
+   "fact_ids": [
+    "F9"
+   ],
+   "reason": "Legal status is sole proprietorship, not yet incorporated",
    "forced": false
   },
   {
    "requirement_id": "R29",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact provides evidence of tax registration in the business name.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R30",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact provides a bank reference letter with the required details.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R31",
    "status": "met",
    "fact_ids": [
-    "F4",
-    "F9"
+    "F4"
    ],
-   "reason": "Brian is the only founder and the business is a sole proprietorship, so the co-owner condition does not apply.",
+   "reason": "Only founder, no co-owner",
    "forced": false
   },
   {
    "requirement_id": "R32",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states whether the founder lives with a disability.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R34",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states that the seed capital undertaking was signed.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R35",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention an acknowledgement form, certificate, or alumni onboarding.",
+   "reason": "No facts about acknowledgement form or alumni onboarding",
    "forced": false
   }
  ],
@@ -444,28 +443,27 @@
  "warnings": [],
  "ablation": [
   {
-   "requirement_id": "R4",
-   "before": "met",
+   "requirement_id": "R28",
+   "before": "not_met",
    "removed": [
-    "F10"
+    "F9"
    ],
-   "after": "met",
-   "after_cites": [
-    "F1"
-   ]
+   "after": "unknown",
+   "after_cites": []
   },
   {
    "requirement_id": "R31",
    "before": "met",
    "removed": [
-    "F4",
-    "F9"
+    "F4"
    ],
-   "after": "unknown",
-   "after_cites": []
+   "after": "met",
+   "after_cites": [
+    "F9"
+   ]
   }
  ],
  "match_warnings": [],
  "matcher": 2,
- "rematch_seconds": 96.2
+ "rematch_seconds": 64.0
 }

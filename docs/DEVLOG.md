@@ -3,31 +3,30 @@
 Neutral running notes: state, next steps, decisions, measurements, how to resume, open questions.
 Updated at every commit.
 
-## State (2026-12-12, milestone M4 in progress)
+## State (2026-12-13, milestone M4 in progress)
 
 Done:
 - M0 to M3 (pipeline, two checkpoints, wizard, Docker) and a dark dashboard restyle.
-- Call texts are cleaned (navigation and repeated lines removed). Five calls stored:
-  Google for Startups Africa, Tony Elumelu Foundation, Villgro Eye Health, YC FAQ, Seedstars FAQ
-  (short, stands in for Orange Corners whose pages have few criteria).
-- M4: gold forms (`eval/gold/`, empty, to be filled by people), runner (`eval/run_eval.py`),
-  report (`eval/REPORT.md`), Streamlit Cloud and Render files (`docs/DEPLOY.md`, not deployed).
-- Full run: 5 calls x 3 fictional founders, 167 model calls, 283,483 tokens.
+- Five calls stored, texts cleaned. 15 stored examples for sample mode (one per case).
+- M4: gold forms, runner, report, Streamlit Cloud and Render files (not deployed).
+- Full run of 5 calls x 3 fictional founders; matching run again on all 15 cases with the first
+  model only after the exclusion fix (74 calls, 112,274 tokens, no error).
+- First gold list filled by hand: `seedstars_faq` (the shortest call). The others are empty.
 
-Not done: gold lists and timings (people), judging draft sentences (people), re-run of the
-matching after the exclusion fix (free daily quota exhausted), deployment (owner), optional
-MCP server.
+Not done: 4 gold lists, timing of the assisted review, judging draft sentences (people),
+deployment (owner), optional MCP server.
 
 ## Next steps
 
-1. When the daily quota is back: `python -m eval.run_eval --rematch && make report`
-   (about 105,000 tokens), then commit. Until then the Villgro sample examples are removed.
-2. Fill the gold forms (suggested order: villgro_eye_health, seedstars_faq, then the others) and
-   the `human_supported` column; then `make gold-check && make report`.
-3. With gold lists in hand, fix over-extraction (FAQ sentences, steps after selection) and
-   measure the effect.
-4. Deploy (owner), then check the hosted app.
-5. Gemini key still refused by the free tier (see open questions).
+1. People: fill `villgro_eye_health` next; time the assisted review of `seedstars_faq` in sample
+   mode; judge draft sentences in `eval/review/draft_sentences.csv` (2 or 3 whole cases); check
+   the two gold cells listed in `eval/observations.md`.
+2. Then `make gold-check && make report`.
+3. With more gold lists, fix over-extraction (FAQ sentences, steps after selection) and compound
+   exclusion sentences, and measure the effect.
+4. Look into the drop of the missing-fact test (23/29 to 19/29).
+5. Deploy (owner), then check the hosted app.
+6. Gemini key still refused by the free tier (see open questions).
 
 ## Decisions
 
@@ -238,6 +237,19 @@ the two models agree on 59/105 requirements (56%). Missing-fact test: 23/29 verd
 - Time saved: not measured (no human timing yet). Machine time per case: 1 to 5 minutes,
   mostly waiting for free-tier rate limits.
 
+### Matching run again and first gold list (2026-12-13)
+
+- Exclusion verdicts (30): met / not met / unknown went from 14 / 12 / 4 to 17 / 9 / 4. By
+  reading the 27 Villgro ones, one is still wrong (compound sentence) and one debatable.
+- Missing-fact test: 19/29 verdicts became `unknown`, against 23/29 in the first run with the
+  same model. Not explained: the tests differ between runs.
+- `seedstars_faq` gold list: 4/4 gold items found, 4/6 same verdicts, 1/3 same case outcome.
+  The two outcome differences come from two gold cells that look at odds with the founder files.
+- One-to-one matching of requirements was unfair when a person splits a sentence: a gold item
+  now counts as found when a FundFit requirement quotes its passage (both figures are shown).
+- Time by hand: 6.7 min per case on 1 call (list 3 min + 3.67 min per founder, the latter an
+  equal split of a measured total). Time saved: measured on 0 calls (no review timing yet).
+
 ## Resume commands
 
 ```bash
@@ -250,6 +262,8 @@ make extract-demo      # live dual-model extraction on the sample call
 make precompute        # recompute samples/precomputed/ with the real pipeline
 make eval              # evaluation run (uses quota; safe to restart) and report
 make gold-check        # check the gold forms filled by people
+# match again with one model only, so that models are not mixed in one table:
+env -u OPENROUTER_API_KEY -u GEMINI_API_KEY .venv/bin/python -m eval.run_eval --rematch
 ```
 
 ## Open questions

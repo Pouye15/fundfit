@@ -1,7 +1,7 @@
 {
  "call": "google_startups_africa",
  "founder": "paris_claire",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "call_sha": "9192851ffc926015",
  "seconds": {
   "match": 4.1,
@@ -11,11 +11,11 @@
   "match": {
    "calls": 1,
    "errors": 0,
-   "prompt_tokens": 995,
-   "completion_tokens": 3712,
-   "model_seconds": 21.5,
+   "prompt_tokens": 1036,
+   "completion_tokens": 986,
+   "model_seconds": 2.3,
    "answered_by": [
-    "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    "groq:openai/gpt-oss-120b"
    ]
   },
   "draft": {
@@ -32,11 +32,11 @@
  "ablation_usage": {
   "calls": 2,
   "errors": 0,
-  "prompt_tokens": 1448,
-  "completion_tokens": 1634,
-  "model_seconds": 11.3,
+  "prompt_tokens": 1541,
+  "completion_tokens": 473,
+  "model_seconds": 1.4,
   "answered_by": [
-   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+   "groq:openai/gpt-oss-120b"
   ]
  },
  "verdicts": [
@@ -47,14 +47,14 @@
     "F2",
     "F12"
    ],
-   "reason": "The startup has 38,000 EUR MRR from 210 customers and is at Series A stage.",
+   "reason": "Revenue and Series A stage show traction and growth-stage",
    "forced": false
   },
   {
    "requirement_id": "R2",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "Facts describe a SaaS product with recurring revenue but do not confirm significant total addressable market or defensible growth model.",
+   "reason": "Facts do not specify market size or scalability",
    "forced": false
   },
   {
@@ -63,21 +63,21 @@
    "fact_ids": [
     "F4"
    ],
-   "reason": "The startup uses AI to classify documents and flag missing compliance records.",
+   "reason": "Uses AI to classify documents",
    "forced": false
   },
   {
    "requirement_id": "R4",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states that the CTO commits to participate in required program sessions.",
+   "reason": "No fact about CTO commitment to program sessions",
    "forced": false
   },
   {
    "requirement_id": "R7",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states that the founder and team members are available for all program elements.",
+   "reason": "No fact about founder availability",
    "forced": false
   },
   {
@@ -86,14 +86,14 @@
    "fact_ids": [
     "F4"
    ],
-   "reason": "The startup uses AI to classify documents and flag missing compliance records.",
+   "reason": "Leverages AI in product",
    "forced": false
   },
   {
    "requirement_id": "R9",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact addresses eligibility for Google product credit offerings.",
+   "reason": "No fact about meeting Google credit criteria",
    "forced": false
   }
  ],
@@ -312,5 +312,5 @@
  ],
  "match_warnings": [],
  "matcher": 2,
- "rematch_seconds": 21.5
+ "rematch_seconds": 2.3
 }

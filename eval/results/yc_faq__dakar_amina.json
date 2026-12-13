@@ -1,7 +1,7 @@
 {
  "call": "yc_faq",
  "founder": "dakar_amina",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "call_sha": "3b5a8cb6b0e44220",
  "seconds": {
   "match": 4.4,
@@ -11,9 +11,9 @@
   "match": {
    "calls": 3,
    "errors": 0,
-   "prompt_tokens": 2506,
-   "completion_tokens": 1905,
-   "model_seconds": 4.4,
+   "prompt_tokens": 2953,
+   "completion_tokens": 2439,
+   "model_seconds": 6.1,
    "answered_by": [
     "groq:openai/gpt-oss-120b"
    ]
@@ -32,8 +32,8 @@
  "ablation_usage": {
   "calls": 2,
   "errors": 0,
-  "prompt_tokens": 1442,
-  "completion_tokens": 435,
+  "prompt_tokens": 1580,
+  "completion_tokens": 590,
   "model_seconds": 1.3,
   "answered_by": [
    "groq:openai/gpt-oss-120b"
@@ -44,21 +44,21 @@
    "requirement_id": "R1",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact about batch location.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R9",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "Only one founder is stated to work full time (F4)",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R10",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information on number of applications",
+   "reason": "",
    "forced": false
   },
   {
@@ -68,100 +68,107 @@
     "F9",
     "F10"
    ],
-   "reason": "Company incorporated in Senegal, not an allowed jurisdiction",
+   "reason": "Company incorporated in Senegal, not in allowed jurisdictions and no parent company mentioned",
    "forced": false
   },
   {
    "requirement_id": "R16",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information on application access",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R17",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information on editing after submission",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R2",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "No fact about application openness.",
+   "status": "met",
+   "fact_ids": [
+    "F9"
+   ],
+   "reason": "Country Senegal shows they are a worldwide startup",
    "forced": false
   },
   {
    "requirement_id": "R3",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact about applying online.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R4",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact about fundraising status.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R5",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "No fact about field eligibility.",
+   "status": "met",
+   "fact_ids": [
+    "F12"
+   ],
+   "reason": "Sector Fintech is allowed as any sector",
    "forced": false
   },
   {
    "requirement_id": "R6",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact about solo founder acceptance.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R7",
    "status": "met",
    "fact_ids": [
-    "F4"
+    "F4",
+    "F5"
    ],
-   "reason": "CTO co‑founder works full time on product.",
+   "reason": "CTO works full time on product and ML use shows technical skill",
    "forced": false
   },
   {
    "requirement_id": "R8",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact about student or employee status.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R11",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information about prior accelerator participation",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R15",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information on number of ideas submitted",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R18",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information on re‑submitting applications",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R19",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "",
+   "status": "met",
+   "fact_ids": [
+    "F9"
+   ],
+   "reason": "Country is Senegal, a non-US applicant",
    "forced": false
   },
   {
@@ -366,25 +373,29 @@
  ],
  "ablation": [
   {
-   "requirement_id": "R7",
+   "requirement_id": "R19",
    "before": "met",
    "removed": [
-    "F4"
+    "F9"
    ],
-   "after": "unknown",
-   "after_cites": []
+   "after": "met",
+   "after_cites": [
+    "F10"
+   ]
   },
   {
-   "requirement_id": "R12",
-   "before": "not_met",
+   "requirement_id": "R2",
+   "before": "met",
    "removed": [
-    "F9",
-    "F10"
+    "F9"
    ],
-   "after": "unknown",
-   "after_cites": []
+   "after": "met",
+   "after_cites": [
+    "F1"
+   ]
   }
  ],
- "matcher": 1,
- "match_warnings": []
+ "matcher": 2,
+ "match_warnings": [],
+ "rematch_seconds": 60.8
 }

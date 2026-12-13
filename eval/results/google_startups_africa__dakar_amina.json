@@ -1,7 +1,7 @@
 {
  "call": "google_startups_africa",
  "founder": "dakar_amina",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "call_sha": "9192851ffc926015",
  "seconds": {
   "match": 2.5,
@@ -9,13 +9,13 @@
  },
  "usage": {
   "match": {
-   "calls": 2,
-   "errors": 1,
-   "prompt_tokens": 1026,
-   "completion_tokens": 3932,
-   "model_seconds": 41.0,
+   "calls": 1,
+   "errors": 0,
+   "prompt_tokens": 1064,
+   "completion_tokens": 1165,
+   "model_seconds": 3.1,
    "answered_by": [
-    "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    "groq:openai/gpt-oss-120b"
    ]
   },
   "draft": {
@@ -32,53 +32,53 @@
  "ablation_usage": {
   "calls": 2,
   "errors": 0,
-  "prompt_tokens": 1486,
-  "completion_tokens": 4593,
-  "model_seconds": 28.4,
+  "prompt_tokens": 1575,
+  "completion_tokens": 639,
+  "model_seconds": 1.8,
   "answered_by": [
-   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+   "groq:openai/gpt-oss-120b"
   ]
  },
  "verdicts": [
   {
    "requirement_id": "R1",
-   "status": "met",
+   "status": "not_met",
    "fact_ids": [
-    "F2",
-    "F3"
+    "F13"
    ],
-   "reason": "F2 and F3 show 350 paying merchants and monthly revenue, demonstrating traction.",
+   "reason": "Seed stage, not growth-stage",
    "forced": false
   },
   {
    "requirement_id": "R2",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states the total addressable market size or that the growth model is defensible.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R3",
    "status": "met",
    "fact_ids": [
-    "F4",
     "F5"
    ],
-   "reason": "F4 shows a full-time CTO and F5 shows machine learning use for fraud detection.",
+   "reason": "Uses machine learning",
    "forced": false
   },
   {
    "requirement_id": "R4",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "No fact states that the CTO or technical roles commit to program sessions.",
+   "status": "met",
+   "fact_ids": [
+    "F4"
+   ],
+   "reason": "CTO works full time",
    "forced": false
   },
   {
    "requirement_id": "R7",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states that founders or team members are available for all program elements.",
+   "reason": "",
    "forced": false
   },
   {
@@ -87,14 +87,14 @@
    "fact_ids": [
     "F5"
    ],
-   "reason": "F5 shows the startup uses machine learning to detect fraudulent transactions.",
+   "reason": "Uses AI/ML",
    "forced": false
   },
   {
    "requirement_id": "R9",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact addresses eligibility criteria for Google product credit offerings.",
+   "reason": "",
    "forced": false
   }
  ],
@@ -275,28 +275,27 @@
  "warnings": [],
  "ablation": [
   {
-   "requirement_id": "R8",
+   "requirement_id": "R1",
+   "before": "not_met",
+   "removed": [
+    "F13"
+   ],
+   "after": "met",
+   "after_cites": [
+    "F2"
+   ]
+  },
+  {
+   "requirement_id": "R3",
    "before": "met",
    "removed": [
     "F5"
    ],
    "after": "unknown",
    "after_cites": []
-  },
-  {
-   "requirement_id": "R1",
-   "before": "met",
-   "removed": [
-    "F2",
-    "F3"
-   ],
-   "after": "unknown",
-   "after_cites": [
-    "F13"
-   ]
   }
  ],
  "match_warnings": [],
  "matcher": 2,
- "rematch_seconds": 41.0
+ "rematch_seconds": 3.1
 }

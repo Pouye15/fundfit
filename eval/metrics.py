@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import re
-from collections import Counter
 
 from fundfit.citations import find_quote
 
@@ -32,8 +31,8 @@ def overlap(a: tuple[int, int], b: tuple[int, int]) -> float:
     return inter / shortest if shortest > 0 else 0.0
 
 
-def match_gold(call_text: str, gold: list[dict], found: list[dict]) -> dict[str, str]:
-    """One-to-one pairing {gold id: FundFit id} of requirements quoting the same passage."""
+def _pairs(call_text: str, gold: list[dict], found: list[dict]) -> list[tuple]:
+    """(share of the shorter quote, intersection over union, gold id, FundFit id), best first."""
     pairs = []
     for g in gold:
         hit = find_quote(call_text, str(g.get("quote") or ""))
@@ -45,11 +44,59 @@ def match_gold(call_text: str, gold: list[dict], found: list[dict]) -> dict[str,
                 union = max(hit.end, r["end"]) - min(hit.start, r["start"])
                 inter = min(hit.end, r["end"]) - max(hit.start, r["start"])
                 pairs.append((ratio, inter / union, str(g["id"]), r["id"]))
+    return sorted(pairs, reverse=True)
+
+
+def match_gold(call_text: str, gold: list[dict], found: list[dict]) -> dict[str, str]:
+    """One-to-one pairing {gold id: FundFit id} of requirements quoting the same passage."""
     matched: dict[str, str] = {}
-    for _, _, gid, rid in sorted(pairs, reverse=True):
+    for _, _, gid, rid in _pairs(call_text, gold, found):
         if gid not in matched and rid not in matched.values():
             matched[gid] = rid
     return matched
+
+
+def coverage(call_text: str, gold: list[dict], found: list[dict]) -> dict[str, list[str]]:
+    """{gold id: FundFit ids quoting that passage, best first}. One FundFit sentence may hold
+    several gold conditions; a gold id that is absent here was missed."""
+    cover: dict[str, list[str]] = {}
+    for _, _, gid, rid in _pairs(call_text, gold, found):
+        cover.setdefault(gid, []).append(rid)
+    return cover
+
+
+def combine(statuses: list[str]) -> str:
+    """Verdict of several conditions taken together."""
+    if "not_met" in statuses:
+        return "not_met"
+    return "unknown" if "unknown" in statuses else "met"
+
+
+def compare_grouped(
+    cover: dict[str, list[str]], gold_case: dict, verdicts: list[dict]
+) -> list[dict]:
+    """One row per FundFit requirement that holds gold conditions: the person's verdicts on
+    them, taken together, against FundFit's verdict."""
+    human = {str(k): v for k, v in (gold_case.get("verdicts") or {}).items()}
+    groups: dict[str, list[str]] = {}
+    for gid, rids in cover.items():
+        if gid in human:
+            groups.setdefault(rids[0], []).append(gid)  # its closest FundFit requirement
+    by_id = {v["requirement_id"]: v for v in verdicts}
+    rows = []
+    for rid, gids in groups.items():
+        if rid in by_id:
+            gids.sort()
+            rows.append(
+                {
+                    "requirement_id": rid,
+                    "gold": {g: human[g] for g in gids},
+                    "human": combine([human[g] for g in gids]),
+                    "fundfit": by_id[rid]["status"],
+                    "reason": by_id[rid].get("reason", ""),
+                }
+            )
+    return sorted(rows, key=lambda r: r["requirement_id"])
 
 
 def citation_validity(call_text: str, extraction: dict) -> dict:
@@ -83,19 +130,6 @@ def outcome(requirements: list[dict], verdicts: list[dict]) -> str:
     if "unknown" in statuses or not statuses:
         return "unclear"
     return "eligible"
-
-
-def compare_verdicts(
-    matched: dict[str, str], gold_case: dict, verdicts: list[dict]
-) -> Counter[tuple[str, str]]:
-    """Counts of (human status, FundFit status) on the requirements both lists have."""
-    by_id = {v["requirement_id"]: v["status"] for v in verdicts}
-    table: Counter[tuple[str, str]] = Counter()
-    for gid, human in (gold_case.get("verdicts") or {}).items():
-        found = by_id.get(matched.get(str(gid), ""))
-        if found:
-            table[(human, found)] += 1
-    return table
 
 
 def draft_counts(drafts: list[dict]) -> dict:

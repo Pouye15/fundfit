@@ -1,7 +1,7 @@
 {
  "call": "seedstars_faq",
  "founder": "dakar_amina",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "call_sha": "9d949e2c91fd8968",
  "seconds": {
   "match": 14.9,
@@ -11,11 +11,11 @@
   "match": {
    "calls": 1,
    "errors": 0,
-   "prompt_tokens": 931,
-   "completion_tokens": 2601,
-   "model_seconds": 14.7,
+   "prompt_tokens": 955,
+   "completion_tokens": 805,
+   "model_seconds": 2.1,
    "answered_by": [
-    "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    "groq:openai/gpt-oss-120b"
    ]
   },
   "draft": {
@@ -32,23 +32,19 @@
  "ablation_usage": {
   "calls": 2,
   "errors": 0,
-  "prompt_tokens": 1483,
-  "completion_tokens": 1749,
-  "model_seconds": 17.0,
+  "prompt_tokens": 1562,
+  "completion_tokens": 396,
+  "model_seconds": 1.7,
   "answered_by": [
-   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+   "groq:openai/gpt-oss-120b"
   ]
  },
  "verdicts": [
   {
    "requirement_id": "R1",
-   "status": "met",
-   "fact_ids": [
-    "F1",
-    "F7",
-    "F8"
-   ],
-   "reason": "F1 describes a mobile payments app, F7 shows expansion plans to other countries, and F8 states no investment has been received.",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
    "forced": false
   },
   {
@@ -57,7 +53,7 @@
    "fact_ids": [
     "F8"
    ],
-   "reason": "F8 states no grant or outside investment has been received, which is less than USD 500,000.",
+   "reason": "F8 states no outside investment",
    "forced": false
   },
   {
@@ -66,21 +62,21 @@
    "fact_ids": [
     "F7"
    ],
-   "reason": "F7 states plans to expand to Ivory Coast and Ghana, showing potential to scale.",
+   "reason": "F7 mentions expansion plans indicating scalability potential",
    "forced": false
   },
   {
    "requirement_id": "R4",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states the language of the pitch or application documents.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R5",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states the pitch duration or Q&A duration.",
+   "reason": "",
    "forced": false
   }
  ],
@@ -307,5 +303,5 @@
  ],
  "match_warnings": [],
  "matcher": 2,
- "rematch_seconds": 14.7
+ "rematch_seconds": 2.3
 }

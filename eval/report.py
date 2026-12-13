@@ -129,7 +129,21 @@ def section_cases(calls: dict, cases: dict) -> str:
     return table(head, rows)
 
 
-def section_ablation(cases: dict) -> str:
+def first_run_ablation(root: Path) -> str:
+    before = _read(root / "before_exclusion_fix.json")
+    tests = [t for c in (before or {}).get("cases", {}).values() for t in c.get("ablation", [])]
+    if not tests:
+        return ""
+    unknown = sum(t["after"] == "unknown" for t in tests)
+    return (
+        "\n\nFor comparison, the first run (same model, matcher before the fix of section 4): "
+        f"{metrics.pct(unknown, len(tests))} became unknown. The verdicts tested are not the same "
+        "in both runs, so a difference can come from the fix, from the choice of tests or from "
+        "chance. It is not explained yet."
+    )
+
+
+def section_ablation(cases: dict, root: Path = ROOT) -> str:
     tests = [t for case in cases.values() for t in case["ablation"]]
     if not tests:
         return f"{NOT_MEASURED}: no verdict could be tested."
@@ -156,7 +170,7 @@ def section_ablation(cases: dict) -> str:
             ],
         )
         + "\n\nA verdict that stays can be right (another fact supports it) or a guess. A person "
-        "has to read those to tell which."
+        "has to read those to tell which." + first_run_ablation(root)
     )
 
 
@@ -198,7 +212,9 @@ def section_exclusions(calls: dict, cases: dict, root: Path = ROOT) -> str:
 
     rows = [counts(f"first run, all {sum(first.values())} exclusion verdicts", first)]
     if old:
-        rows += [counts("first run, re-run cases only", old), counts("after the fix", new)]
+        if old != first:
+            rows.append(counts("first run, re-run cases only", old))
+        rows.append(counts("after the fix", new))
     parts = [
         "## 4. A bug found by this evaluation: exclusions were read backwards",
         'A list of excluded applicants quotes bare items such as "pre-revenue concepts". The '
@@ -222,7 +238,12 @@ def section_exclusions(calls: dict, cases: dict, root: Path = ROOT) -> str:
     return "\n\n".join(parts)
 
 
-def section_gold(calls: dict, cases: dict) -> str:
+def short(text: str, limit: int = 90) -> str:
+    one_line = " ".join(str(text).split()).replace("|", "/")
+    return one_line if len(one_line) <= limit else one_line[: limit - 1] + "…"
+
+
+def usable_gold(calls: dict) -> tuple[dict, list[str]]:
     filled, problems = {}, []
     for call in calls:
         gold = load_gold(call)
@@ -232,7 +253,13 @@ def section_gold(calls: dict, cases: dict) -> str:
                 problems.append(f"`{call}`: {len(bad)} problem(s), not used (`make gold-check`).")
             else:
                 filled[call] = gold
-    intro = f"Gold lists filled and valid: **{len(filled)} of {len(list_calls())}**."
+    return filled, problems
+
+
+def section_gold(calls: dict, cases: dict) -> str:
+    filled, problems = usable_gold(calls)
+    intro = f"Gold lists filled and valid: **{len(filled)} of {len(list_calls())}**"
+    intro += f" ({', '.join(filled)})." if filled else "."
     if problems:
         intro += "\n\n" + "\n".join(f"- {p}" for p in problems)
     if not filled:
@@ -240,116 +267,207 @@ def section_gold(calls: dict, cases: dict) -> str:
             intro + "\n\nRequirement recall, verdict accuracy and unknown-when-a-fact-is-missing "
             f"are **{NOT_MEASURED}**: no person has filled a gold list yet."
         )
-    recall_rows, verdict_table, overall = [], Counter(), []
+    recall_rows, details, verdict_rows, outcome_rows = [], [], [], []
     for call, gold in filled.items():
         ex = calls[call]["extraction"]
         text, _ = load_call(call)
-        matched = metrics.match_gold(text, gold["requirements"], ex["requirements"])
         found = {r["id"]: r for r in ex["requirements"]}
+        items = {str(g["id"]): g for g in gold["requirements"]}
+        cover = metrics.coverage(text, gold["requirements"], ex["requirements"])
+        single = metrics.match_gold(text, gold["requirements"], ex["requirements"])
+        used = {rid for rids in cover.values() for rid in rids}
         per_model = [
             f"{m.split(':')[0]} "
             + metrics.pct(
-                sum(m in found[r]["found_by"] for r in matched.values()), len(gold["requirements"])
+                sum(any(m in found[r]["found_by"] for r in rids) for rids in cover.values()),
+                len(items),
             )
             for m in ex["stats"]
         ]
         recall_rows.append(
             [
                 call,
-                metrics.pct(len(matched), len(gold["requirements"])),
+                metrics.pct(len(cover), len(items)),
+                metrics.pct(len(single), len(items)),
                 "; ".join(per_model),
-                len(ex["requirements"]) - len(matched),
+                len(found),
+                len(found) - len(used),
                 {True: "yes", False: "no"}.get(gold.get("seen_fundfit_output_before"), "not said"),
             ]
         )
+        lines = [f"**{call}**"]
+        missed = [g for g in items if g not in cover]
+        lines.append(
+            "- Missed by FundFit: "
+            + ("; ".join(f"{g} “{short(items[g]['quote'])}”" for g in missed) or "none")
+        )
+        lines += [
+            f"- In FundFit, not in the gold list: {rid} “{short(found[rid]['quote'])}”"
+            for rid in found
+            if rid not in used
+        ]
+        holds: dict[str, list[str]] = {}
+        for gid, rids in cover.items():
+            holds.setdefault(rids[0], []).append(gid)
+        lines += [
+            f"- One FundFit item ({rid}) holds several gold items: {', '.join(sorted(gids))}"
+            for rid, gids in holds.items()
+            if len(gids) > 1
+        ]
+        details.append("\n".join(lines))
         for founder, gold_case in (gold.get("founders") or {}).items():
             case = cases.get((call, founder))
             if not case or not gold_case:
                 continue
-            verdict_table += metrics.compare_verdicts(matched, gold_case, case["verdicts"])
+            for row in metrics.compare_grouped(cover, gold_case, case["verdicts"]):
+                verdict_rows.append({**row, "call": call, "founder": founder})
             if gold_case.get("overall"):
                 derived = metrics.outcome(ex["requirements"], case["verdicts"])
-                overall.append([call, founder, gold_case["overall"], derived])
-    out = [intro, "### Requirement recall"]
+                outcome_rows.append([call, founder, gold_case["overall"], derived])
+    out = [intro, "### Requirements"]
     out.append(
         table(
-            ["Call", "Recall", "Recall per model", "Extra items", "Human had seen FundFit"],
+            [
+                "Call", "Gold items found", "Found, one-to-one only", "Found per model",
+                "FundFit items", "Not in the gold list", "Person had seen FundFit",
+            ],
             recall_rows,
         )
-    )
-    out.append("### Verdicts, requirement by requirement")
-    total = sum(verdict_table.values())
-    agree = sum(n for (h, f), n in verdict_table.items() if h == f)
-    missing = sum(n for (h, _), n in verdict_table.items() if h == "unknown")
-    kept_unknown = verdict_table[("unknown", "unknown")]
+    )  # fmt: skip
     out.append(
-        f"Agreement with the human on shared requirements: {metrics.pct(agree, total)}. "
-        f"When the human says a fact is missing, FundFit also says unknown: "
-        f"{metrics.pct(kept_unknown, missing)}."
+        "A gold item is found when a FundFit requirement quotes its passage. One sentence of the "
+        "call can hold several gold items, so the one-to-one figure is lower. That second rule was "
+        "the only one before the first gold list arrived; both are shown."
+    )
+    out += details
+    out.append("### Verdicts")
+    table_counts = Counter((r["human"], r["fundfit"]) for r in verdict_rows)
+    agree = sum(n for (h, f), n in table_counts.items() if h == f)
+    missing = sum(n for (h, _), n in table_counts.items() if h == "unknown")
+    out.append(
+        "Compared per FundFit requirement: the person's verdicts on the items it holds are "
+        "taken together (one not met gives not met, else one unknown gives unknown). Agreement: "
+        f"{metrics.pct(agree, len(verdict_rows))}. When the person says a fact is missing, "
+        f"FundFit also says unknown: {metrics.pct(table_counts[('unknown', 'unknown')], missing)}."
     )
     statuses = ["met", "not_met", "unknown"]
     out.append(
         table(
-            ["Human \\ FundFit", *statuses],
-            [[h, *[verdict_table[(h, f)] for f in statuses]] for h in statuses],
+            ["Person \\ FundFit", *statuses],
+            [[h, *[table_counts[(h, f)] for f in statuses]] for h in statuses],
         )
     )
-    out.append("### Case outcome")
-    if overall:
-        same = sum(h == f for *_, h, f in overall)
+    differences = [r for r in verdict_rows if r["human"] != r["fundfit"]]
+    if differences:
+        out.append("Differences:")
         out.append(
-            f"Same outcome: {metrics.pct(same, len(overall))}. The app shows no overall answer; "
-            "it is derived here by rule (preferences and dates ignored)."
+            table(
+                ["Call", "Founder", "Item", "Person", "FundFit", "FundFit's reason"],
+                [
+                    [
+                        r["call"],
+                        r["founder"],
+                        r["requirement_id"],
+                        ", ".join(f"{g} {s}" for g, s in r["gold"].items()),
+                        r["fundfit"],
+                        short(r["reason"], 120),
+                    ]
+                    for r in differences
+                ],
+            )
         )
-        out.append(table(["Call", "Founder", "Human", "Derived from FundFit"], overall))
+    out.append("### Case outcome")
+    if outcome_rows:
+        same = sum(h == f for *_, h, f in outcome_rows)
+        out.append(
+            f"Same outcome: {metrics.pct(same, len(outcome_rows))}. The app shows no overall "
+            "answer; it is derived here by rule (preferences and dates ignored)."
+        )
+        out.append(table(["Call", "Founder", "Person", "Derived from FundFit"], outcome_rows))
     else:
         out.append(f"{NOT_MEASURED}: no `overall` answer filled.")
     return "\n\n".join(out)
 
 
+def estimated_times(call: str, folder: Path | None = None) -> bool:
+    """True when the form says, in a comment, that a time is an estimate."""
+    path = (folder or ROOT / "gold") / f"{call}.yaml"
+    if not path.exists():
+        return False
+    return any(
+        "_minutes:" in line and "estimat" in line.lower()
+        for line in path.read_text(encoding="utf-8").splitlines()
+    )
+
+
 def section_time(calls: dict, cases: dict) -> str:
-    rows, saved_total = [], []
+    rows, saved, saved_draft = [], {}, {}
+    manual_calls, estimated = set(), set()
     for (call, founder), case in cases.items():
         gold = load_gold(call) or {}
         g = (gold.get("founders") or {}).get(founder) or {}
-        machine_check = (calls[call]["seconds"] + case["seconds"]["match"]) / 60
+        machine = (calls[call]["seconds"] + case["seconds"]["match"]) / 60
         manual = [gold.get("requirements_minutes"), g.get("manual_minutes")]
         review = g.get("assisted_review_minutes")
-        saved = metrics.time_saved(manual, [machine_check, review])
-        draft_saved = metrics.time_saved(
+        by_hand = None if None in manual else sum(manual)
+        won = metrics.time_saved(manual, [machine, review])
+        won_draft = metrics.time_saved(
             [g.get("manual_drafting_minutes")],
             [case["seconds"]["draft"] / 60, g.get("assisted_drafts_minutes")],
         )
-        if saved is not None:
-            saved_total.append((saved, sum(manual)))
+        if by_hand is not None:
+            manual_calls.add(call)
+            if estimated_times(call):
+                estimated.add(call)
+        if won is not None:
+            saved[(call, founder)] = (won, by_hand)
+        if won_draft is not None:
+            saved_draft[(call, founder)] = won_draft
         rows.append(
             [
                 call,
                 founder,
-                NOT_MEASURED if None in manual else f"{sum(manual):.1f}",
-                f"{machine_check:.1f}",
+                NOT_MEASURED if by_hand is None else f"{by_hand:.1f}",
+                f"{machine:.1f}",
                 NOT_MEASURED if review is None else f"{review:.1f}",
-                NOT_MEASURED if saved is None else f"{saved:.1f}",
-                NOT_MEASURED if draft_saved is None else f"{draft_saved:.1f}",
+                NOT_MEASURED if won is None else f"{won:.1f}",
+                NOT_MEASURED if won_draft is None else f"{won_draft:.1f}",
             ]
         )
     head = [
         "Call", "Founder", "By hand: eligibility (min)", "FundFit machine time (min)",
-        "Human review of FundFit (min)", "Saved: eligibility (min)", "Saved: drafting (min)",
+        "Person checking FundFit (min)", "Saved: eligibility (min)", "Saved: drafting (min)",
     ]  # fmt: skip
-    if saved_total:
-        saved = sum(s for s, _ in saved_total)
-        by_hand = sum(m for _, m in saved_total)
-        line = (
-            f"Measured on {len(saved_total)} case(s): {saved:.0f} of {by_hand:.0f} minutes saved "
-            f"on the eligibility check ({100 * saved / by_hand:.0f}%)."
+    total = len(list_calls())
+    saved_calls = sorted({c for c, _ in saved})
+    lines = [
+        f"**Time saved on the eligibility check is measured on {len(saved_calls)} of {total} "
+        f"calls** ({len(saved)} case(s){': ' + ', '.join(saved_calls) if saved else ''}). "
+        f"Drafting time saved is measured on {len(saved_draft)} case(s).",
+        f"Time by hand is known for {len(manual_calls)} of {total} calls"
+        + (f" ({', '.join(sorted(manual_calls))})." if manual_calls else "."),
+    ]
+    if saved:
+        won, by_hand = (sum(v[i] for v in saved.values()) for i in (0, 1))
+        lines.append(
+            f"On those cases only: {won:.1f} of {by_hand:.1f} minutes saved "
+            f"({100 * won / by_hand:.0f}%). This says nothing about other calls."
         )
-    else:
-        line = (
-            f"**Time saved is {NOT_MEASURED}.** It needs a person's stopwatch times in "
-            "`eval/gold/`. Only the machine time below is known."
+    elif manual_calls:
+        lines.append(
+            "No saving can be stated yet: nobody has timed a person checking FundFit's result "
+            "(`assisted_review_minutes`). Time by hand minus machine time would leave that out."
         )
-    return line + "\n\n" + table(head, rows)
+    if estimated:
+        lines.append(
+            f"In {', '.join(sorted(estimated))}, the time per founder is an estimate (a measured "
+            "total split equally), as noted in the form."
+        )
+    lines.append(
+        "Time by hand = list of requirements + verdicts of one founder. The list time counts in "
+        "each case, because each founder must read the call once: do not add the cases up."
+    )
+    return "\n\n".join(lines) + "\n\n" + table(head, rows)
 
 
 def section_checker(root: Path = ROOT) -> str:
@@ -397,7 +515,7 @@ def build_report(root: Path = ROOT) -> str:
     parts += [
         "## 1. Extraction and citations", section_extraction(calls),
         "## 2. Verdicts and drafts", section_cases(calls, cases),
-        "## 3. Does it say unknown when a fact is missing?", section_ablation(cases),
+        "## 3. Does it say unknown when a fact is missing?", section_ablation(cases, root),
         section_exclusions(calls, cases, root),
         "## 5. Against human gold lists", section_gold(calls, cases),
         "## 6. Time", section_time(calls, cases),

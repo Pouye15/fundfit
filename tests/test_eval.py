@@ -2,8 +2,8 @@
 
 import yaml
 
-from eval import metrics
-from eval.gold import KINDS, check_gold, is_filled, template
+from eval import metrics, report
+from eval.gold import KINDS, check_gold, is_filled, quote_notes, template
 from eval.report import build_report
 
 TEXT = "Applicants must be registered in Kenya. Teams should ideally include a woman founder."
@@ -42,12 +42,25 @@ def test_outcome_ignores_preferences_and_dates():
     assert metrics.outcome(reqs, verdicts) == "not_eligible"
 
 
-def test_compare_verdicts_counts_human_against_tool():
-    case = {"verdicts": {"G1": "unknown", "G2": "met"}}
-    table = metrics.compare_verdicts(
-        {"G1": "R1"}, case, [{"requirement_id": "R1", "status": "met"}]
-    )
-    assert dict(table) == {("unknown", "met"): 1}
+def test_one_sentence_can_hold_several_gold_items():
+    gold = [
+        {"id": "G1", "quote": "registered"},
+        {"id": "G2", "quote": "in Kenya"},
+        {"id": "G3", "quote": "a woman founder"},
+    ]
+    found = [req("R1", "Applicants must be registered in Kenya")]
+    cover = metrics.coverage(TEXT, gold, found)
+    assert cover == {"G1": ["R1"], "G2": ["R1"]}  # G3 is missed
+    assert len(metrics.match_gold(TEXT, gold, found)) == 1  # one-to-one finds only one
+    verdicts = [{"requirement_id": "R1", "status": "met", "reason": "F1"}]
+    rows = metrics.compare_grouped(cover, {"verdicts": {"G1": "met", "G2": "not_met"}}, verdicts)
+    assert [(r["human"], r["fundfit"]) for r in rows] == [("not_met", "met")]
+
+
+def test_combined_verdict():
+    assert metrics.combine(["met", "unknown", "not_met"]) == "not_met"
+    assert metrics.combine(["met", "unknown"]) == "unknown"
+    assert metrics.combine(["met", "met"]) == "met"
 
 
 def test_time_saved_needs_every_time():
@@ -97,3 +110,26 @@ def test_exclusions_are_recognised_from_quote_or_meaning():
     bare = {"quote": "pre-revenue concepts", "text": "Pre‑revenue concepts are not eligible."}
     assert metrics.is_exclusion(bare)
     assert not metrics.is_exclusion({"quote": "Be registered in Kenya", "text": "Registration."})
+
+
+def test_time_section_never_claims_a_saving_without_a_review_time(monkeypatch, tmp_path):
+    gold = {"requirements_minutes": 3, "founders": {"a": {"manual_minutes": 4}}}
+    monkeypatch.setattr(report, "load_gold", lambda call: gold)
+    calls = {"c": {"seconds": 30}}
+    cases = {("c", "a"): {"seconds": {"match": 30, "draft": 60}}}
+    text = report.section_time(calls, cases)
+    assert "measured on 0 of" in text
+    assert "7.0" in text and "No saving can be stated" in text
+
+
+def test_estimated_times_are_noticed(tmp_path):
+    (tmp_path / "c.yaml").write_text("manual_minutes: 3.67  # estimated: split equally\n")
+    assert report.estimated_times("c", tmp_path)
+    assert not report.estimated_times("missing", tmp_path)
+
+
+def test_repeated_quotes_are_noted_not_refused():
+    gold = {"requirements": [{"id": "G1", "quote": "a woman", "kind": "eligibility"}]}
+    assert quote_notes(gold, "a woman and a woman") == [
+        "G1: the quote appears 2 times; the first one is used"
+    ]

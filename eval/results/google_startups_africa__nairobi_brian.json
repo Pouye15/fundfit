@@ -1,7 +1,7 @@
 {
  "call": "google_startups_africa",
  "founder": "nairobi_brian",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "call_sha": "9192851ffc926015",
  "seconds": {
   "match": 2.6,
@@ -11,11 +11,11 @@
   "match": {
    "calls": 1,
    "errors": 0,
-   "prompt_tokens": 1001,
-   "completion_tokens": 5030,
-   "model_seconds": 31.1,
+   "prompt_tokens": 1045,
+   "completion_tokens": 1144,
+   "model_seconds": 2.8,
    "answered_by": [
-    "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    "groq:openai/gpt-oss-120b"
    ]
   },
   "draft": {
@@ -32,11 +32,11 @@
  "ablation_usage": {
   "calls": 2,
   "errors": 0,
-  "prompt_tokens": 1383,
-  "completion_tokens": 4378,
-  "model_seconds": 33.5,
+  "prompt_tokens": 1524,
+  "completion_tokens": 535,
+  "model_seconds": 1.5,
   "answered_by": [
-   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+   "groq:openai/gpt-oss-120b"
   ]
  },
  "verdicts": [
@@ -46,53 +46,53 @@
    "fact_ids": [
     "F2"
    ],
-   "reason": "120 farmers registered in the pilot demonstrates traction (F2).",
+   "reason": "120 farmers registered shows traction (F2)",
    "forced": false
   },
   {
    "requirement_id": "R2",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts address scalability, total addressable market, or defensible growth model.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R3",
    "status": "not_met",
    "fact_ids": [
-    "F1",
-    "F4",
     "F5"
    ],
-   "reason": "Simple SMS product (F1), non-technical founder with part-time developer (F4), and no ML/AI use (F5).",
+   "reason": "does not use machine learning or AI (F5)",
    "forced": false
   },
   {
    "requirement_id": "R4",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts address CTO or technical role commitment to program sessions.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R7",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts address founder or team availability for program elements.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R8",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "Facts do not state whether the startup aims to use AI/ML or has future interest in it.",
+   "status": "not_met",
+   "fact_ids": [
+    "F5"
+   ],
+   "reason": "no AI/ML use or interest (F5)",
    "forced": false
   },
   {
    "requirement_id": "R9",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts address Google product credit offerings or their criteria.",
+   "reason": "",
    "forced": false
   }
  ],
@@ -262,8 +262,6 @@
    "requirement_id": "R3",
    "before": "not_met",
    "removed": [
-    "F1",
-    "F4",
     "F5"
    ],
    "after": "unknown",
@@ -272,5 +270,5 @@
  ],
  "match_warnings": [],
  "matcher": 2,
- "rematch_seconds": 31.1
+ "rematch_seconds": 58.0
 }

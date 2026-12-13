@@ -1,7 +1,7 @@
 {
  "call": "tef_entrepreneurship_programme",
  "founder": "paris_claire",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "call_sha": "ee1d955fe0c36e90",
  "seconds": {
   "match": 63.5,
@@ -11,9 +11,9 @@
   "match": {
    "calls": 5,
    "errors": 0,
-   "prompt_tokens": 4330,
-   "completion_tokens": 3634,
-   "model_seconds": 8.6,
+   "prompt_tokens": 5174,
+   "completion_tokens": 3166,
+   "model_seconds": 8.5,
    "answered_by": [
     "groq:openai/gpt-oss-120b"
    ]
@@ -32,9 +32,9 @@
  "ablation_usage": {
   "calls": 2,
   "errors": 0,
-  "prompt_tokens": 1381,
-  "completion_tokens": 641,
-  "model_seconds": 2.0,
+  "prompt_tokens": 1532,
+  "completion_tokens": 650,
+  "model_seconds": 1.8,
   "answered_by": [
    "groq:openai/gpt-oss-120b"
   ]
@@ -42,9 +42,11 @@
  "verdicts": [
   {
    "requirement_id": "R3",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "",
+   "status": "not_met",
+   "fact_ids": [
+    "F8"
+   ],
+   "reason": "Country is France, not Africa",
    "forced": false
   },
   {
@@ -53,7 +55,7 @@
    "fact_ids": [
     "F10"
    ],
-   "reason": "Company age is 30 months (<5 years).",
+   "reason": "Company age 30 months (<5 years)",
    "forced": false
   },
   {
@@ -62,7 +64,7 @@
    "fact_ids": [
     "F8"
    ],
-   "reason": "Country is France, not Africa.",
+   "reason": "Country is France",
    "forced": false
   },
   {
@@ -83,14 +85,14 @@
    "requirement_id": "R13",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts about ineligibility notification or test score.",
+   "reason": "No facts about assessment test score.",
    "forced": false
   },
   {
    "requirement_id": "R33",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information on document authenticity.",
+   "reason": "",
    "forced": false
   },
   {
@@ -146,137 +148,133 @@
    "requirement_id": "R15",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts about viability assessment.",
+   "reason": "No facts about business viability assessment.",
    "forced": false
   },
   {
    "requirement_id": "R16",
-   "status": "met",
-   "fact_ids": [
-    "F1",
-    "F2",
-    "F5"
-   ],
-   "reason": "F1, F2 and F5 show a defined target market with demand.",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "Insufficient facts on market demand.",
    "forced": false
   },
   {
    "requirement_id": "R17",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts about financial management capability.",
+   "reason": "No facts on financial management capability.",
    "forced": false
   },
   {
    "requirement_id": "R18",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "facts do not mention growth potential",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R19",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "facts do not describe entrepreneur qualities",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R21",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "no information on TEFConnect training completion",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R22",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "no information on participation in coaching sessions",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R23",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "no information on engagement with mentors",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R24",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "no information on completing additional activities",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R25",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "no information on business plan, financial projection, or pitch video",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R26",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "no information on investment‑ready notification",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R27",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information on ID.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R28",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information on business registration certificate.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R29",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information on tax registration.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R30",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information on bank reference letter.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R31",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information on partner consent form.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R32",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information on medical report.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R34",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information on seed capital undertaking signature.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R35",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts address the requirement",
+   "reason": "",
    "forced": false
   }
  ],
@@ -461,6 +459,15 @@
  ],
  "ablation": [
   {
+   "requirement_id": "R3",
+   "before": "not_met",
+   "removed": [
+    "F8"
+   ],
+   "after": "unknown",
+   "after_cites": []
+  },
+  {
    "requirement_id": "R4",
    "before": "met",
    "removed": [
@@ -468,19 +475,9 @@
    ],
    "after": "unknown",
    "after_cites": []
-  },
-  {
-   "requirement_id": "R5",
-   "before": "not_met",
-   "removed": [
-    "F8"
-   ],
-   "after": "not_met",
-   "after_cites": [
-    "F7"
-   ]
   }
  ],
- "matcher": 1,
- "match_warnings": []
+ "matcher": 2,
+ "match_warnings": [],
+ "rematch_seconds": 63.5
 }

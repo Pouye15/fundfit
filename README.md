@@ -70,18 +70,21 @@ make report          # report only, no model call
 Read [eval/gold/README.md](eval/gold/README.md) before filling a form. What is not measured is
 written as "not measured".
 
-Measured on 2026-12-12 (5 public calls, 3 fictional founders, one run each):
+Measured on 2026-12-12 and 13 (5 public calls, 3 fictional founders, one run each):
 
 | Measure | Result |
 | --- | --- |
 | Proposed quotes that exist word for word in the call | 170/170 |
 | Requirements found by both models | 59/105 (56%) |
-| Verdicts turning to `unknown` when the cited facts are removed | 23/29 (79%) |
-| Requirement recall and verdict accuracy against people | not measured yet |
-| Time saved | not measured yet |
+| Verdicts turning to `unknown` when the cited facts are removed | 19/29 (66%; 23/29 in the first run) |
+| Against a gold list filled by hand, **1 short call only** | |
+| Gold requirements found | 4/4 |
+| Same verdict as the person | 4/6 |
+| Same case outcome as the person | 1/3 |
+| Time saved | not measured yet (manual time is, on 1 call) |
 
-The run also found that exclusion lists were read backwards; the fix is in, its effect is not
-measured yet. Details in [eval/REPORT.md](eval/REPORT.md).
+The first run also found that exclusion lists were read backwards. After the fix, 3 of the 30
+exclusion verdicts moved from "not met" to "met". Details in [eval/REPORT.md](eval/REPORT.md).
 
 ## Responsible use
 

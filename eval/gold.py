@@ -111,6 +111,18 @@ def check_gold(gold: dict, call_text: str) -> list[str]:
     return problems
 
 
+def quote_notes(gold: dict, call_text: str) -> list[str]:
+    """Not errors: quotes found more than once, where only the first place is used."""
+    text = " ".join(call_text.split()).casefold()
+    notes = []
+    for r in gold.get("requirements") or []:
+        quote = " ".join(str(r.get("quote") or "").split()).casefold()
+        times = text.count(quote) if quote else 0
+        if times > 1:
+            notes.append(f"{r.get('id')}: the quote appears {times} times; the first one is used")
+    return notes
+
+
 def main(argv: list[str]) -> int:
     command = argv[1] if len(argv) > 1 else "check"
     if command == "template":
@@ -127,6 +139,8 @@ def main(argv: list[str]) -> int:
         problems = check_gold(gold, load_call(call)[0])
         bad += bool(problems)
         print(f"{call}: " + ("OK" if not problems else "\n  " + "\n  ".join(problems)))
+        for note in quote_notes(gold, load_call(call)[0]):
+            print(f"  note: {note}")
     print(f"{filled} form(s) filled, {bad} with problems.")
     return 1 if bad else 0
 

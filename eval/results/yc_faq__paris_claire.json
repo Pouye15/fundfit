@@ -1,7 +1,7 @@
 {
  "call": "yc_faq",
  "founder": "paris_claire",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "call_sha": "3b5a8cb6b0e44220",
  "seconds": {
   "match": 59.7,
@@ -11,9 +11,9 @@
   "match": {
    "calls": 3,
    "errors": 0,
-   "prompt_tokens": 2422,
-   "completion_tokens": 2432,
-   "model_seconds": 6.0,
+   "prompt_tokens": 2869,
+   "completion_tokens": 2388,
+   "model_seconds": 5.6,
    "answered_by": [
     "groq:openai/gpt-oss-120b"
    ]
@@ -32,11 +32,11 @@
  "ablation_usage": {
   "calls": 2,
   "errors": 0,
-  "prompt_tokens": 1301,
-  "completion_tokens": 2171,
-  "model_seconds": 14.2,
+  "prompt_tokens": 1524,
+  "completion_tokens": 690,
+  "model_seconds": 1.6,
   "answered_by": [
-   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+   "groq:openai/gpt-oss-120b"
   ]
  },
  "verdicts": [
@@ -44,123 +44,127 @@
    "requirement_id": "R1",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "",
+   "reason": "No information about attending in-person in San Francisco.",
    "forced": false
   },
   {
    "requirement_id": "R9",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact about full-time commitment",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R10",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact about number of applications",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R12",
-   "status": "not_met",
-   "fact_ids": [
-    "F9"
-   ],
-   "reason": "Company incorporated in France",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R16",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact about application access",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R17",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact about editing after submission",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R2",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "",
+   "status": "met",
+   "fact_ids": [
+    "F8"
+   ],
+   "reason": "Company is based in France, showing it is a startup worldwide.",
    "forced": false
   },
   {
    "requirement_id": "R3",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "",
+   "reason": "No information about application method.",
    "forced": false
   },
   {
    "requirement_id": "R4",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "",
+   "reason": "No statement about actively fundraising on the application.",
    "forced": false
   },
   {
    "requirement_id": "R5",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "",
+   "status": "met",
+   "fact_ids": [
+    "F11"
+   ],
+   "reason": "Sector SaaS fits any field.",
    "forced": false
   },
   {
    "requirement_id": "R6",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "",
+   "status": "met",
+   "fact_ids": [
+    "F13"
+   ],
+   "reason": "Team size 9 shows they are not solo, but solo founders are allowed.",
    "forced": false
   },
   {
    "requirement_id": "R7",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "",
+   "reason": "No information about whether product is built in-house.",
    "forced": false
   },
   {
    "requirement_id": "R8",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "",
+   "reason": "No information about founders being full-time students or employees.",
    "forced": false
   },
   {
    "requirement_id": "R11",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact about prior accelerator",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R15",
-   "status": "met",
-   "fact_ids": [
-    "F1"
-   ],
-   "reason": "Only one product described",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R18",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact about re‑submitting new application",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R19",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "",
+   "status": "met",
+   "fact_ids": [
+    "F8"
+   ],
+   "reason": "Based in France, not US",
    "forced": false
   },
   {
@@ -312,24 +316,29 @@
  ],
  "ablation": [
   {
-   "requirement_id": "R12",
-   "before": "not_met",
-   "removed": [
-    "F9"
-   ],
-   "after": "unknown",
-   "after_cites": []
-  },
-  {
-   "requirement_id": "R15",
+   "requirement_id": "R19",
    "before": "met",
    "removed": [
-    "F1"
+    "F8"
    ],
-   "after": "unknown",
-   "after_cites": []
+   "after": "met",
+   "after_cites": [
+    "F9"
+   ]
+  },
+  {
+   "requirement_id": "R2",
+   "before": "met",
+   "removed": [
+    "F8"
+   ],
+   "after": "met",
+   "after_cites": [
+    "F1"
+   ]
   }
  ],
- "matcher": 1,
- "match_warnings": []
+ "matcher": 2,
+ "match_warnings": [],
+ "rematch_seconds": 60.6
 }

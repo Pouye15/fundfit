@@ -1,7 +1,7 @@
 {
  "call": "tef_entrepreneurship_programme",
  "founder": "dakar_amina",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "call_sha": "ee1d955fe0c36e90",
  "seconds": {
   "match": 62.4,
@@ -11,11 +11,11 @@
   "match": {
    "calls": 5,
    "errors": 0,
-   "prompt_tokens": 5187,
-   "completion_tokens": 14158,
-   "model_seconds": 89.1,
+   "prompt_tokens": 5314,
+   "completion_tokens": 3287,
+   "model_seconds": 10.0,
    "answered_by": [
-    "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    "groq:openai/gpt-oss-120b"
    ]
   },
   "draft": {
@@ -32,11 +32,11 @@
  "ablation_usage": {
   "calls": 2,
   "errors": 0,
-  "prompt_tokens": 1486,
-  "completion_tokens": 4713,
-  "model_seconds": 29.9,
+  "prompt_tokens": 1568,
+  "completion_tokens": 489,
+  "model_seconds": 1.7,
   "answered_by": [
-   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+   "groq:openai/gpt-oss-120b"
   ]
  },
  "verdicts": [
@@ -44,7 +44,7 @@
    "requirement_id": "R3",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states the founder is African or at least 18 years old.",
+   "reason": "",
    "forced": false
   },
   {
@@ -53,98 +53,101 @@
    "fact_ids": [
     "F11"
    ],
-   "reason": "Company age is 20 months, which is no older than 5 years.",
+   "reason": "Company age 20 months is less than 5 years",
    "forced": false
   },
   {
    "requirement_id": "R5",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "No fact states the founder resides in Africa or plans to establish the business in Africa.",
+   "status": "met",
+   "fact_ids": [
+    "F9",
+    "F7"
+   ],
+   "reason": "Resides in Senegal and plans expansion to Ivory Coast and Ghana",
    "forced": false
   },
   {
    "requirement_id": "R6",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states whether the founder previously benefited from any TEF programme.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R7",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states whether the founder previously applied in the same application window of the same year.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R13",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention the business assessment test or minimum score.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R33",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention document authenticity or past beneficiaries.",
+   "reason": "No information provided.",
    "forced": false
   },
   {
    "requirement_id": "R2",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states the founder registered on TEFConnect or completed the application form.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R8",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states the founder uploaded a government-issued ID or headshot.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R9",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states the founder's TEFConnect details match their government-issued ID.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R10",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention TEFConnect or the online application form.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R11",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention identity card, photo headshot, or document uploads.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R12",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention submitting the application form.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R14",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention independent third-party experts assessing the business idea.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R15",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention viability assessment of the business idea.",
+   "reason": "",
    "forced": false
   },
   {
@@ -154,130 +157,130 @@
     "F1",
     "F2"
    ],
-   "reason": "F1 identifies market traders in Dakar as the target market and F2 shows 350 paying merchants, indicating demand.",
+   "reason": "F1 defines target market and F2 shows paying merchants indicating demand",
    "forced": false
   },
   {
    "requirement_id": "R17",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "No facts demonstrate a strong grasp of financial management or informed financial decisions.",
+   "status": "met",
+   "fact_ids": [
+    "F6"
+   ],
+   "reason": "F6 shows CEO has banking experience indicating financial management grasp",
    "forced": false
   },
   {
    "requirement_id": "R18",
    "status": "met",
    "fact_ids": [
-    "F2",
-    "F3",
     "F7"
    ],
-   "reason": "Facts show 350 paying merchants, monthly revenue, and explicit plans to expand to Ivory Coast and Ghana within 18 months.",
+   "reason": "Plans to expand to Ivory Coast and Ghana show growth potential",
    "forced": false
   },
   {
    "requirement_id": "R19",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact mentions leadership qualities, resilience, or a proactive mindset.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R21",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact mentions completion of TEFConnect training modules.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R22",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact mentions participation in coaching sessions.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R23",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact mentions engagement with assigned mentors.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R24",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact mentions completion of additional required activities or assessments.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R25",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact mentions submission of a business plan, financial projection, or pitch video.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R26",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states the founder is deemed investment-ready for seed capital disbursement.",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R27",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention a government-issued ID.",
+   "reason": "No information provided.",
    "forced": false
   },
   {
    "requirement_id": "R28",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention a Business Registration Certificate.",
+   "reason": "No information provided.",
    "forced": false
   },
   {
    "requirement_id": "R29",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention tax registration.",
+   "reason": "No information provided.",
    "forced": false
   },
   {
    "requirement_id": "R30",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention a bank reference letter.",
+   "reason": "No information provided.",
    "forced": false
   },
   {
    "requirement_id": "R31",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention a Partner Consent form.",
+   "reason": "No information provided.",
    "forced": false
   },
   {
    "requirement_id": "R32",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention a medical report or disability.",
+   "reason": "No information provided.",
    "forced": false
   },
   {
    "requirement_id": "R34",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No facts mention signing the seed capital undertaking.",
+   "reason": "No information provided.",
    "forced": false
   },
   {
    "requirement_id": "R35",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact mentions an acknowledgement form, certificate, or alumni onboarding.",
+   "reason": "Facts do not mention an acknowledgement form or certificate.",
    "forced": false
   }
  ],
@@ -491,25 +494,19 @@
  "warnings": [],
  "ablation": [
   {
-   "requirement_id": "R4",
+   "requirement_id": "R17",
    "before": "met",
    "removed": [
-    "F11"
+    "F6"
    ],
    "after": "unknown",
-   "after_cites": [
-    "F1",
-    "F2",
-    "F3",
-    "F10"
-   ]
+   "after_cites": []
   },
   {
-   "requirement_id": "R16",
+   "requirement_id": "R18",
    "before": "met",
    "removed": [
-    "F1",
-    "F2"
+    "F7"
    ],
    "after": "unknown",
    "after_cites": []
@@ -517,5 +514,5 @@
  ],
  "match_warnings": [],
  "matcher": 2,
- "rematch_seconds": 89.1
+ "rematch_seconds": 65.0
 }

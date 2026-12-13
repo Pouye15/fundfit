@@ -1,7 +1,7 @@
 {
  "call": "yc_faq",
  "founder": "nairobi_brian",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "call_sha": "3b5a8cb6b0e44220",
  "seconds": {
   "match": 59.4,
@@ -11,9 +11,9 @@
   "match": {
    "calls": 3,
    "errors": 0,
-   "prompt_tokens": 2449,
-   "completion_tokens": 1842,
-   "model_seconds": 4.3,
+   "prompt_tokens": 2896,
+   "completion_tokens": 2068,
+   "model_seconds": 4.8,
    "answered_by": [
     "groq:openai/gpt-oss-120b"
    ]
@@ -32,9 +32,9 @@
  "ablation_usage": {
   "calls": 2,
   "errors": 0,
-  "prompt_tokens": 1395,
-  "completion_tokens": 738,
-  "model_seconds": 1.8,
+  "prompt_tokens": 1576,
+  "completion_tokens": 513,
+  "model_seconds": 1.2,
   "answered_by": [
    "groq:openai/gpt-oss-120b"
   ]
@@ -44,7 +44,7 @@
    "requirement_id": "R1",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No location info provided.",
+   "reason": "No information on batch location.",
    "forced": false
   },
   {
@@ -67,7 +67,7 @@
    "fact_ids": [
     "F9"
    ],
-   "reason": "Legal status shows not incorporated",
+   "reason": "Company not yet incorporated",
    "forced": false
   },
   {
@@ -86,30 +86,34 @@
   },
   {
    "requirement_id": "R2",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "No info on application openness.",
+   "status": "met",
+   "fact_ids": [
+    "F8"
+   ],
+   "reason": "Founder is based in Kenya (F8).",
    "forced": false
   },
   {
    "requirement_id": "R3",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No info on online application.",
+   "reason": "No fact about online application.",
    "forced": false
   },
   {
    "requirement_id": "R4",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No info on fundraising requirement.",
+   "reason": "No fact about fundraising status.",
    "forced": false
   },
   {
    "requirement_id": "R5",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "No info on field restrictions.",
+   "status": "met",
+   "fact_ids": [
+    "F11"
+   ],
+   "reason": "Sector is Agritech (F11).",
    "forced": false
   },
   {
@@ -118,7 +122,7 @@
    "fact_ids": [
     "F4"
    ],
-   "reason": "Founder is solo (F4).",
+   "reason": "Only founder is Brian (F4).",
    "forced": false
   },
   {
@@ -127,14 +131,14 @@
    "fact_ids": [
     "F4"
    ],
-   "reason": "Founder builds product himself (F4).",
+   "reason": "Brian builds product with part-time developer (F4).",
    "forced": false
   },
   {
    "requirement_id": "R8",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No info on student/employee status.",
+   "reason": "No fact about founder being a student or employee.",
    "forced": false
   },
   {
@@ -160,16 +164,19 @@
   },
   {
    "requirement_id": "R19",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "",
+   "status": "met",
+   "fact_ids": [
+    "F8",
+    "F9"
+   ],
+   "reason": "Founder is based in Kenya and not incorporated in the US (F8, F9).",
    "forced": false
   },
   {
    "requirement_id": "R20",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "",
+   "reason": "No information on Paxel builder report.",
    "forced": false
   }
  ],
@@ -358,17 +365,18 @@
    ]
   },
   {
-   "requirement_id": "R6",
+   "requirement_id": "R2",
    "before": "met",
    "removed": [
-    "F4"
+    "F8"
    ],
    "after": "met",
    "after_cites": [
-    "F9"
+    "F1"
    ]
   }
  ],
- "matcher": 1,
- "match_warnings": []
+ "matcher": 2,
+ "match_warnings": [],
+ "rematch_seconds": 60.5
 }

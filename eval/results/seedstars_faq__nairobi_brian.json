@@ -1,7 +1,7 @@
 {
  "call": "seedstars_faq",
  "founder": "nairobi_brian",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "call_sha": "9d949e2c91fd8968",
  "seconds": {
   "match": 1.9,
@@ -11,11 +11,11 @@
   "match": {
    "calls": 1,
    "errors": 0,
-   "prompt_tokens": 906,
-   "completion_tokens": 4061,
-   "model_seconds": 28.0,
+   "prompt_tokens": 936,
+   "completion_tokens": 798,
+   "model_seconds": 2.0,
    "answered_by": [
-    "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    "groq:openai/gpt-oss-120b"
    ]
   },
   "draft": {
@@ -32,19 +32,21 @@
  "ablation_usage": {
   "calls": 1,
   "errors": 0,
-  "prompt_tokens": 720,
-  "completion_tokens": 893,
-  "model_seconds": 5.7,
+  "prompt_tokens": 764,
+  "completion_tokens": 218,
+  "model_seconds": 0.8,
   "answered_by": [
-   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+   "groq:openai/gpt-oss-120b"
   ]
  },
  "verdicts": [
   {
    "requirement_id": "R1",
    "status": "unknown",
-   "fact_ids": [],
-   "reason": "No fact states the product is scalable.",
+   "fact_ids": [
+    "F7"
+   ],
+   "reason": "Funding is under $500k (F7) but scalability not stated",
    "forced": false
   },
   {
@@ -53,28 +55,28 @@
    "fact_ids": [
     "F7"
    ],
-   "reason": "F7 states the pilot is funded by 6,000 USD, which is less than 500,000 USD.",
+   "reason": "Funding $6,000 is under $500k (F7)",
    "forced": false
   },
   {
    "requirement_id": "R3",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states the product is scalable or has potential to scale.",
+   "reason": "Scalability not mentioned",
    "forced": false
   },
   {
    "requirement_id": "R4",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states the language of pitch or application documents.",
+   "reason": "Document language not provided",
    "forced": false
   },
   {
    "requirement_id": "R5",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states the pitch or Q&A duration.",
+   "reason": "Pitch duration not provided",
    "forced": false
   }
  ],
@@ -245,5 +247,5 @@
  ],
  "match_warnings": [],
  "matcher": 2,
- "rematch_seconds": 28.0
+ "rematch_seconds": 4.1
 }

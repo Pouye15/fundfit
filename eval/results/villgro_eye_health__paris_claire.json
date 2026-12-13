@@ -1,7 +1,7 @@
 {
  "call": "villgro_eye_health",
  "founder": "paris_claire",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "call_sha": "71331da35ef98210",
  "seconds": {
   "match": 69.3,
@@ -11,9 +11,9 @@
   "match": {
    "calls": 5,
    "errors": 0,
-   "prompt_tokens": 3983,
-   "completion_tokens": 5365,
-   "model_seconds": 15.7,
+   "prompt_tokens": 4775,
+   "completion_tokens": 4786,
+   "model_seconds": 11.7,
    "answered_by": [
     "groq:openai/gpt-oss-120b"
    ]
@@ -32,9 +32,9 @@
  "ablation_usage": {
   "calls": 2,
   "errors": 0,
-  "prompt_tokens": 1349,
-  "completion_tokens": 620,
-  "model_seconds": 1.7,
+  "prompt_tokens": 1495,
+  "completion_tokens": 639,
+  "model_seconds": 2.3,
   "answered_by": [
    "groq:openai/gpt-oss-120b"
   ]
@@ -46,16 +46,16 @@
    "fact_ids": [
     "F11"
    ],
-   "reason": "Sector SaaS indicates not biotech.",
+   "reason": "Company provides SaaS compliance software, not biotech.",
    "forced": false
   },
   {
    "requirement_id": "R20",
-   "status": "met",
+   "status": "not_met",
    "fact_ids": [
-    "F2"
+    "F1"
    ],
-   "reason": "Revenue and product show not in excluded categories.",
+   "reason": "Product is data protection software, unrelated to eye care.",
    "forced": false
   },
   {
@@ -64,7 +64,7 @@
    "fact_ids": [
     "F2"
    ],
-   "reason": "Has monthly recurring revenue.",
+   "reason": "Monthly recurring revenue shows it is not pre‑revenue.",
    "forced": false
   },
   {
@@ -73,16 +73,16 @@
    "fact_ids": [
     "F1"
    ],
-   "reason": "Provides commercial compliance software.",
+   "reason": "Product is commercial SaaS, not an academic prototype.",
    "forced": false
   },
   {
    "requirement_id": "R23",
    "status": "met",
    "fact_ids": [
-    "F6"
+    "F2"
    ],
-   "reason": "Raised seed funding, not donor-dependent.",
+   "reason": "Revenue indicates it is not donor‑dependent.",
    "forced": false
   },
   {
@@ -91,7 +91,7 @@
    "fact_ids": [
     "F1"
    ],
-   "reason": "Product is compliance software, unrelated to eye care.",
+   "reason": "Solution is unrelated to eye care.",
    "forced": false
   },
   {
@@ -100,17 +100,16 @@
    "fact_ids": [
     "F9"
    ],
-   "reason": "Legal status shows registration in Paris, not Sub-Saharan Africa.",
+   "reason": "Company is registered in Paris, not Sub‑Saharan Africa.",
    "forced": false
   },
   {
    "requirement_id": "R26",
    "status": "met",
    "fact_ids": [
-    "F1",
-    "F9"
+    "F1"
    ],
-   "reason": "Company is a SAS selling software, not a non‑profit or consultancy",
+   "reason": "Company sells software, not a non‑profit or consultancy.",
    "forced": false
   },
   {
@@ -119,7 +118,7 @@
    "fact_ids": [
     "F9"
    ],
-   "reason": "Legal status is a registered SAS",
+   "reason": "Legal status SAS registered.",
    "forced": false
   },
   {
@@ -129,7 +128,7 @@
     "F8",
     "F9"
    ],
-   "reason": "Company is registered in France, not Sub‑Saharan Africa.",
+   "reason": "Company registered in France, not Sub‑Saharan Africa.",
    "forced": false
   },
   {
@@ -138,7 +137,7 @@
    "fact_ids": [
     "F7"
    ],
-   "reason": "No team members are in Africa.",
+   "reason": "No team members, including founders, are in Africa.",
    "forced": false
   },
   {
@@ -148,24 +147,23 @@
     "F1",
     "F4"
    ],
-   "reason": "Product is data‑protection software, not an eye‑health solution.",
+   "reason": "Provides compliance software, not an eye‑health solution.",
    "forced": false
   },
   {
    "requirement_id": "R5",
-   "status": "not_met",
+   "status": "unknown",
    "fact_ids": [
-    "F2",
-    "F5"
+    "F2"
    ],
-   "reason": "Revenue and customers shown but no partnerships mentioned.",
+   "reason": "Revenue shown but no partnership information.",
    "forced": false
   },
   {
    "requirement_id": "R6",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information on scaling potential to LMIC markets.",
+   "reason": "No information on scaling to LMIC markets.",
    "forced": false
   },
   {
@@ -174,16 +172,14 @@
    "fact_ids": [
     "F1"
    ],
-   "reason": "Only data‑protection alignment is evident; responsible innovation and public health not addressed.",
+   "reason": "Only data‑protection alignment mentioned; responsible innovation and public‑health alignment not provided.",
    "forced": false
   },
   {
    "requirement_id": "R8",
-   "status": "not_met",
-   "fact_ids": [
-    "F1"
-   ],
-   "reason": "No evidence of health impact or improved access.",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "No evidence of improved access, quality, or affordability provided.",
    "forced": false
   },
   {
@@ -193,7 +189,7 @@
     "F1",
     "F4"
    ],
-   "reason": "Innovation is in compliance software, not eye‑health.",
+   "reason": "Product is compliance software, not eye‑health innovation.",
    "forced": false
   },
   {
@@ -202,21 +198,24 @@
    "fact_ids": [
     "F2"
    ],
-   "reason": "Monthly recurring revenue of 38,000 EUR from 210 customers (F2).",
+   "reason": "Revenue and 210 customers demonstrate traction.",
    "forced": false
   },
   {
    "requirement_id": "R11",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information on LMIC market potential.",
+   "reason": "No information on LMIC market replication potential.",
    "forced": false
   },
   {
    "requirement_id": "R12",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "Insufficient info on leadership strength and operational readiness.",
+   "status": "met",
+   "fact_ids": [
+    "F3",
+    "F13"
+   ],
+   "reason": "Co‑founder CTO and 9‑person team indicate strong leadership and readiness.",
    "forced": false
   },
   {
@@ -224,9 +223,9 @@
    "status": "met",
    "fact_ids": [
     "F6",
-    "F12"
+    "F2"
    ],
-   "reason": "Raised 1.2M EUR seed round and at Series A stage (F6,F12).",
+   "reason": "Seed round raised and ongoing revenue show investment readiness.",
    "forced": false
   },
   {
@@ -235,28 +234,28 @@
    "fact_ids": [
     "F1"
    ],
-   "reason": "Product is data protection compliance software, not eye health (F1).",
+   "reason": "Product is data‑compliance software, not aligned with eye‑health priorities.",
    "forced": false
   },
   {
    "requirement_id": "R15",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact about a pitch deck.",
+   "reason": "No fact about a pitch deck being provided.",
    "forced": false
   },
   {
    "requirement_id": "R16",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact about a video demo.",
+   "reason": "No fact about a 2‑minute video demo.",
    "forced": false
   },
   {
    "requirement_id": "R17",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact about completed application form.",
+   "reason": "No fact about completing the online application form.",
    "forced": false
   },
   {
@@ -268,32 +267,32 @@
   },
   {
    "requirement_id": "R28",
-   "status": "unknown",
-   "fact_ids": [],
-   "reason": "AI is used but its role in scalability/impact is not described",
+   "status": "met",
+   "fact_ids": [
+    "F4"
+   ],
+   "reason": "Uses AI to classify documents.",
    "forced": false
   },
   {
    "requirement_id": "R30",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information about a video demo",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R31",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No information about additional documents",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R32",
-   "status": "not_met",
-   "fact_ids": [
-    "F1"
-   ],
-   "reason": "Product is data‑protection software, not eye‑care",
+   "status": "unknown",
+   "fact_ids": [],
+   "reason": "",
    "forced": false
   },
   {
@@ -302,28 +301,28 @@
    "fact_ids": [
     "F2"
    ],
-   "reason": "Revenue and 210 customers show adoption",
+   "reason": "Revenue and customers shown.",
    "forced": false
   },
   {
    "requirement_id": "R34",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No plan for replication in LMICs provided",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R35",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "Facts do not indicate leadership experience or commitment.",
+   "reason": "No information on leadership experience or commitment provided.",
    "forced": false
   },
   {
    "requirement_id": "R36",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "Facts do not address alignment with health priorities.",
+   "reason": "No information on alignment with health priorities or ethical standards provided.",
    "forced": false
   }
  ],
@@ -519,11 +518,8 @@
    "removed": [
     "F2"
    ],
-   "after": "met",
-   "after_cites": [
-    "F1",
-    "F5"
-   ]
+   "after": "unknown",
+   "after_cites": []
   },
   {
    "requirement_id": "R14",
@@ -535,6 +531,7 @@
    "after_cites": []
   }
  ],
- "matcher": 1,
- "match_warnings": []
+ "matcher": 2,
+ "match_warnings": [],
+ "rematch_seconds": 117.9
 }

@@ -1,7 +1,7 @@
 {
  "call": "seedstars_faq",
  "founder": "paris_claire",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "call_sha": "9d949e2c91fd8968",
  "seconds": {
   "match": 51.5,
@@ -11,11 +11,11 @@
   "match": {
    "calls": 1,
    "errors": 0,
-   "prompt_tokens": 900,
-   "completion_tokens": 6439,
-   "model_seconds": 49.3,
+   "prompt_tokens": 927,
+   "completion_tokens": 769,
+   "model_seconds": 1.7,
    "answered_by": [
-    "openrouter:nvidia/nemotron-3.5-super-vl:free"
+    "groq:openai/gpt-oss-120b"
    ]
   },
   "draft": {
@@ -32,11 +32,11 @@
  "ablation_usage": {
   "calls": 2,
   "errors": 0,
-  "prompt_tokens": 1430,
-  "completion_tokens": 2201,
-  "model_seconds": 17.1,
+  "prompt_tokens": 1513,
+  "completion_tokens": 515,
+  "model_seconds": 1.5,
   "answered_by": [
-   "openrouter:nvidia/nemotron-3.5-super-vl:free"
+   "groq:openai/gpt-oss-120b"
   ]
  },
  "verdicts": [
@@ -46,7 +46,7 @@
    "fact_ids": [
     "F6"
    ],
-   "reason": "The company raised 1.2 million EUR, exceeding $500,000 (F6)",
+   "reason": "Raised 1.2 million EUR exceeds $500k limit",
    "forced": false
   },
   {
@@ -55,28 +55,28 @@
    "fact_ids": [
     "F6"
    ],
-   "reason": "The company raised 1.2 million EUR, exceeding USD 500,000 (F6)",
+   "reason": "Raised 1.2 million EUR exceeds $500k limit",
    "forced": false
   },
   {
    "requirement_id": "R3",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states the product is scalable or has scalability potential",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R4",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states the language of pitch or application documents",
+   "reason": "",
    "forced": false
   },
   {
    "requirement_id": "R5",
    "status": "unknown",
    "fact_ids": [],
-   "reason": "No fact states the pitch or Q&A duration",
+   "reason": "",
    "forced": false
   }
  ],
@@ -306,5 +306,5 @@
  ],
  "match_warnings": [],
  "matcher": 2,
- "rematch_seconds": 49.3
+ "rematch_seconds": 1.7
 }
