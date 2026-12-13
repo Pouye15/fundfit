@@ -31,14 +31,14 @@ founders:
     overall: unclear
     verdicts: {G1: unknown, G2: met, G3: met, G4: unknown}
     manual_drafting_minutes: null
-    assisted_review_minutes: null
+    assisted_review_minutes: 2.17   # stopwatch, sample mode, 2026-12-13 (author already knew the call)
     assisted_drafts_minutes: null
   nairobi_brian:
     manual_minutes: 3.67
     overall: unclear
     verdicts: {G1: unknown, G2: met, G3: met, G4: unknown}
     manual_drafting_minutes: null
-    assisted_review_minutes: null
+    assisted_review_minutes: 1.5   # stopwatch, sample mode, 2026-12-13 (author already knew the call)
     assisted_drafts_minutes: null
   paris_claire:
     manual_minutes: 3.67
@@ -46,5 +46,5 @@ founders:
     overall: not_eligible
     verdicts: {G1: unknown, G2: met, G3: not_met, G4: unknown}
     manual_drafting_minutes: null
-    assisted_review_minutes: null
+    assisted_review_minutes: 0.82   # stopwatch, sample mode, 2026-12-13 (author already knew the call)
     assisted_drafts_minutes: null
