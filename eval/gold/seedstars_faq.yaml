@@ -1,35 +1,45 @@
 # Gold list for one call, filled BY HAND. Read eval/gold/README.md first.
-# Fill the "manual" parts BEFORE looking at any FundFit result for this call.
 call: seedstars_faq
-filled_by: ""                       # initials are enough
-date: ""                            # YYYY-MM-DD
-seen_fundfit_output_before: null    # true or false: it changes how the numbers are read
-requirements_minutes: null          # stopwatch: read the call and write the list below
-requirements: []
-# requirements:
-#   - id: G1
-#     quote: "one sentence or list item copied from samples/calls/seedstars_faq.txt"
-#     kind: eligibility             # eligibility | knockout | document | criterion | deadline
-#     soft: false                   # true for a preference ("ideally", "preferably")
+filled_by: "IP"
+date: "2026-12-13"
+seen_fundfit_output_before: false
+requirements_minutes: 3             # list of requirements (stopwatch; 14 min in total with the 3 founders)
+requirements:
+  - id: G1
+    quote: "scalable"
+    kind: eligibility
+    soft: false
+  - id: G2
+    quote: "tech-product"
+    kind: eligibility
+    soft: false
+  - id: G3
+    quote: "less than $500,000"
+    kind: eligibility
+    soft: false
+  - id: G4
+    quote: "Pitch and application documents must be in English."
+    kind: document
+    soft: false
 founders:
   dakar_amina:
-    manual_minutes: null            # decide every verdict below by hand
-    overall: null                   # eligible | not_eligible | unclear
-    verdicts: {}                    # e.g. {G1: met, G2: unknown}  (no deadlines)
-    manual_drafting_minutes: null   # optional: write the 5 answers by hand
-    assisted_review_minutes: null   # later: check FundFit's requirements and verdicts, decide
-    assisted_drafts_minutes: null   # later: review FundFit's 5 drafts
+    manual_minutes: 3.67         # estimated: 11 min for the 3 founders together, split equally
+    overall: not_eligible
+    verdicts: {G1: unknown, G2: met, G3: not_met, G4: unknown}
+    manual_drafting_minutes: null
+    assisted_review_minutes: null
+    assisted_drafts_minutes: null
   nairobi_brian:
-    manual_minutes: null            # decide every verdict below by hand
-    overall: null                   # eligible | not_eligible | unclear
-    verdicts: {}                    # e.g. {G1: met, G2: unknown}  (no deadlines)
-    manual_drafting_minutes: null   # optional: write the 5 answers by hand
-    assisted_review_minutes: null   # later: check FundFit's requirements and verdicts, decide
-    assisted_drafts_minutes: null   # later: review FundFit's 5 drafts
+    manual_minutes: 3.67
+    overall: unclear
+    verdicts: {G1: unknown, G2: met, G3: met, G4: unknown}
+    manual_drafting_minutes: null
+    assisted_review_minutes: null
+    assisted_drafts_minutes: null
   paris_claire:
-    manual_minutes: null            # decide every verdict below by hand
-    overall: null                   # eligible | not_eligible | unclear
-    verdicts: {}                    # e.g. {G1: met, G2: unknown}  (no deadlines)
-    manual_drafting_minutes: null   # optional: write the 5 answers by hand
-    assisted_review_minutes: null   # later: check FundFit's requirements and verdicts, decide
-    assisted_drafts_minutes: null   # later: review FundFit's 5 drafts
+    manual_minutes: 3.67
+    overall: unclear
+    verdicts: {G1: unknown, G2: met, G3: unknown, G4: unknown}
+    manual_drafting_minutes: null
+    assisted_review_minutes: null
+    assisted_drafts_minutes: null
