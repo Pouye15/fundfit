@@ -12,6 +12,8 @@ Done:
 - Full run of 5 calls x 3 fictional founders; matching run again on all 15 cases with the first
   model only after the exclusion fix (74 calls, 112,274 tokens, no error).
 - First gold list filled by hand: `seedstars_faq` (the shortest call). The others are empty.
+  Two of its cells were corrected after the comparison; the blind first pass is kept in
+  `eval/blind/` and the report shows both.
 
 Not done: 4 gold lists, timing of the assisted review, judging draft sentences (people),
 deployment (owner), optional MCP server.
@@ -19,8 +21,7 @@ deployment (owner), optional MCP server.
 ## Next steps
 
 1. People: fill `villgro_eye_health` next; time the assisted review of `seedstars_faq` in sample
-   mode; judge draft sentences in `eval/review/draft_sentences.csv` (2 or 3 whole cases); check
-   the two gold cells listed in `eval/observations.md`.
+   mode; judge draft sentences in `eval/review/draft_sentences.csv` (2 or 3 whole cases).
 2. Then `make gold-check && make report`.
 3. With more gold lists, fix over-extraction (FAQ sentences, steps after selection) and compound
    exclusion sentences, and measure the effect.
@@ -249,6 +250,16 @@ the two models agree on 59/105 requirements (56%). Missing-fact test: 23/29 verd
   now counts as found when a FundFit requirement quotes its passage (both figures are shown).
 - Time by hand: 6.7 min per case on 1 call (list 3 min + 3.67 min per founder, the latter an
   equal split of a measured total). Time saved: measured on 0 calls (no review timing yet).
+
+### Two gold cells corrected (2026-12-13)
+
+- The author of the `seedstars_faq` list corrected 2 verdicts (and the 2 overall answers that
+  follow) after seeing the comparison. Those cells are no longer blind.
+- Blind first pass: 4/6 same verdicts, 4/5 unknowns kept, 1/3 same case outcome. Corrected list:
+  6/6, 5/5, 3/3. A comparison only points at disagreements, so the second set leans in
+  FundFit's favour; the blind set is the independent measure.
+- A copy of the first pass (`eval/blind/`, taken unchanged from git history) lets the report
+  compare both without touching the gold forms.
 
 ## Resume commands
 

@@ -13,7 +13,7 @@ from collections import Counter
 from pathlib import Path
 
 from eval import metrics
-from eval.gold import check_gold, is_filled, load_gold
+from eval.gold import CASE_MINUTES, check_gold, is_filled, load_gold
 from fundfit.sample_mode import list_calls, list_founders, load_call
 
 ROOT = Path(__file__).resolve().parent
@@ -256,7 +256,150 @@ def usable_gold(calls: dict) -> tuple[dict, list[str]]:
     return filled, problems
 
 
-def section_gold(calls: dict, cases: dict) -> str:
+def first_pass(call: str, root: Path = ROOT) -> dict | None:
+    """The form as first filled, when a later correction was made (see eval/blind/README.md)."""
+    return load_gold(call, root / "blind") if (root / "blind" / f"{call}.yaml").exists() else None
+
+
+def gold_changes(first: dict, current: dict) -> list[str]:
+    """What differs between two versions of a form, in words."""
+    changes = []
+    if first.get("requirements") != current.get("requirements"):
+        changes.append("list of requirements changed")
+    old, new = first.get("founders") or {}, current.get("founders") or {}
+    for founder in sorted(set(old) | set(new)):
+        a, b = old.get(founder) or {}, new.get(founder) or {}
+        cells = []
+        va, vb = a.get("verdicts") or {}, b.get("verdicts") or {}
+        cells += [
+            f"{g} {va.get(g, 'empty')} -> {vb.get(g, 'empty')}"
+            for g in sorted(set(va) | set(vb))
+            if va.get(g) != vb.get(g)
+        ]
+        for key in ("overall", "requirements_minutes", *CASE_MINUTES):
+            if a.get(key) != b.get(key):
+                cells.append(f"{key} {a.get(key)} -> {b.get(key)}")
+        if cells:
+            changes.append(f"{founder}: {', '.join(cells)}")
+    return changes
+
+
+def judge(calls: dict, cases: dict, golds: dict) -> tuple[list[dict], list[list]]:
+    """Verdict rows and case outcomes of FundFit against one version of the gold lists."""
+    verdict_rows, outcome_rows = [], []
+    for call, gold in golds.items():
+        ex = calls[call]["extraction"]
+        cover = metrics.coverage(load_call(call)[0], gold["requirements"], ex["requirements"])
+        for founder, gold_case in (gold.get("founders") or {}).items():
+            case = cases.get((call, founder))
+            if not case or not gold_case:
+                continue
+            for row in metrics.compare_grouped(cover, gold_case, case["verdicts"]):
+                verdict_rows.append({**row, "call": call, "founder": founder})
+            if gold_case.get("overall"):
+                derived = metrics.outcome(ex["requirements"], case["verdicts"])
+                outcome_rows.append([call, founder, gold_case["overall"], derived])
+    return verdict_rows, outcome_rows
+
+
+def figures(verdict_rows: list[dict], outcome_rows: list[list]) -> list[str]:
+    """Same verdict, unknown kept when the person says unknown, same case outcome."""
+    counts = Counter((r["human"], r["fundfit"]) for r in verdict_rows)
+    agree = sum(n for (h, f), n in counts.items() if h == f)
+    missing = sum(n for (h, _), n in counts.items() if h == "unknown")
+    return [
+        metrics.pct(agree, len(verdict_rows)),
+        metrics.pct(counts[("unknown", "unknown")], missing),
+        metrics.pct(sum(h == f for *_, h, f in outcome_rows), len(outcome_rows)),
+    ]
+
+
+def verdict_detail(verdict_rows: list[dict]) -> list[str]:
+    counts = Counter((r["human"], r["fundfit"]) for r in verdict_rows)
+    statuses = ["met", "not_met", "unknown"]
+    out = [
+        table(
+            ["Person \\ FundFit", *statuses],
+            [[h, *[counts[(h, f)] for f in statuses]] for h in statuses],
+        )
+    ]
+    differences = [r for r in verdict_rows if r["human"] != r["fundfit"]]
+    if not differences:
+        return [*out, "Differences: none."]
+    rows = [
+        [
+            r["call"],
+            r["founder"],
+            r["requirement_id"],
+            ", ".join(f"{g} {s}" for g, s in r["gold"].items()),
+            r["fundfit"],
+            short(r["reason"], 120),
+        ]
+        for r in differences
+    ]
+    head = ["Call", "Founder", "Item", "Person", "FundFit", "FundFit's reason"]
+    return [*out, "Differences:", table(head, rows)]
+
+
+def section_verdicts(calls: dict, cases: dict, filled: dict, root: Path = ROOT) -> list[str]:
+    firsts, changes = {}, []
+    for call, gold in filled.items():
+        first = first_pass(call, root)
+        differs = gold_changes(first, gold) if first else []
+        firsts[call] = first if differs else gold
+        changes += [f"- `{call}`, {c}" for c in differs]
+    rows, outcomes = judge(calls, cases, firsts)
+    head = ["Version of the gold lists", "Same verdict", "Unknown kept unknown", "Same outcome"]
+    intro = (
+        "Compared per FundFit requirement: the person's verdicts on the items it holds are "
+        'taken together (one not met gives not met, else one unknown gives unknown). "Unknown '
+        'kept unknown": when the person says a fact is missing, FundFit says unknown too. The '
+        "app shows no overall answer; the outcome is derived here by rule (preferences and "
+        "dates ignored)."
+    )
+    out = ["### Verdicts", intro]
+    blind = all(g.get("seen_fundfit_output_before") is False for g in firsts.values())
+    first_label = "First pass, blind (independent)" if blind else "First pass"
+    if not changes:
+        out.append(table(head, [["As filled", *figures(rows, outcomes)]]))
+        out += verdict_detail(rows)
+        if outcomes:
+            out.append(table(["Call", "Founder", "Person", "Derived from FundFit"], outcomes))
+        return out
+    new_rows, new_outcomes = judge(calls, cases, filled)
+    out.append(
+        table(
+            head,
+            [
+                [first_label, *figures(rows, outcomes)],
+                ["Corrected list (**not blind** any more)", *figures(new_rows, new_outcomes)],
+            ],
+        )
+    )
+    out.append(
+        "**Cells corrected after the person saw FundFit's output. They are no longer "
+        "blind:**\n\n" + "\n".join(changes)
+    )
+    out.append(
+        "A comparison only points at cells where the person and FundFit disagree: an error that "
+        "both share does not show up this way. The corrected figures therefore lean in FundFit's "
+        "favour. **The first pass is the independent measure.**"
+    )
+    out += ["#### First pass", *verdict_detail(rows)]
+    out += ["#### Corrected list", *verdict_detail(new_rows)]
+    if outcomes:
+        corrected = {(c, f): h for c, f, h, _ in new_outcomes}
+        out.append("#### Case outcome")
+        out.append(
+            table(
+                ["Call", "Founder", "Person, first pass", "Person, corrected", "From FundFit"],
+                [[c, f, h, corrected.get((c, f), h), d] for c, f, h, d in outcomes],
+            )
+        )
+    return out
+
+
+def section_gold(calls: dict, cases: dict, root: Path = ROOT) -> str:
     filled, problems = usable_gold(calls)
     intro = f"Gold lists filled and valid: **{len(filled)} of {len(list_calls())}**"
     intro += f" ({', '.join(filled)})." if filled else "."
@@ -267,7 +410,7 @@ def section_gold(calls: dict, cases: dict) -> str:
             intro + "\n\nRequirement recall, verdict accuracy and unknown-when-a-fact-is-missing "
             f"are **{NOT_MEASURED}**: no person has filled a gold list yet."
         )
-    recall_rows, details, verdict_rows, outcome_rows = [], [], [], []
+    recall_rows, details = [], []
     for call, gold in filled.items():
         ex = calls[call]["extraction"]
         text, _ = load_call(call)
@@ -315,21 +458,12 @@ def section_gold(calls: dict, cases: dict) -> str:
             if len(gids) > 1
         ]
         details.append("\n".join(lines))
-        for founder, gold_case in (gold.get("founders") or {}).items():
-            case = cases.get((call, founder))
-            if not case or not gold_case:
-                continue
-            for row in metrics.compare_grouped(cover, gold_case, case["verdicts"]):
-                verdict_rows.append({**row, "call": call, "founder": founder})
-            if gold_case.get("overall"):
-                derived = metrics.outcome(ex["requirements"], case["verdicts"])
-                outcome_rows.append([call, founder, gold_case["overall"], derived])
     out = [intro, "### Requirements"]
     out.append(
         table(
             [
                 "Call", "Gold items found", "Found, one-to-one only", "Found per model",
-                "FundFit items", "Not in the gold list", "Person had seen FundFit",
+                "FundFit items", "Not in the gold list", "Person had seen FundFit before filling",
             ],
             recall_rows,
         )
@@ -340,52 +474,7 @@ def section_gold(calls: dict, cases: dict) -> str:
         "the only one before the first gold list arrived; both are shown."
     )
     out += details
-    out.append("### Verdicts")
-    table_counts = Counter((r["human"], r["fundfit"]) for r in verdict_rows)
-    agree = sum(n for (h, f), n in table_counts.items() if h == f)
-    missing = sum(n for (h, _), n in table_counts.items() if h == "unknown")
-    out.append(
-        "Compared per FundFit requirement: the person's verdicts on the items it holds are "
-        "taken together (one not met gives not met, else one unknown gives unknown). Agreement: "
-        f"{metrics.pct(agree, len(verdict_rows))}. When the person says a fact is missing, "
-        f"FundFit also says unknown: {metrics.pct(table_counts[('unknown', 'unknown')], missing)}."
-    )
-    statuses = ["met", "not_met", "unknown"]
-    out.append(
-        table(
-            ["Person \\ FundFit", *statuses],
-            [[h, *[table_counts[(h, f)] for f in statuses]] for h in statuses],
-        )
-    )
-    differences = [r for r in verdict_rows if r["human"] != r["fundfit"]]
-    if differences:
-        out.append("Differences:")
-        out.append(
-            table(
-                ["Call", "Founder", "Item", "Person", "FundFit", "FundFit's reason"],
-                [
-                    [
-                        r["call"],
-                        r["founder"],
-                        r["requirement_id"],
-                        ", ".join(f"{g} {s}" for g, s in r["gold"].items()),
-                        r["fundfit"],
-                        short(r["reason"], 120),
-                    ]
-                    for r in differences
-                ],
-            )
-        )
-    out.append("### Case outcome")
-    if outcome_rows:
-        same = sum(h == f for *_, h, f in outcome_rows)
-        out.append(
-            f"Same outcome: {metrics.pct(same, len(outcome_rows))}. The app shows no overall "
-            "answer; it is derived here by rule (preferences and dates ignored)."
-        )
-        out.append(table(["Call", "Founder", "Person", "Derived from FundFit"], outcome_rows))
-    else:
-        out.append(f"{NOT_MEASURED}: no `overall` answer filled.")
+    out += section_verdicts(calls, cases, filled, root)
     return "\n\n".join(out)
 
 
@@ -517,7 +606,7 @@ def build_report(root: Path = ROOT) -> str:
         "## 2. Verdicts and drafts", section_cases(calls, cases),
         "## 3. Does it say unknown when a fact is missing?", section_ablation(cases, root),
         section_exclusions(calls, cases, root),
-        "## 5. Against human gold lists", section_gold(calls, cases),
+        "## 5. Against human gold lists", section_gold(calls, cases, root),
         "## 6. Time", section_time(calls, cases),
         "## 7. Quality of the unsupported-claim check", section_checker(root),
         section_notes(root),

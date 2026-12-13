@@ -29,7 +29,6 @@ incorporated" judged not registered).
   listed once (funding under USD 500,000, scalability). A third is a pitch format rule.
 - The repeated scalability requirement is judged `met` for the Dakar founder from expansion
   plans, where the person says `unknown`. The automatic comparison does not count it.
-- Two cells of the gold list look at odds with the founder files and are left unchanged until
-  the author checks them: funding under USD 500,000 is `not_met` for the Dakar founder (fact F8:
-  no grant or outside investment) and `unknown` for the Paris founder (fact F6: EUR 1.2 million
-  raised). The two case outcomes that differ come from these two cells.
+- Two cells of the first pass (funding under USD 500,000 for the Dakar and Paris founders)
+  contradicted facts F8 and F6. The author of the list corrected them on 2026-12-13 after seeing
+  the comparison. They are no longer blind; section 5 shows both versions.

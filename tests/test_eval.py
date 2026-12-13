@@ -133,3 +133,21 @@ def test_repeated_quotes_are_noted_not_refused():
     assert quote_notes(gold, "a woman and a woman") == [
         "G1: the quote appears 2 times; the first one is used"
     ]
+
+
+def test_changes_between_two_versions_of_a_form_are_listed():
+    first = {"founders": {"a": {"overall": "unclear", "verdicts": {"G1": "unknown"}}}}
+    second = {"founders": {"a": {"overall": "not_eligible", "verdicts": {"G1": "not_met"}}}}
+    assert report.gold_changes(first, second) == [
+        "a: G1 unknown -> not_met, overall unclear -> not_eligible"
+    ]
+    assert report.gold_changes(first, first) == []
+
+
+def test_report_shows_the_first_pass_next_to_a_corrected_list():
+    """Holds for every call that has a copy of its first pass in eval/blind/."""
+    built = build_report()
+    for path in (report.ROOT / "blind").glob("*.yaml"):
+        current = report.load_gold(path.stem)
+        if report.gold_changes(report.first_pass(path.stem), current):
+            assert "First pass" in built and "no longer blind" in built

@@ -72,7 +72,7 @@ Gold lists filled and valid: **1 of 5** (seedstars_faq).
 
 ### Requirements
 
-| Call | Gold items found | Found, one-to-one only | Found per model | FundFit items | Not in the gold list | Person had seen FundFit |
+| Call | Gold items found | Found, one-to-one only | Found per model | FundFit items | Not in the gold list | Person had seen FundFit before filling |
 | --- | --- | --- | --- | --- | --- | --- |
 | seedstars_faq | 4/4 (100%) | 2/4 (50%) | groq 4/4 (100%); openrouter 4/4 (100%) | 5 | 3 | no |
 
@@ -87,7 +87,21 @@ A gold item is found when a FundFit requirement quotes its passage. One sentence
 
 ### Verdicts
 
-Compared per FundFit requirement: the person's verdicts on the items it holds are taken together (one not met gives not met, else one unknown gives unknown). Agreement: 4/6 (67%). When the person says a fact is missing, FundFit also says unknown: 4/5 (80%).
+Compared per FundFit requirement: the person's verdicts on the items it holds are taken together (one not met gives not met, else one unknown gives unknown). "Unknown kept unknown": when the person says a fact is missing, FundFit says unknown too. The app shows no overall answer; the outcome is derived here by rule (preferences and dates ignored).
+
+| Version of the gold lists | Same verdict | Unknown kept unknown | Same outcome |
+| --- | --- | --- | --- |
+| First pass, blind (independent) | 4/6 (67%) | 4/5 (80%) | 1/3 (33%) |
+| Corrected list (**not blind** any more) | 6/6 (100%) | 5/5 (100%) | 3/3 (100%) |
+
+**Cells corrected after the person saw FundFit's output. They are no longer blind:**
+
+- `seedstars_faq`, dakar_amina: G3 not_met -> met, overall not_eligible -> unclear
+- `seedstars_faq`, paris_claire: G3 unknown -> not_met, overall unclear -> not_eligible
+
+A comparison only points at cells where the person and FundFit disagree: an error that both share does not show up this way. The corrected figures therefore lean in FundFit's favour. **The first pass is the independent measure.**
+
+#### First pass
 
 | Person \ FundFit | met | not_met | unknown |
 | --- | --- | --- | --- |
@@ -102,15 +116,23 @@ Differences:
 | seedstars_faq | dakar_amina | R1 | G1 unknown, G2 met, G3 not_met | unknown |  |
 | seedstars_faq | paris_claire | R1 | G1 unknown, G2 met, G3 unknown | not_met | Raised 1.2 million EUR exceeds $500k limit |
 
-### Case outcome
+#### Corrected list
 
-Same outcome: 1/3 (33%). The app shows no overall answer; it is derived here by rule (preferences and dates ignored).
-
-| Call | Founder | Person | Derived from FundFit |
+| Person \ FundFit | met | not_met | unknown |
 | --- | --- | --- | --- |
-| seedstars_faq | dakar_amina | not_eligible | unclear |
-| seedstars_faq | nairobi_brian | unclear | unclear |
-| seedstars_faq | paris_claire | unclear | not_eligible |
+| met | 0 | 0 | 0 |
+| not_met | 0 | 1 | 0 |
+| unknown | 0 | 0 | 5 |
+
+Differences: none.
+
+#### Case outcome
+
+| Call | Founder | Person, first pass | Person, corrected | From FundFit |
+| --- | --- | --- | --- | --- |
+| seedstars_faq | dakar_amina | not_eligible | unclear | unclear |
+| seedstars_faq | nairobi_brian | unclear | unclear | unclear |
+| seedstars_faq | paris_claire | unclear | not_eligible | not_eligible |
 
 ## 6. Time
 
@@ -177,10 +199,9 @@ incorporated" judged not registered).
   listed once (funding under USD 500,000, scalability). A third is a pitch format rule.
 - The repeated scalability requirement is judged `met` for the Dakar founder from expansion
   plans, where the person says `unknown`. The automatic comparison does not count it.
-- Two cells of the gold list look at odds with the founder files and are left unchanged until
-  the author checks them: funding under USD 500,000 is `not_met` for the Dakar founder (fact F8:
-  no grant or outside investment) and `unknown` for the Paris founder (fact F6: EUR 1.2 million
-  raised). The two case outcomes that differ come from these two cells.
+- Two cells of the first pass (funding under USD 500,000 for the Dakar and Paris founders)
+  contradicted facts F8 and F6. The author of the list corrected them on 2026-12-13 after seeing
+  the comparison. They are no longer blind; section 5 shows both versions.
 
 ## Limits of this evaluation
 

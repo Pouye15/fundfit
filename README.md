@@ -77,11 +77,18 @@ Measured on 2026-12-12 and 13 (5 public calls, 3 fictional founders, one run eac
 | Proposed quotes that exist word for word in the call | 170/170 |
 | Requirements found by both models | 59/105 (56%) |
 | Verdicts turning to `unknown` when the cited facts are removed | 19/29 (66%; 23/29 in the first run) |
-| Against a gold list filled by hand, **1 short call only** | |
-| Gold requirements found | 4/4 |
-| Same verdict as the person | 4/6 |
-| Same case outcome as the person | 1/3 |
 | Time saved | not measured yet (manual time is, on 1 call) |
+
+Against a gold list filled by hand, **1 short call only** (4/4 gold requirements found):
+
+| Compared with the person | First pass, blind | Corrected list, **not blind** |
+| --- | --- | --- |
+| Same verdict | 4/6 | 6/6 |
+| Same case outcome | 1/3 | 3/3 |
+
+After seeing FundFit's output, the author of the list corrected 2 cells on which the two
+disagreed. The corrected figures lean in FundFit's favour; the blind ones are the independent
+measure. The first pass is kept unchanged in [eval/blind/](eval/blind/).
 
 The first run also found that exclusion lists were read backwards. After the fix, 3 of the 30
 exclusion verdicts moved from "not met" to "met". Details in [eval/REPORT.md](eval/REPORT.md).
