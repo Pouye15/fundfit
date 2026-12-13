@@ -276,9 +276,13 @@ def gold_changes(first: dict, current: dict) -> list[str]:
             for g in sorted(set(va) | set(vb))
             if va.get(g) != vb.get(g)
         ]
-        for key in ("overall", "requirements_minutes", *CASE_MINUTES):
-            if a.get(key) != b.get(key):
-                cells.append(f"{key} {a.get(key)} -> {b.get(key)}")
+        if a.get("overall") != b.get("overall"):
+            cells.append(f"overall {a.get('overall')} -> {b.get('overall')}")
+        cells += [  # a time that was missing and is added later is not a correction
+            f"{key} {a[key]} -> {b.get(key)}"
+            for key in CASE_MINUTES
+            if a.get(key) is not None and a.get(key) != b.get(key)
+        ]
         if cells:
             changes.append(f"{founder}: {', '.join(cells)}")
     return changes
@@ -478,18 +482,29 @@ def section_gold(calls: dict, cases: dict, root: Path = ROOT) -> str:
     return "\n\n".join(out)
 
 
-def estimated_times(call: str, folder: Path | None = None) -> bool:
-    """True when the form says, in a comment, that a time is an estimate."""
+def noted(call: str, key: str, word: str, folder: Path | None = None) -> bool:
+    """True when a line of the form that holds `key` says `word` (times carry comments)."""
     path = (folder or ROOT / "gold") / f"{call}.yaml"
     if not path.exists():
         return False
     return any(
-        "_minutes:" in line and "estimat" in line.lower()
+        f"{key}:" in line and word in line.lower()
         for line in path.read_text(encoding="utf-8").splitlines()
     )
 
 
-def section_time(calls: dict, cases: dict) -> str:
+def estimated_times(call: str, folder: Path | None = None) -> bool:
+    """True when the form says, in a comment, that a time is an estimate."""
+    return noted(call, "_minutes", "estimat", folder)
+
+
+def span(values: list[float], fmt: str) -> str:
+    """One figure, or the lowest and the highest."""
+    low, high = format(min(values), fmt), format(max(values), fmt)
+    return low if low == high else f"{low} to {high}"
+
+
+def section_time(calls: dict, cases: dict, root: Path = ROOT) -> str:
     rows, saved, saved_draft = [], {}, {}
     manual_calls, estimated = set(), set()
     for (call, founder), case in cases.items():
@@ -532,29 +547,49 @@ def section_time(calls: dict, cases: dict) -> str:
     lines = [
         f"**Time saved on the eligibility check is measured on {len(saved_calls)} of {total} "
         f"calls** ({len(saved)} case(s){': ' + ', '.join(saved_calls) if saved else ''}). "
-        f"Drafting time saved is measured on {len(saved_draft)} case(s).",
+        + (
+            f"Drafting time saved is measured on {len(saved_draft)} case(s)."
+            if saved_draft
+            else f"Drafting time saved is **{NOT_MEASURED}**."
+        ),
         f"Time by hand is known for {len(manual_calls)} of {total} calls"
         + (f" ({', '.join(sorted(manual_calls))})." if manual_calls else "."),
     ]
     if saved:
-        won, by_hand = (sum(v[i] for v in saved.values()) for i in (0, 1))
+        won = [w for w, _ in saved.values()]
+        hand = [h for _, h in saved.values()]
+        share = [100 * w / h for w, h in saved.values()]
         lines.append(
-            f"On those cases only: {won:.1f} of {by_hand:.1f} minutes saved "
-            f"({100 * won / by_hand:.0f}%). This says nothing about other calls."
+            f"Per founder, on these cases only: **{span(won, '.1f')} minutes saved** out of "
+            f"{span(hand, '.1f')} ({span(share, '.0f')}%). This says nothing about other calls."
         )
     elif manual_calls:
         lines.append(
             "No saving can be stated yet: nobody has timed a person checking FundFit's result "
             "(`assisted_review_minutes`). Time by hand minus machine time would leave that out."
         )
-    if estimated:
+    for call in sorted(estimated):
+        gold = load_gold(call)
+        listing = gold.get("requirements_minutes")
+        per_founder = [
+            g["manual_minutes"]
+            for g in (gold.get("founders") or {}).values()
+            if g and g.get("manual_minutes") is not None
+        ]
+        how = "an estimate" if noted(call, "requirements_minutes", "estimat") else "timed"
         lines.append(
-            f"In {', '.join(sorted(estimated))}, the time per founder is an estimate (a measured "
-            "total split equally), as noted in the form."
+            f"In {call}, by hand: the list of requirements took {listing} min ({how}). The time "
+            f"per founder ({span(per_founder, 'g')} min) is an estimate: a measured total split "
+            "equally, as noted in the form."
         )
+    notes = root / "time_notes.md"
+    if saved and notes.exists():
+        lines.append(notes.read_text(encoding="utf-8").strip())
     lines.append(
-        "Time by hand = list of requirements + verdicts of one founder. The list time counts in "
-        "each case, because each founder must read the call once: do not add the cases up."
+        "Saved = time by hand - (FundFit machine time + time a person takes to check the "
+        "result). Time by hand = list of requirements + verdicts of one founder. Each founder "
+        "reads the call once, so each case counts the list; the person who timed all three read "
+        "it once. For that reason the cases are not added up."
     )
     return "\n\n".join(lines) + "\n\n" + table(head, rows)
 
@@ -607,7 +642,7 @@ def build_report(root: Path = ROOT) -> str:
         "## 3. Does it say unknown when a fact is missing?", section_ablation(cases, root),
         section_exclusions(calls, cases, root),
         "## 5. Against human gold lists", section_gold(calls, cases, root),
-        "## 6. Time", section_time(calls, cases),
+        "## 6. Time", section_time(calls, cases, root),
         "## 7. Quality of the unsupported-claim check", section_checker(root),
         section_notes(root),
         "## Limits of this evaluation",

@@ -14,14 +14,16 @@ Done:
 - First gold list filled by hand: `seedstars_faq` (the shortest call). The others are empty.
   Two of its cells were corrected after the comparison; the blind first pass is kept in
   `eval/blind/` and the report shows both.
+- Review with FundFit timed on `seedstars_faq` (3 cases, eligibility only).
 
-Not done: 4 gold lists, timing of the assisted review, judging draft sentences (people),
-deployment (owner), optional MCP server.
+Not done: 4 gold lists, drafting times (by hand and with FundFit), judging draft sentences
+(people), deployment (owner), optional MCP server.
 
 ## Next steps
 
-1. People: fill `villgro_eye_health` next; time the assisted review of `seedstars_faq` in sample
-   mode; judge draft sentences in `eval/review/draft_sentences.csv` (2 or 3 whole cases).
+1. People: fill `villgro_eye_health` next; if possible, have a second person who does not know
+   `seedstars_faq` time the assisted review; judge draft sentences in
+   `eval/review/draft_sentences.csv` (2 or 3 whole cases).
 2. Then `make gold-check && make report`.
 3. With more gold lists, fix over-extraction (FAQ sentences, steps after selection) and compound
    exclusion sentences, and measure the effect.
@@ -260,6 +262,16 @@ the two models agree on 59/105 requirements (56%). Missing-fact test: 23/29 verd
   FundFit's favour; the blind set is the independent measure.
 - A copy of the first pass (`eval/blind/`, taken unchanged from git history) lets the report
   compare both without touching the gold forms.
+
+### Timed review (2026-12-13)
+
+- `seedstars_faq`, sample mode, stopwatch: 2.17, 1.5 and 0.82 min for the three founders.
+- Saved on the eligibility check: 3.6 to 4.5 min of 6.7 per founder (54 to 67%), on 1 call.
+  Drafting: not measured.
+- Weak evidence: the reviewer already knew the call and had just done the other cases, one review
+  was a quick pass, and the time per founder by hand is an estimate. Likely overstated.
+- The cases are no longer added up: the sum counted the list of requirements three times.
+- Fixed: a time added to a form after the first pass was reported as a corrected cell.
 
 ## Resume commands
 

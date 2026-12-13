@@ -136,24 +136,35 @@ Differences: none.
 
 ## 6. Time
 
-**Time saved on the eligibility check is measured on 0 of 5 calls** (0 case(s)). Drafting time saved is measured on 0 case(s).
+**Time saved on the eligibility check is measured on 1 of 5 calls** (3 case(s): seedstars_faq). Drafting time saved is **not measured**.
 
 Time by hand is known for 1 of 5 calls (seedstars_faq).
 
-No saving can be stated yet: nobody has timed a person checking FundFit's result (`assisted_review_minutes`). Time by hand minus machine time would leave that out.
+Per founder, on these cases only: **3.6 to 4.5 minutes saved** out of 6.7 (54 to 67%). This says nothing about other calls.
 
-In seedstars_faq, the time per founder is an estimate (a measured total split equally), as noted in the form.
+In seedstars_faq, by hand: the list of requirements took 3 min (timed). The time per founder (3.67 min) is an estimate: a measured total split equally, as noted in the form.
 
-Time by hand = list of requirements + verdicts of one founder. The list time counts in each case, because each founder must read the call once: do not add the cases up.
+**Limits of the seedstars_faq times:**
+
+- One call only, the shortest of the five. Three invented founders, one person timing.
+- The review with FundFit was timed with a stopwatch in sample mode, by the author of the gold
+  list, who already knew the call and had just done the other cases. Someone new to the call would
+  probably need longer, so **the saving is likely overstated**.
+- The 0.82 min (49 s) for paris_claire was a quick pass.
+- In sample mode the result is already computed. The machine time counted here is the one measured
+  in the evaluation run.
+- Only the eligibility check was timed. **Drafting is not measured.**
+
+Saved = time by hand - (FundFit machine time + time a person takes to check the result). Time by hand = list of requirements + verdicts of one founder. Each founder reads the call once, so each case counts the list; the person who timed all three read it once. For that reason the cases are not added up.
 
 | Call | Founder | By hand: eligibility (min) | FundFit machine time (min) | Person checking FundFit (min) | Saved: eligibility (min) | Saved: drafting (min) |
 | --- | --- | --- | --- | --- | --- | --- |
 | google_startups_africa | dakar_amina | not measured | 0.9 | not measured | not measured | not measured |
 | google_startups_africa | nairobi_brian | not measured | 0.9 | not measured | not measured | not measured |
 | google_startups_africa | paris_claire | not measured | 0.9 | not measured | not measured | not measured |
-| seedstars_faq | dakar_amina | 6.7 | 0.9 | not measured | not measured | not measured |
-| seedstars_faq | nairobi_brian | 6.7 | 0.7 | not measured | not measured | not measured |
-| seedstars_faq | paris_claire | 6.7 | 1.5 | not measured | not measured | not measured |
+| seedstars_faq | dakar_amina | 6.7 | 0.9 | 2.2 | 3.6 | not measured |
+| seedstars_faq | nairobi_brian | 6.7 | 0.7 | 1.5 | 4.5 | not measured |
+| seedstars_faq | paris_claire | 6.7 | 1.5 | 0.8 | 4.3 | not measured |
 | tef_entrepreneurship_programme | dakar_amina | not measured | 4.1 | not measured | not measured | not measured |
 | tef_entrepreneurship_programme | nairobi_brian | not measured | 5.0 | not measured | not measured | not measured |
 | tef_entrepreneurship_programme | paris_claire | not measured | 4.1 | not measured | not measured | not measured |

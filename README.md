@@ -77,7 +77,12 @@ Measured on 2026-12-12 and 13 (5 public calls, 3 fictional founders, one run eac
 | Proposed quotes that exist word for word in the call | 170/170 |
 | Requirements found by both models | 59/105 (56%) |
 | Verdicts turning to `unknown` when the cited facts are removed | 19/29 (66%; 23/29 in the first run) |
-| Time saved | not measured yet (manual time is, on 1 call) |
+| Time saved on the eligibility check, **1 short call only** | 3.6 to 4.5 min of 6.7 per founder |
+| Time saved on drafting | not measured |
+
+The time figure is weak evidence. It covers one call. The time by hand is partly estimated (list of
+requirements: 3 min, timed; 3.67 min per founder: estimated). The review with FundFit was timed by
+someone who already knew the call, so the saving is likely overstated.
 
 Against a gold list filled by hand, **1 short call only** (4/4 gold requirements found):
 

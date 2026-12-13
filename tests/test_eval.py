@@ -151,3 +151,27 @@ def test_report_shows_the_first_pass_next_to_a_corrected_list():
         current = report.load_gold(path.stem)
         if report.gold_changes(report.first_pass(path.stem), current):
             assert "First pass" in built and "no longer blind" in built
+
+
+def test_saving_is_given_per_founder_and_never_added_up(monkeypatch, tmp_path):
+    gold = {
+        "requirements_minutes": 3,
+        "founders": {
+            "a": {"manual_minutes": 4, "assisted_review_minutes": 1},
+            "b": {"manual_minutes": 4, "assisted_review_minutes": 2},
+        },
+    }
+    monkeypatch.setattr(report, "load_gold", lambda call: gold)
+    calls = {"c": {"seconds": 30}}
+    cases = {("c", f): {"seconds": {"match": 30, "draft": 60}} for f in "ab"}
+    text = report.section_time(calls, cases, tmp_path)
+    assert "4.0 to 5.0 minutes saved** out of 7.0 (57 to 71%)" in text
+    assert "9.0" not in text and "14.0" not in text
+    assert "Drafting time saved is **not measured**" in text
+
+
+def test_a_time_added_later_is_not_reported_as_a_correction():
+    first = {"founders": {"a": {"overall": "unclear", "assisted_review_minutes": None}}}
+    later = {"founders": {"a": {"overall": "unclear", "assisted_review_minutes": 1.5}}}
+    assert report.gold_changes(first, later) == []
+    assert report.gold_changes(later, first) == ["a: assisted_review_minutes 1.5 -> None"]
