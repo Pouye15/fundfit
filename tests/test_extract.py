@@ -154,7 +154,18 @@ def test_a_failing_model_is_skipped_with_a_warning():
     ok = FakeProvider("openrouter", "b", script=[reply(("eligibility", Q_REG))])
     res = extract_requirements(CALL, [dead, ok])
     assert res.requirements[0].confidence == "medium"
-    assert any("failed and was skipped" in w for w in res.warnings)
+    assert any("did not answer" in w for w in res.warnings)
+
+
+def test_no_model_answering_is_an_error_not_an_empty_list():
+    """A used-up quota must not look like a call with no requirement."""
+    from fundfit.providers.errors import AllProvidersFailed, RateLimited, quota_used_up
+
+    quota = RateLimited("groq: HTTP 429: tokens per day (TPD)", 3600)
+    dead = FallbackChain([FakeProvider("groq", "a", script=[quota])], sleep=lambda s: None)
+    with pytest.raises(AllProvidersFailed) as info:
+        extract_requirements(CALL, [dead])
+    assert quota_used_up(info.value)
 
 
 def test_fallback_answer_is_credited_to_the_model_that_answered():

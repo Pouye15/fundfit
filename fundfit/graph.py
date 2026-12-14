@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import operator
 import uuid
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from contextlib import nullcontext
 from dataclasses import dataclass
 from typing import Annotated, Any, TypedDict
@@ -330,7 +330,10 @@ class FundFitRun:
         call_name: str = "",
         call_url: str = "",
         questions: Sequence[str] | None = None,
+        on_step: Callable[[str], None] | None = None,
     ) -> Snapshot:
+        """Run until the first checkpoint. ``on_step`` is told the name of each finished step,
+        so the interface can show progress during a long free-tier run."""
         state: State = {
             "call_text": call_text,
             "call_name": call_name,
@@ -340,8 +343,17 @@ class FundFitRun:
         }
         if questions:
             state["questions"] = list(questions)
-        self.graph.invoke(state, self.config)
+        self._drive(state, on_step)
         return self.snapshot()
+
+    def _drive(self, value: Any, on_step: Callable[[str], None] | None) -> None:
+        if on_step is None:
+            self.graph.invoke(value, self.config)
+            return
+        for update in self.graph.stream(value, self.config, stream_mode="updates"):
+            for node in update:
+                if not node.startswith("__"):
+                    on_step(node)
 
     def resume(self, answer: Any) -> Snapshot:
         if answer is None:  # LangGraph cannot resume with None; and None is no decision

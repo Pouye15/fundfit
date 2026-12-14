@@ -64,6 +64,17 @@ class AllProvidersFailed(ProviderError):
         self.errors = errors
 
 
+_DAILY = ("per day", "tpd", "rpd", "daily", "client-side limit")
+
+
+def quota_used_up(exc: BaseException) -> bool:
+    """True when a failure looks like a used-up daily free quota, not a short busy spell."""
+    if isinstance(exc, RateLimited) and (exc.retry_after or 0) > 60:
+        return True
+    messages = [msg for _, msg in getattr(exc, "errors", [])] or [str(exc)]
+    return any(word in msg.lower() for msg in messages for word in _DAILY)
+
+
 def redact(text: str, secrets: list[str] | tuple[str, ...] = ()) -> str:
     """Hide secret values and account identifiers before a message is shown or stored."""
     for secret in secrets:

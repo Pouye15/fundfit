@@ -108,3 +108,13 @@ def test_stored_drafts_are_checked_again_when_loaded():
         sentence = snap.values["drafts"][0]["sentences"][0]
         assert sentence["unsupported"] and "program" in sentence["issues"][0]
         break
+
+
+def test_one_call_budget_serves_a_whole_visitor_session():
+    from fundfit.providers.registry import session_budget
+
+    env = {"GROQ_API_KEY": "k" * 12, "FUNDFIT_CACHE": "off", "FUNDFIT_MAX_CALLS": "7"}
+    budget = session_budget(env)
+    first, second = deps_from_env(env, budget=budget), deps_from_env(env, budget=budget)
+    assert first.matcher.providers[0].services.budget is budget
+    assert second.matcher.providers[0].services.budget is budget and budget.max_calls == 7

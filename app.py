@@ -15,8 +15,8 @@ import streamlit as st
 
 from fundfit.graph import MAX_CALL_CHARS, FundFitRun, Snapshot
 from fundfit.ingest import IngestError, clean_text, fetch_url_text, text_from_pdf
-from fundfit.providers.errors import ProviderError
-from fundfit.providers.registry import KEY_ENV
+from fundfit.providers.errors import AllProvidersFailed, ProviderError, quota_used_up
+from fundfit.providers.registry import KEY_ENV, session_budget
 from fundfit.sample_mode import (
     list_founders,
     list_precomputed,
@@ -79,10 +79,12 @@ def init_state() -> None:
     ss.setdefault("trace", None)
     ss.setdefault("sample", None)
     ss.setdefault("notice", None)
+    ss.setdefault("budget", None)  # model calls left for this visitor, kept across "Start over"
 
 
 def reset_session() -> None:
-    keep = {k: st.session_state[k] for k in ("own_provider", "own_key") if k in st.session_state}
+    kept = ("own_provider", "own_key", "budget")
+    keep = {k: st.session_state[k] for k in kept if k in st.session_state}
     st.session_state.clear()
     st.session_state.update(keep)
 
@@ -199,8 +201,28 @@ def load_sample(call: str, founder: str) -> None:
 # ----------------------------------------------------------------------------- step 1
 
 
+def try_example_box() -> None:
+    """First screen: what FundFit does, and the fastest way to see it (no key, no model call)."""
+    pairs = list_precomputed()
+    if st.session_state.sample or not pairs:
+        return
+    st.markdown(
+        "**FundFit reads a funding call, shows each requirement with its exact quote, compares "
+        "it with a founder's facts, and drafts answers from those facts only. You decide.**"
+    )
+    st.button(
+        "Try an example (fictional call and founder, no key, about 10 seconds)",
+        key="try_example",
+        type="primary",
+        on_click=load_sample,
+        args=pairs[0],
+    )
+    st.caption("Or bring your own call below.")
+
+
 def step_call() -> None:
     ss = st.session_state
+    try_example_box()
     mode = st.radio(
         "How do you give the call?",
         ["Paste the text", "Upload a PDF", "Web address"],
@@ -307,8 +329,24 @@ def step_facts() -> None:
             help="Each line becomes a numbered fact (F1, F2...). Answers cite these numbers.",
         )
 
+    st.caption(
+        "A live analysis takes about 1 to 5 minutes on free models, mostly waiting for their "
+        "rate limits. The examples in Sample mode are instant."
+    )
     if st.button("Analyse the call", key="analyse", type="primary"):
         analyse()
+
+
+PROGRESS = {
+    "ingest": "Call text read.",
+    "extract": "Both readings are done.",
+    "merge": "Every quote was checked against the text of the call.",
+    "match": "Requirements compared with your facts.",
+}
+
+
+def open_examples() -> None:
+    st.session_state.sample_toggle = True
 
 
 def analyse() -> None:
@@ -319,6 +357,8 @@ def analyse() -> None:
         return
     own_provider, own_key = ss.get("own_provider"), (ss.get("own_key") or "").strip()
     env = server_env()
+    if ss.budget is None:
+        ss.budget = session_budget(env)
     own = frozenset()
     if own_key:
         env[KEY_ENV[own_provider]] = own_key
@@ -330,15 +370,20 @@ def analyse() -> None:
         try:
             st.write("Preparing the models...")
             deps = deps_from_env(
-                env, trace, shared_limiters=shared_limiters(), own_key_providers=own
+                env,
+                trace,
+                shared_limiters=shared_limiters(),
+                own_key_providers=own,
+                budget=ss.budget,
             )
             run = FundFitRun(deps)
-            st.write("Reading the call with two models, then comparing with your facts...")
+            st.write("Two models are reading the call. This is the longest step...")
             snap = run.start(
                 call_text=ss.call_text,
                 profile=profile,
                 call_name=ss.call_name,
                 call_url=ss.call_url,
+                on_step=lambda name: st.write(PROGRESS[name]) if name in PROGRESS else None,
             )
             status.update(label="Analysis complete", state="complete", expanded=False)
         except NoProviderError:
@@ -359,6 +404,8 @@ def analyse() -> None:
         return
     if error is not None:
         show_error(error)
+        if quota_used_up(error) or isinstance(error, AllProvidersFailed):
+            st.button("Open the examples instead", key="open_examples", on_click=open_examples)
         return
     ss.update(run=run, snap=snap, trace=trace, sample=None, step=3)
     st.rerun()

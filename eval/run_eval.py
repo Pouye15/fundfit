@@ -60,7 +60,7 @@ def write(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-FAILURE_MARKS = ("failed and was skipped", "Matching failed", "Drafting failed")
+FAILURE_MARKS = ("did not answer",)  # wording of extract.py, match.py and draft.py
 
 
 class Incomplete(RuntimeError):

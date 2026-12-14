@@ -97,8 +97,10 @@ def draft_answers(
             )
         except CallLimitReached:
             raise
-        except ProviderError as exc:
-            result.warnings.append(f"Drafting failed for {question!r}: {exc}")
+        except ProviderError:
+            result.warnings.append(
+                f"The drafting model did not answer for “{question}”: the answer is left empty."
+            )
             result.drafts.append(_gap(question, "the drafting model could not be reached"))
             continue
         assert isinstance(parsed, DraftOutput)

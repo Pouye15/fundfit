@@ -212,6 +212,8 @@ def run_models(
     if not call_text.strip():
         raise ValueError("the call text is empty")
     run = ExtractionRun()
+    answered = 0
+    last_error: ProviderError | None = None
     for chat in chats:
         for chunk in split_text(call_text, max_chunk_chars):
             try:
@@ -219,8 +221,15 @@ def run_models(
             except CallLimitReached:
                 raise
             except ProviderError as exc:
-                run.warnings.append(f"A model failed and was skipped: {exc}")
+                last_error = exc
+                warning = (
+                    "One model did not answer, so part of the call was read by one model only. "
+                    "Requirements found by one model are marked 'to confirm'."
+                )
+                if warning not in run.warnings:
+                    run.warnings.append(warning)
                 continue
+            answered += 1
             assert isinstance(parsed, ExtractionOutput)
             run.calls += usage.calls
             run.prompt_tokens += usage.prompt_tokens
@@ -238,6 +247,8 @@ def run_models(
                 else:
                     stats.rejected += 1
                     run.rejected.append(reject)
+    if not answered and last_error is not None:
+        raise last_error  # no model read the call: saying "no requirement found" would mislead
     return run
 
 

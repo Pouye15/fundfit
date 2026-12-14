@@ -299,6 +299,21 @@ the two models agree on 59/105 requirements (56%). Missing-fact test: 23/29 verd
   `make gold-check` still works for the filled list.
 - `make fetch-calls` downloads the texts again; YC is marked "paste by hand".
 
+### Hosted demo hardening (2026-12-14)
+
+- When no model can read the call (for example the daily free quota is used up), the run stops
+  with "The free AI quota of this demo is used up for today..." and a button that opens the
+  examples. Before, the page said "No requirement found, check the text". Tested in the app
+  with a fake provider returning HTTP 429 "tokens per day".
+- The Groq limiter now also counts 200,000 tokens per day, so the app fails early with that
+  message instead of waiting for the provider to refuse.
+- One call budget per visitor session (`FUNDFIT_MAX_CALLS`), kept across "Start over". It was
+  created for each analysis before.
+- First screen: one sentence on what FundFit does and a "Try an example" button: 1 click and
+  6.7 s to the first result in a headless browser (2 clicks and 9.6 s before).
+- A live analysis shows each finished step and says it takes about 1 to 5 minutes.
+- Warnings are plain sentences; provider details stay in the trace and the server log.
+
 ## Resume commands
 
 ```bash

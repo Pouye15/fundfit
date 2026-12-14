@@ -357,3 +357,17 @@ def test_resting_provider_is_still_used_when_nothing_else_is_left():
         chain.chat(MSGS, Item)
     _, usage = chain.chat(MSGS, Item)
     assert usage.provider == "groq"
+
+
+def test_groq_daily_token_limit_fails_early_with_a_quota_message():
+    from fundfit.providers.errors import quota_used_up
+    from fundfit.providers.registry import LIMIT_WINDOWS
+
+    now = [0.0]
+    lim = RateLimiter(LIMIT_WINDOWS["groq"], clock=lambda: now[0], sleep=lambda s: None)
+    for _ in range(25):  # 25 x 8,000 tokens, one minute apart: 200,000 tokens in a day
+        lim.acquire(8000)
+        now[0] += 61
+    with pytest.raises(RateLimited) as info:
+        lim.acquire(8000)
+    assert quota_used_up(info.value)

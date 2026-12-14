@@ -6,6 +6,7 @@ import os
 from collections.abc import Mapping
 
 from .graph import Deps
+from .providers.base import CallBudget
 from .providers.limiter import RateLimiter
 from .providers.registry import build_providers, default_services, extraction_chains
 from .trace import Trace
@@ -21,13 +22,14 @@ def deps_from_env(
     *,
     shared_limiters: dict[str, RateLimiter] | None = None,
     own_key_providers: frozenset[str] = frozenset(),
+    budget: CallBudget | None = None,
 ) -> Deps:
     """Two extraction chains starting on different providers; the first chain also matches
     and drafts. Every step uses the same provider objects, so they share the rate limiter,
     the cache, the call limit and the trace. ``shared_limiters`` is shared by all sessions
     of a hosted app; providers in ``own_key_providers`` use the visitor's own key."""
     env = os.environ if env is None else env
-    services = default_services(env, observer=trace)
+    services = default_services(env, observer=trace, budget=budget)
     providers = build_providers(
         env,
         services=services,

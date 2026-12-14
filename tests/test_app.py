@@ -93,3 +93,36 @@ def test_do_not_apply_stops_without_drafts(app):
     _button(app, "c1_submit").click().run()
     assert app.session_state["step"] == 6
     assert "decided not to apply" in _texts(app)
+
+
+def test_one_click_example_from_the_first_screen(app):
+    _button(app, "try_example").click().run()
+    assert not app.exception
+    assert "Precomputed example" in _texts(app)
+    assert any(b.key == "to_eligibility" for b in app.button)
+
+
+def test_used_up_quota_says_so_and_offers_the_examples(app, monkeypatch):
+    """A used-up free quota must not look like a call with no requirement."""
+    import fundfit.wiring
+    from fundfit.graph import Deps
+    from fundfit.providers.chain import FallbackChain
+    from fundfit.providers.errors import RateLimited
+    from fundfit.providers.fake import FakeProvider
+
+    def no_quota(*args, **kwargs):
+        quota = RateLimited("groq: HTTP 429: tokens per day (TPD)", 3600)
+        chain = FallbackChain([FakeProvider("groq", script=[quota])], sleep=lambda s: None)
+        return Deps(extractors=[chain], matcher=chain, drafter=chain)
+
+    monkeypatch.setattr(fundfit.wiring, "deps_from_env", no_quota)
+    app.session_state["call_text"] = "Applicants must be registered in Senegal."
+    app.session_state["step"] = 2
+    app.session_state["f_facts"] = "We are registered in Senegal."
+    app.run()
+    _button(app, "analyse").click().run()
+    assert not app.exception
+    assert any("quota of this demo is used up" in e.value for e in app.error)
+    assert "No requirement found" not in _texts(app)
+    _button(app, "open_examples").click().run()
+    assert any(b.key == "load_sample" for b in app.button)

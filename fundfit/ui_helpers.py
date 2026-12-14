@@ -11,6 +11,7 @@ from .providers.errors import (
     CallLimitReached,
     InvalidStructuredReply,
     ProviderError,
+    quota_used_up,
 )
 from .schemas import Fact, Requirement
 from .ui import theme
@@ -89,7 +90,16 @@ def facts_to_text(facts: Sequence[Fact]) -> str:
 def friendly_error(exc: BaseException) -> str:
     """A message a founder can act on. Never includes keys or raw provider output."""
     if isinstance(exc, CallLimitReached):
-        return "This session reached its limit of model calls. Start over, or use the sample mode."
+        return (
+            "This session reached its limit of model calls. The examples still work: switch on "
+            "Sample mode."
+        )
+    if quota_used_up(exc):
+        return (
+            "The free AI quota of this demo is used up for today (free providers limit the "
+            "tokens per day). Open an example instead (no key needed), add your own free key in "
+            "the sidebar, or come back tomorrow."
+        )
     if isinstance(exc, AllProvidersFailed):
         return (
             "The free AI providers did not answer (busy, or limit reached). Wait a minute and "

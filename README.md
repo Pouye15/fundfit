@@ -51,8 +51,9 @@ Docker (same app, hosted settings):
 docker compose up --build   # http://localhost:8501, FUNDFIT_HOSTED=1 (disk cache off)
 ```
 
-Without any key, use **Sample mode** in the sidebar: it loads a result computed ahead of time
-with real models. No model is called, and you still make both decisions yourself.
+Without any key, click **Try an example** on the first screen (or switch on **Sample mode**): it
+loads a result computed ahead of time with real models, for a fictional founder. No model is
+called, and you still make both decisions yourself.
 
 Screenshots of the wizard (sample data) are in `docs/screenshots/`.
 
@@ -129,7 +130,7 @@ each model: JSON validity, latency, token counts and rate-limit headers. It neve
 | --- | --- | --- |
 | `FUNDFIT_HOSTED` | `1` on a shared, hosted deployment: turns the local reply cache off | off |
 | `FUNDFIT_CACHE` | `off` disables the reply cache (kept in `.cache/llm`, never committed) | on |
-| `FUNDFIT_MAX_CALLS` | model calls allowed per session | 120 |
+| `FUNDFIT_MAX_CALLS` | model calls allowed per visitor session (kept across "Start over") | 120 |
 | `FUNDFIT_<PROVIDER>_MODEL` | override the default model (`GROQ`, `GEMINI`, `OPENROUTER`) | see `fundfit/providers/registry.py` |
 
 Free tiers have small limits (Groq: 8,000 tokens per minute). Every step shares one rate limiter

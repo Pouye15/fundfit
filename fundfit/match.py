@@ -172,8 +172,11 @@ def match_requirements(
             parsed, usage = chat.chat(build_messages(batch, facts), MatchOutput, 0, step=step)
         except CallLimitReached:
             raise
-        except ProviderError as exc:
-            result.warnings.append(f"Matching failed for {', '.join(ids)}: {exc}")
+        except ProviderError:
+            result.warnings.append(
+                f"The comparison model did not answer for {', '.join(ids)}: "
+                "they are marked unknown. Try again later to compare them."
+            )
             verdicts += [
                 Verdict(
                     requirement_id=rid,

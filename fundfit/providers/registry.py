@@ -34,7 +34,11 @@ BASE_URLS = {
 # documented limit for free models (20 requests per minute), not measured. Gemini: a
 # cautious guess, because the key in use is refused by the free tier.
 LIMIT_WINDOWS: dict[str, list[Window]] = {
-    "groq": [Window(60, max_tokens=8000), Window(86400, max_requests=1000)],
+    "groq": [
+        Window(60, max_tokens=8000),
+        Window(86400, max_tokens=200_000),  # the limit that ran out on 2026-12-12
+        Window(86400, max_requests=1000),
+    ],
     "openrouter": [Window(60, max_requests=20)],
     "gemini": [Window(60, max_requests=10)],
 }
@@ -85,13 +89,20 @@ def build_providers(
 def default_services(
     env: Mapping[str, str] | None = None,
     observer: Callable[[CallEvent], None] | None = None,
+    budget: CallBudget | None = None,
 ) -> Services:
+    """``budget`` lets a caller keep one call budget for a whole visitor session."""
     env = os.environ if env is None else env
     return Services(
         cache=DiskCache.from_env(dict(env)),
-        budget=CallBudget(int(env.get("FUNDFIT_MAX_CALLS", "120"))),
+        budget=budget or session_budget(env),
         observer=observer,
     )
+
+
+def session_budget(env: Mapping[str, str] | None = None) -> CallBudget:
+    env = os.environ if env is None else env
+    return CallBudget(int(env.get("FUNDFIT_MAX_CALLS", "120")))
 
 
 def extraction_chains(
