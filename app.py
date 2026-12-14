@@ -13,6 +13,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from fundfit import dates
 from fundfit.export import render_markdown
 from fundfit.graph import MAX_CALL_CHARS, FundFitRun, Snapshot
 from fundfit.ingest import IngestError, clean_text, fetch_url_text, text_from_pdf
@@ -588,13 +589,7 @@ def step_eligibility() -> None:
         item_card(item, facts)
     if not other:
         st.html(theme.card_note("Nothing else to compare", "All compared requirements are above."))
-    informative = pending.get("informative", [])
-    if informative:
-        st.markdown("### Key dates (informative)")
-        st.caption("Shown for your information. They are not compared with your facts.")
-        for r in informative:
-            with st.container(key=f"card_info_{r['id']}"):
-                st.html(f"<div>{theme.badge('informative')} {esc(r['quote'])}</div>")
+    render_key_dates(v, pending.get("informative", []))
     for w in v.get("match_warnings", []):
         st.warning(w)
     render_missing_facts(v)
@@ -619,6 +614,44 @@ def step_eligibility() -> None:
             if st.button("Change my facts and analyse again", key="back_to_facts"):
                 ss.update(run=None, snap=None, step=2)
                 st.rerun()
+
+
+def render_key_dates(v: dict, informative: list[dict]) -> None:
+    """Date lines of the call, with the days left counted by code, and a calendar file."""
+    now = dates.today()
+    found = dates.key_dates([Requirement.model_validate(r) for r in v["requirements"]], now)
+    if not informative and not found:
+        return
+    st.markdown("### Key dates (informative)")
+    st.caption(
+        "Shown for your information. They are not compared with your facts. Days left are "
+        "counted by code from today: check the hour and the time zone in the quote."
+    )
+
+    def when(k) -> str:
+        label = dates.days_label(k.start, k.end, now)
+        return f"<div><b>{esc(dates.date_words(k))}</b> · {esc(label)}</div>"
+
+    for r in informative:
+        with st.container(key=f"card_info_{r['id']}"):
+            lines = "".join(when(k) for k in found if k.requirement_id == r["id"])
+            st.html(f"<div>{theme.badge('informative')} {esc(r['quote'])}</div>{lines}")
+    others = [k for k in found if not k.deadline]
+    if others:
+        with st.container(key="card_other_dates"):
+            st.html(
+                "<div>Dates written inside other requirements:</div>"
+                + "".join(f"{when(k)}<div>in {esc(k.requirement_id)}</div>" for k in others)
+            )
+    upcoming = [k for k in found if (k.end or k.start) >= now]
+    if upcoming:
+        st.download_button(
+            "Add the coming dates to my calendar (.ics)",
+            dates.to_ics(upcoming, v.get("call_name", "Funding call")),
+            file_name="fundfit_dates.ics",
+            mime="text/calendar",
+            key="download_ics",
+        )
 
 
 def render_missing_facts(v: dict) -> None:

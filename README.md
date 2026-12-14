@@ -30,6 +30,7 @@ call (text, PDF, web page) ─► extract (2 models) ─► merge ─► match �
 | Instruction check | code | a call sentence that speaks to an AI is shown to the human, never used as a requirement |
 | Match | a model | no valid fact cited = `unknown`; dates are not compared |
 | Missing facts | code | each `unknown` verdict becomes a question for the founder; no advice |
+| Key dates | code | dates read from the quotes, days left, calendar file; nothing is guessed |
 | Checkpoint 1 | **the founder** | a reason is required |
 | Draft | a model | receives only the founder's facts |
 | Check | code | numbers, names, currencies and months must be in the cited facts |

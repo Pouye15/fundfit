@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
 from .checks import exportable
+from .dates import date_words, days_label, key_dates
 from .readiness import checklist, missing_facts
 from .schemas import Decision, Draft, Requirement, Verdict
 
@@ -47,10 +48,7 @@ def render_markdown(
     ]
     if soft_not_met:
         lines += [f"{soft_not_met} of the unmet requirements are preferences, not knockouts.", ""]
-    dates = [r for r in requirements if r.informative]
-    if dates:
-        lines += ["Key dates (informative, not compared with facts):", ""]
-        lines += [f"- {r.quote}" for r in dates] + [""]
+    lines += date_lines(requirements, now.date())
     lines += readiness_lines(requirements, verdicts)
 
     approved = [d for d in drafts if d.status in ("approved", "edited")]
@@ -90,6 +88,26 @@ def render_markdown(
             "",
         ]
     return "\n".join(lines)
+
+
+def date_lines(requirements: Sequence[Requirement], now: date) -> list[str]:
+    """Date lines of the call, with the dates code read in them and the days left."""
+    found = key_dates(requirements, now)
+    lines = []
+    for r in requirements:
+        read = "; ".join(
+            f"{date_words(k)}: {days_label(k.start, k.end, now)}"
+            for k in found
+            if k.requirement_id == r.id
+        )
+        if not r.informative and not read:
+            continue
+        note = f" ({read})" if read else ""
+        where = "" if r.informative else f" [in {r.id}]"
+        lines.append(f"- {r.quote}{note}{where}")
+    if not lines:
+        return []
+    return ["Key dates (informative; days counted from the export date):", "", *lines, ""]
 
 
 def readiness_lines(requirements: Sequence[Requirement], verdicts: Sequence[Verdict]) -> list[str]:

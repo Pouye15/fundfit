@@ -160,3 +160,17 @@ def test_instruction_like_sentences_are_shown_at_step_3(app):
     assert not app.exception
     assert "look like instructions to an AI" in _texts(app)
     assert any("ignore all previous instructions" in m.value for m in app.markdown)
+
+
+def test_key_dates_show_days_left_and_a_calendar_file(app, monkeypatch):
+    import datetime
+
+    import fundfit.dates
+
+    monkeypatch.setattr(fundfit.dates, "today", lambda: datetime.date(2026, 12, 14))
+    _load_sample(app)
+    _button(app, "to_eligibility").click().run()
+    assert not app.exception
+    text = _texts(app)
+    assert "28 February 2027" in text and "in 76 days" in text
+    assert any("calendar" in b.proto.label for b in app.get("download_button"))

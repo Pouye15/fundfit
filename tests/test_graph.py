@@ -397,3 +397,4 @@ def test_deadline_requirements_are_informative_at_checkpoint_1_and_in_the_export
     md = done.values["export_markdown"]
     assert "1 requirements compared" in md and "preferences, not knockouts" in md
     assert "Key dates (informative" in md and "- Applications close on March 18, 2026." in md
+    assert "(18 March 2026: " in md  # read by code from the quote

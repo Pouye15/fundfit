@@ -373,6 +373,21 @@ the two models agree on 59/105 requirements (56%). Missing-fact test: 23/29 verd
   Claire 4 / 2 / 15. No model proposed the planted sentence as a requirement.
 - Scripts and tests that read a public call now read the demo call.
 
+### Key dates read by code (2026-12-14)
+
+- `fundfit/dates.py`, no model call and no new dependency: reads the date in each quote (day,
+  month in words, year; a range such as "from 10 to 21 May 2027"; a yearly date without year
+  when the sentence says "every year"). It never guesses: `03/04/2027` (day or month first),
+  a date without year, or a month alone are not read. English only.
+- Step 4 shows each date with the days left ("in 76 days", "passed 10 days ago", "going on
+  now") and offers a calendar file (`.ics`, all-day events, coming dates only). The export
+  lists the same dates.
+- Check on the stored results: 10 distinct quotes contain a day and a month in words (5 public
+  calls and the demo call); all 10 are read as written (checked by hand against each quote).
+  Dates that the models did not extract as requirements are not covered: not measured.
+- Sample-mode walk-through: 0 accessibility violations on steps 1 and 3 to 6, 0 outside
+  requests, no horizontal scroll at 390 px on step 4.
+
 ### Deployment steps (2026-12-14)
 
 - `docs/DEPLOY.md`: private app first, secrets list, then the steps to make it public. None of
