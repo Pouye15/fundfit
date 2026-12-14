@@ -388,6 +388,15 @@ the two models agree on 59/105 requirements (56%). Missing-fact test: 23/29 verd
 - Sample-mode walk-through: 0 accessibility violations on steps 1 and 3 to 6, 0 outside
   requests, no horizontal scroll at 390 px on step 4.
 
+### Submission documents (2026-12-14)
+
+- `docs/ARCHITECTURE.md` (Mermaid diagram, steps and guard rails; the README diagram is now
+  Mermaid too), `docs/RESPONSIBLE_AI.md`, `docs/MODELS_AND_COST.md` (models, calls and tokens
+  per run, frugality, from `eval/results/`), `docs/TIME_STUDY.md` with `eval/time_study.csv`
+  (protocol and sheet for 2 or 3 independent reviewers), `docs/DEMO_SCRIPT.md` (3 minutes).
+- No new measurement: every number is copied from the report, the result files or the earlier
+  entries of this log.
+
 ### Deployment steps (2026-12-14)
 
 - `docs/DEPLOY.md`: private app first, secrets list, then the steps to make it public. None of

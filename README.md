@@ -9,6 +9,14 @@ two checkpoints: (1) apply or not, (2) validate each answer.
 Hackathon project. State and next steps: [docs/DEVLOG.md](docs/DEVLOG.md). Measured results:
 [eval/REPORT.md](eval/REPORT.md). Hosting: [docs/DEPLOY.md](docs/DEPLOY.md).
 
+| Document | Content |
+| --- | --- |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | diagram, what each step does, guard rails |
+| [docs/RESPONSIBLE_AI.md](docs/RESPONSIBLE_AI.md) | data, privacy, human judgment, limits, bias, failure cases |
+| [docs/MODELS_AND_COST.md](docs/MODELS_AND_COST.md) | models used at run time, calls and tokens per run, frugality |
+| [docs/TIME_STUDY.md](docs/TIME_STUDY.md) | protocol and sheet to time independent reviewers |
+| [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | 3-minute demo |
+
 ## The problem
 
 A small team loses hours reading a funding call to learn whether it may apply, then writes
@@ -17,11 +25,14 @@ founder can check it. It never decides for them and never invents a fact.
 
 ## How it works
 
+```mermaid
+flowchart LR
+    A([call]) --> E[extract<br/>2 models] --> M[merge<br/>code] --> X[match<br/>1 model] --> C1{{Checkpoint 1<br/>founder: apply?}}
+    C1 -- yes --> D[draft<br/>1 model] --> K[check<br/>code] --> C2{{Checkpoint 2<br/>founder: each answer}} --> O([export])
+    C1 -- no --> L([checklist and decision log])
 ```
-call (text, PDF, web page) ─► extract (2 models) ─► merge ─► match ─► CHECKPOINT 1 (apply?)
-                                                                        │
-                export ◄─ CHECKPOINT 2 (each answer) ◄─ check ◄─ draft ◄┘
-```
+
+Details, with every guard rail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 | Step | Who | Guard rail |
 | --- | --- | --- |
