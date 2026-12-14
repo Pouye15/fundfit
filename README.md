@@ -54,8 +54,8 @@ docker compose up --build   # http://localhost:8501, FUNDFIT_HOSTED=1 (disk cach
 ```
 
 Without any key, click **Try an example** on the first screen (or switch on **Sample mode**): it
-loads a result computed ahead of time with real models, for a fictional founder. No model is
-called, and you still make both decisions yourself.
+loads a result computed ahead of time with real models, on a fictional call and for a fictional
+founder. No model is called, and you still make both decisions yourself.
 
 Screenshots of the wizard (sample data) are in `docs/screenshots/`.
 
@@ -73,7 +73,18 @@ make report          # report only, no model call
 Read [eval/gold/README.md](eval/gold/README.md) before filling a form. What is not measured is
 written as "not measured".
 
-Measured on 2026-12-12 and 13 (5 public calls, 3 fictional founders, one run each):
+Measured on 2026-12-12 and 13 (5 public calls, 3 fictional founders, one run each). The texts
+of these calls belong to their publishers and are not redistributed here; `make fetch-calls`
+downloads them from their URLs (the YC page must be pasted by hand, as its terms ask):
+
+- https://startup.google.com/programs/accelerator/africa/
+- https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme
+- https://villgroafrica.org/funding_calls/eye-health-innovation-accelerator/
+- https://www.ycombinator.com/faq
+- https://www.seedstarsworld.com/faqs/
+
+The report works without the texts: it keeps the position and a hash of each short quote.
+
 
 | Measure | Result |
 | --- | --- |
@@ -141,8 +152,9 @@ per provider and one cache, so a repeated run on the same inputs costs no model 
 ## Privacy
 
 Demo data only. Free AI providers may use inputs to improve their models. Do not enter
-personal data. All founder profiles in `samples/` are fictional. Funding call texts come from
-public pages, and the source URL is stored next to each text.
+personal data. All founder profiles in `samples/` are fictional. The demo call in
+`samples/demo/` is fictional too, written for this project. The texts of the 5 real public calls
+used for the measures are not in this repository, only their URLs.
 
 ## Limits
 

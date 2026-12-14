@@ -18,10 +18,21 @@ from fundfit.wiring import NoProviderError, deps_from_env, offline_deps
 
 
 def test_sample_calls_and_founders_load():
-    assert "google_startups_africa" in list_calls()
-    text, url = load_call("google_startups_africa")
-    assert url.startswith("https://") and len(text) > 1000
+    assert "google_startups_africa" in list_calls()  # listed with its URL, text not stored
+    text, url = load_call("zevaro_founders_grant")
+    assert text.startswith("FICTIONAL CALL") and url == ""
     assert set(list_founders()) >= {"dakar_amina", "nairobi_brian", "paris_claire"}
+
+
+def test_a_public_call_not_downloaded_says_how_to_get_it(tmp_path):
+    with pytest.raises(FileNotFoundError, match="make fetch-calls"):
+        load_call("google_startups_africa", root=tmp_path)
+
+
+def test_demo_calls_come_first_and_are_stored_for_every_founder():
+    pairs = list_precomputed()
+    assert pairs[0][0] == "zevaro_founders_grant"
+    assert {f for c, f in pairs if c == "zevaro_founders_grant"} == set(list_founders())
 
 
 @pytest.mark.parametrize("name", ["dakar_amina", "nairobi_brian", "paris_claire"])

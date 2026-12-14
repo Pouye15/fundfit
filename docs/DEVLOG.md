@@ -361,6 +361,18 @@ the two models agree on 59/105 requirements (56%). Missing-fact test: 23/29 verd
 - Not covered: text hidden by page styling is extracted like any other text; the patterns are
   English only.
 
+### Public call texts removed from the repository (2026-12-14)
+
+- The 5 public call texts and the 15 results computed on them are no longer tracked (ignored by
+  git, kept locally). Their URLs stay in `samples/calls/sources.yaml`; `make fetch-calls`
+  downloads them again. The report and the gold check work without them.
+- Sample mode and "Try an example" use the fictional demo call, precomputed on 2026-12-14 with
+  the real pipeline (Groq `openai/gpt-oss-120b` and OpenRouter
+  `nvidia/nemotron-3.5-super-vl:free`; 25 calls, 44,466 tokens for the 3 founders). 24
+  requirements each; verdicts met / not met / unknown: Amina 9 / 0 / 12, Brian 4 / 5 / 12,
+  Claire 4 / 2 / 15. No model proposed the planted sentence as a requirement.
+- Scripts and tests that read a public call now read the demo call.
+
 ## Resume commands
 
 ```bash

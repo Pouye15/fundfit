@@ -1,7 +1,7 @@
 """Run the dual-model extraction on a stored call with the providers found in the environment.
 
 Usage:
-    python scripts/run_extraction.py [samples/calls/google_startups_africa.txt]
+    python scripts/run_extraction.py [samples/demo/zevaro_founders_grant.txt]
 
 Prints the requirements, the rejected quotes, the usage and the models that answered.
 Replies are cached on disk (.cache/llm), so a second run makes no model call.
@@ -23,7 +23,7 @@ from fundfit.providers.registry import (  # noqa: E402
     extraction_chains,
 )
 
-DEFAULT_CALL = ROOT / "samples" / "calls" / "google_startups_africa.txt"
+DEFAULT_CALL = ROOT / "samples" / "demo" / "zevaro_founders_grant.txt"
 
 
 def main(argv: list[str]) -> int:

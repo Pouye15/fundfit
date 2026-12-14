@@ -9,3 +9,11 @@ __pycache__/
 traces/
 *.log
 .DS_Store
+# Texts of the public calls belong to their publishers: `make fetch-calls` downloads them.
+samples/calls/*.txt
+# Results on the public calls need those texts, so they stay local too.
+samples/precomputed/google_startups_africa__*.json
+samples/precomputed/seedstars_faq__*.json
+samples/precomputed/tef_entrepreneurship_programme__*.json
+samples/precomputed/villgro_eye_health__*.json
+samples/precomputed/yc_faq__*.json

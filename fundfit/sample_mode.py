@@ -76,11 +76,13 @@ def precomputed_path(call: str, founder: str, root: Path = SAMPLES_DIR) -> Path:
 
 
 def list_precomputed(root: Path = SAMPLES_DIR) -> list[tuple[str, str]]:
+    """Stored (call, founder) pairs, fictional demo calls first."""
     pairs = []
     for p in sorted((root / "precomputed").glob("*__*.json")):
         call, _, founder = p.stem.partition("__")
         pairs.append((call, founder))
-    return pairs
+    demo = set(list_demo_calls(root))
+    return sorted(pairs, key=lambda pair: (pair[0] not in demo, pair))
 
 
 def save_precomputed(

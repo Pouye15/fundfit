@@ -241,16 +241,15 @@ def test_split_text():
     assert all(len(p) <= 60 for p in parts) and "".join(parts) == huge
 
 
-def test_real_sample_call_quotes_are_located():
-    path = Path(__file__).resolve().parent.parent / "samples" / "calls"
-    text = (path / "google_startups_africa.txt").read_text(encoding="utf-8")
+def test_demo_call_quotes_are_located():
+    path = Path(__file__).resolve().parent.parent / "samples" / "demo"
+    text = (path / "zevaro_founders_grant.txt").read_text(encoding="utf-8")
     quotes = [
-        "Startups demonstrating traction, ideally growth-stage startups",
-        "Commitment from CTO and/or technical roles to participate and engage in required "
-        "program sessions",
-        "Applications Close",
-        "equity-free for all participating startups",
-        "Google’s programs",  # curly quote typed by a model, text has a straight or curly one
+        "Ideally, the startup already has paying customers.",
+        "At least one founder must attend the full bootcamp in Kigali from 10 to 21 May 2027.",
+        "Applications close on 28 February 2027 at 23:59 GMT.",
+        "Please provide a pitch deck of at most 12 slides.",
+        "Côte d’Ivoire",  # curly quote typed by a model, the text has a straight one
     ]
     a = FakeProvider("groq", "a", script=[reply(*[("criterion", q) for q in quotes])])
     res = extract_requirements(text, [a])

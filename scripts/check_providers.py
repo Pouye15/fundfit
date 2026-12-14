@@ -27,7 +27,7 @@ import httpx
 from pydantic import BaseModel, ValidationError
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_CALL = ROOT / "samples" / "calls" / "google_startups_africa.txt"
+DEFAULT_CALL = ROOT / "samples" / "demo" / "zevaro_founders_grant.txt"
 
 KEY_ENV = {
     "groq": "GROQ_API_KEY",
