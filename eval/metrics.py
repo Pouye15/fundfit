@@ -31,23 +31,33 @@ def overlap(a: tuple[int, int], b: tuple[int, int]) -> float:
     return inter / shortest if shortest > 0 else 0.0
 
 
-def _pairs(call_text: str, gold: list[dict], found: list[dict]) -> list[tuple]:
+def span_of(source, quote: str) -> tuple[int, int] | None:
+    """Where ``quote`` is in a call: ``source`` is the text, or an ``eval.evidence`` record
+    used when the text of a public call is not downloaded."""
+    if isinstance(source, str):
+        hit = find_quote(source, quote)
+        return (hit.start, hit.end) if hit else None
+    return source.span(quote)
+
+
+def _pairs(call_text, gold: list[dict], found: list[dict]) -> list[tuple]:
     """(share of the shorter quote, intersection over union, gold id, FundFit id), best first."""
     pairs = []
     for g in gold:
-        hit = find_quote(call_text, str(g.get("quote") or ""))
+        hit = span_of(call_text, str(g.get("quote") or ""))
         if hit is None:
             continue
+        start, end = hit
         for r in found:
-            ratio = overlap((hit.start, hit.end), (r["start"], r["end"]))
+            ratio = overlap((start, end), (r["start"], r["end"]))
             if ratio >= MIN_OVERLAP:
-                union = max(hit.end, r["end"]) - min(hit.start, r["start"])
-                inter = min(hit.end, r["end"]) - max(hit.start, r["start"])
+                union = max(end, r["end"]) - min(start, r["start"])
+                inter = min(end, r["end"]) - max(start, r["start"])
                 pairs.append((ratio, inter / union, str(g["id"]), r["id"]))
     return sorted(pairs, reverse=True)
 
 
-def match_gold(call_text: str, gold: list[dict], found: list[dict]) -> dict[str, str]:
+def match_gold(call_text, gold: list[dict], found: list[dict]) -> dict[str, str]:
     """One-to-one pairing {gold id: FundFit id} of requirements quoting the same passage."""
     matched: dict[str, str] = {}
     for _, _, gid, rid in _pairs(call_text, gold, found):
@@ -56,7 +66,7 @@ def match_gold(call_text: str, gold: list[dict], found: list[dict]) -> dict[str,
     return matched
 
 
-def coverage(call_text: str, gold: list[dict], found: list[dict]) -> dict[str, list[str]]:
+def coverage(call_text, gold: list[dict], found: list[dict]) -> dict[str, list[str]]:
     """{gold id: FundFit ids quoting that passage, best first}. One FundFit sentence may hold
     several gold conditions; a gold id that is absent here was missed."""
     cover: dict[str, list[str]] = {}
@@ -99,7 +109,7 @@ def compare_grouped(
     return sorted(rows, key=lambda r: r["requirement_id"])
 
 
-def citation_validity(call_text: str, extraction: dict) -> dict:
+def citation_validity(call_text, extraction: dict) -> dict:
     """Quotes found in the call before filtering (per model) and after (must be all)."""
     stats = extraction["stats"]
     reqs = extraction["requirements"]
@@ -108,7 +118,12 @@ def citation_validity(call_text: str, extraction: dict) -> dict:
         "located": sum(s["located"] for s in stats.values()),
         "approx": sum(s["approx"] for s in stats.values()),
         "kept": len(reqs),
-        "kept_exact": sum(call_text[r["start"] : r["end"]] == r["quote"] for r in reqs),
+        "kept_exact": sum(
+            call_text[r["start"] : r["end"]] == r["quote"]
+            if isinstance(call_text, str)
+            else call_text.slice_is(r["start"], r["end"], r["quote"])
+            for r in reqs
+        ),
     }
 
 

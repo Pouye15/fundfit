@@ -1,4 +1,11 @@
-"""Sample calls, fictional founders and precomputed results (sample mode).
+"""Calls, fictional founders and precomputed results (sample mode).
+
+Two kinds of calls:
+- demo calls (``samples/demo/``): FICTIONAL calls written for this project, stored with their
+  text. Sample mode shows only these.
+- public calls (``samples/calls/sources.yaml``): real pages used by the evaluation. Their texts
+  belong to their publishers and are not stored in the repository; ``make fetch-calls``
+  downloads them into ``samples/calls/`` (ignored by git).
 
 Precomputed results were produced by a real run of the pipeline and are always shown as
 "precomputed". They stop where the human must decide: the two checkpoints are still real.
@@ -30,14 +37,29 @@ PRECOMPUTED_KEYS = (
 
 
 def list_calls(root: Path = SAMPLES_DIR) -> list[str]:
-    return sorted(p.stem for p in (root / "calls").glob("*.txt"))
+    """Names of the public calls of the evaluation (texts may not be downloaded)."""
+    data = yaml.safe_load((root / "calls" / "sources.yaml").read_text(encoding="utf-8"))
+    return sorted(e["name"] for e in data["calls"] if not e.get("proposed"))
+
+
+def list_demo_calls(root: Path = SAMPLES_DIR) -> list[str]:
+    """Names of the fictional demo calls (always stored)."""
+    return sorted(p.stem for p in (root / "demo").glob("*.txt"))
 
 
 def load_call(name: str, root: Path = SAMPLES_DIR) -> tuple[str, str]:
-    """Return ``(text, source_url)`` of a stored public call."""
-    text = (root / "calls" / f"{name}.txt").read_text(encoding="utf-8")
-    url_file = root / "calls" / f"{name}.url"
-    return text, url_file.read_text(encoding="utf-8").strip() if url_file.exists() else ""
+    """Return ``(text, source_url)`` of a demo call, or of a downloaded public call.
+
+    Raises ``FileNotFoundError`` when a public call has not been downloaded."""
+    for folder in ("demo", "calls"):
+        path = root / folder / f"{name}.txt"
+        if path.exists():
+            url_file = root / folder / f"{name}.url"
+            url = url_file.read_text(encoding="utf-8").strip() if url_file.exists() else ""
+            return path.read_text(encoding="utf-8"), url
+    raise FileNotFoundError(
+        f"the text of '{name}' is not here: run `make fetch-calls` (public calls are not stored)"
+    )
 
 
 def list_founders(root: Path = SAMPLES_DIR) -> list[str]:

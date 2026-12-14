@@ -1,5 +1,6 @@
 """Evaluation maths and forms, offline: fake results, no model call."""
 
+import pytest
 import yaml
 
 from eval import metrics, report
@@ -175,3 +176,22 @@ def test_a_time_added_later_is_not_reported_as_a_correction():
     later = {"founders": {"a": {"overall": "unclear", "assisted_review_minutes": 1.5}}}
     assert report.gold_changes(first, later) == []
     assert report.gold_changes(later, first) == ["a: assisted_review_minutes 1.5 -> None"]
+
+
+def test_recorded_evidence_answers_like_the_text_and_never_stores_it(tmp_path):
+    from eval import evidence
+
+    text = "Applicants must be based in Kenya. Teams of two or more. Based in Kenya."
+    gold = [{"id": "G1", "quote": "based in Kenya"}]
+    found = [{"id": "R1", "start": 0, "end": 34, "quote": text[0:34]}]
+    live = evidence.CallEvidence("c", text, None)
+    before = (metrics.coverage(live, gold, found), live.times("based in Kenya"))
+    assert live.slice_is(0, 34, text[0:34])
+    path = tmp_path / "checks.json"
+    evidence.save([live], path)
+    assert "Applicants" not in path.read_text()  # positions and hashes only
+    offline = evidence.CallEvidence("c", None, evidence._stored(path)["c"])
+    assert (metrics.coverage(offline, gold, found), offline.times("based in Kenya")) == before
+    assert offline.slice_is(0, 34, text[0:34]) and not offline.slice_is(0, 34, "other")
+    with pytest.raises(evidence.CallTextMissing):
+        offline.span("a quote never recorded")

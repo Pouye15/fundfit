@@ -1,4 +1,6 @@
-# Public funding calls used for tests and the evaluation (the plan asks for 5).
+# Public funding calls used for the evaluation. Their texts belong to their publishers and are
+# NOT stored in the repository: `make fetch-calls` downloads them into this folder (ignored by
+# git). The app's sample mode uses fictional calls only (samples/demo/).
 # "fetch": downloaded by scripts/fetch_calls.py. "manual": the text is pasted by a person
 # (the site refuses automatic downloads); the address is then given with the text.
 # The Seedstars FAQ replaces Orange Corners, whose public pages were too short or refused the
@@ -15,7 +17,7 @@ calls:
     mode: fetch
   - name: yc_faq
     url: https://www.ycombinator.com/faq
-    mode: fetch
+    mode: manual  # the site's terms do not allow automated copying: open it and paste the text
   - name: seedstars_faq
     url: https://www.seedstarsworld.com/faqs/
     mode: fetch

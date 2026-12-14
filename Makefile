@@ -3,7 +3,7 @@ PY := .venv/bin/python
 # Load keys from a local .env file when it exists (the file is not tracked).
 ENVLOAD := set -a; [ -f .env ] && . ./.env; set +a;
 
-.PHONY: setup test lint format run check-providers extract-demo precompute gold-template gold-check eval report
+.PHONY: setup test lint format run check-providers extract-demo precompute fetch-calls gold-template gold-check eval report
 
 setup:
 	bash scripts/setup.sh
@@ -30,6 +30,9 @@ extract-demo:
 
 precompute:
 	$(ENVLOAD) $(PY) scripts/precompute_samples.py
+
+fetch-calls:
+	$(PY) scripts/fetch_calls.py
 
 gold-template:
 	$(PY) -m eval.gold template

@@ -290,6 +290,15 @@ the two models agree on 59/105 requirements (56%). Missing-fact test: 23/29 verd
   way (net +3), not "3 moved". The report now lists moves per verdict.
 - MIT licence added.
 
+### Public call texts no longer needed by the report (2026-12-14)
+
+- The five public pages are "all rights reserved" (YC's terms forbid copying). They will leave
+  the repository. `eval/evidence.py` records what the report needs from each text (positions of
+  quotes, counts, hashes of spans, never the text) in `eval/text_checks.json`. Without the texts,
+  `make report` gives a report identical to the one built with them (checked with `diff`), and
+  `make gold-check` still works for the filled list.
+- `make fetch-calls` downloads the texts again; YC is marked "paste by hand".
+
 ## Resume commands
 
 ```bash

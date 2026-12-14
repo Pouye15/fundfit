@@ -6,15 +6,14 @@ Usage: python -m eval.report
 from __future__ import annotations
 
 import csv
-import hashlib
 import json
 import sys
 from collections import Counter
 from pathlib import Path
 
-from eval import metrics
-from eval.gold import CASE_MINUTES, check_gold, is_filled, load_gold
-from fundfit.sample_mode import list_calls, list_founders, load_call
+from eval import evidence, metrics
+from eval.gold import CASE_MINUTES, check_gold, is_filled, load_gold, quote_notes
+from fundfit.sample_mode import list_calls, list_founders
 
 ROOT = Path(__file__).resolve().parent
 NOT_MEASURED = "not measured"
@@ -30,15 +29,28 @@ def _read(path: Path) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+EVIDENCE: dict[str, evidence.CallEvidence] = {}
+
+
+def call_evidence(call: str) -> evidence.CallEvidence:
+    """The call text when downloaded, else what was recorded from it (``eval/evidence.py``)."""
+    if call not in EVIDENCE:
+        EVIDENCE[call] = evidence.load(call)
+    return EVIDENCE[call]
+
+
 def load_results(root: Path = ROOT) -> tuple[dict, dict, list[str]]:
-    """Calls and cases that match the current call texts, and a note for each one left out."""
+    """Calls and cases that match the call texts used, and a note for each one left out."""
     calls, cases, notes = {}, {}, []
     for call in list_calls():
-        text, _ = load_call(call)
-        digest = hashlib.sha256(text.encode()).hexdigest()[:16]
+        digest = call_evidence(call).sha
         data = _read(root / "results" / f"{call}.json")
         if not data or data["call_sha"] != digest:
-            notes.append(f"`{call}`: no result for the current text (run `make eval`).")
+            notes.append(
+                f"`{call}`: no result for this text (the page may have changed; run `make eval`)."
+                if digest
+                else f"`{call}`: text not downloaded and nothing recorded (`make fetch-calls`)."
+            )
             continue
         calls[call] = data
         for founder in list_founders():
@@ -54,8 +66,7 @@ def section_extraction(calls: dict) -> str:
     rows, totals = [], Counter()
     for call, data in calls.items():
         ex = data["extraction"]
-        text, _ = load_call(call)
-        v = metrics.citation_validity(text, ex)
+        v = metrics.citation_validity(call_evidence(call), ex)
         both = metrics.agreement(ex)
         u = data["usage"]
         totals.update(v)
@@ -256,7 +267,8 @@ def usable_gold(calls: dict) -> tuple[dict, list[str]]:
     for call in calls:
         gold = load_gold(call)
         if is_filled(gold):
-            bad = check_gold(gold, load_call(call)[0])
+            bad = check_gold(gold, call_evidence(call))
+            quote_notes(gold, call_evidence(call))  # recorded, so `make gold-check` works offline
             if bad:
                 problems.append(f"`{call}`: {len(bad)} problem(s), not used (`make gold-check`).")
             else:
@@ -301,7 +313,7 @@ def judge(calls: dict, cases: dict, golds: dict) -> tuple[list[dict], list[list]
     verdict_rows, outcome_rows = [], []
     for call, gold in golds.items():
         ex = calls[call]["extraction"]
-        cover = metrics.coverage(load_call(call)[0], gold["requirements"], ex["requirements"])
+        cover = metrics.coverage(call_evidence(call), gold["requirements"], ex["requirements"])
         for founder, gold_case in (gold.get("founders") or {}).items():
             case = cases.get((call, founder))
             if not case or not gold_case:
@@ -430,7 +442,7 @@ def section_gold(calls: dict, cases: dict, root: Path = ROOT) -> str:
     recall_rows, details = [], []
     for call, gold in filled.items():
         ex = calls[call]["extraction"]
-        text, _ = load_call(call)
+        text = call_evidence(call)
         found = {r["id"]: r for r in ex["requirements"]}
         items = {str(g["id"]): g for g in gold["requirements"]}
         cover = metrics.coverage(text, gold["requirements"], ex["requirements"])
@@ -646,6 +658,10 @@ def build_report(root: Path = ROOT) -> str:
         "- Matching model per case is in section 2. Times are those of the first full run.\n"
         "- Disk cache off. Seconds include waiting for free-tier rate limits.\n"
         "- One run per case: model answers vary from run to run.",
+        "Public calls measured (their texts belong to their publishers and are not "
+        "redistributed here; `make fetch-calls` downloads them again; the result files keep "
+        "short quotes only). The calls shown in the app are fictional.\n\n"
+        + "\n".join(f"- `{c}`: {d.get('url', '')}" for c, d in sorted(calls.items())),
     ]
     if notes:
         parts.append("Left out:\n\n" + "\n".join(f"- {n}" for n in notes))
@@ -670,6 +686,7 @@ def build_report(root: Path = ROOT) -> str:
 def main() -> int:
     path = ROOT / "REPORT.md"
     path.write_text(build_report(), encoding="utf-8")
+    evidence.save(list(EVIDENCE.values()))  # what was read from downloaded texts, never the text
     print(f"Wrote {path.relative_to(ROOT.parent)}")
     return 0
 

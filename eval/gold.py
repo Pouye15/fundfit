@@ -13,8 +13,9 @@ from typing import get_args
 
 import yaml
 
+from eval import evidence
 from fundfit.citations import find_quote
-from fundfit.sample_mode import list_calls, list_founders, load_call
+from fundfit.sample_mode import list_calls, list_founders
 from fundfit.schemas import RequirementKind
 
 GOLD_DIR = Path(__file__).resolve().parent / "gold"
@@ -80,7 +81,8 @@ def is_filled(gold: dict | None) -> bool:
     return bool(gold and gold.get("requirements"))
 
 
-def check_gold(gold: dict, call_text: str) -> list[str]:
+def check_gold(gold: dict, call_text) -> list[str]:
+    """``call_text`` is the text, or an ``eval.evidence`` record when it is not downloaded."""
     """Problems of one filled form, in words. An empty list means it can be used."""
     problems: list[str] = []
     ids: set[str] = set()
@@ -91,7 +93,11 @@ def check_gold(gold: dict, call_text: str) -> list[str]:
         ids.add(rid)
         if r.get("kind") not in KINDS:
             problems.append(f"{rid}: kind must be one of {', '.join(KINDS)}")
-        if find_quote(call_text, str(r.get("quote") or "")) is None:
+        quote = str(r.get("quote") or "")
+        found = (
+            find_quote(call_text, quote) if isinstance(call_text, str) else call_text.span(quote)
+        )
+        if found is None:
             problems.append(f"{rid}: the quote is not found in the call text")
     for name, case in (gold.get("founders") or {}).items():
         case = case or {}
@@ -111,13 +117,15 @@ def check_gold(gold: dict, call_text: str) -> list[str]:
     return problems
 
 
-def quote_notes(gold: dict, call_text: str) -> list[str]:
+def quote_notes(gold: dict, call_text) -> list[str]:
     """Not errors: quotes found more than once, where only the first place is used."""
-    text = " ".join(call_text.split()).casefold()
     notes = []
     for r in gold.get("requirements") or []:
         quote = " ".join(str(r.get("quote") or "").split()).casefold()
-        times = text.count(quote) if quote else 0
+        if isinstance(call_text, str):
+            times = " ".join(call_text.split()).casefold().count(quote) if quote else 0
+        else:
+            times = call_text.times(str(r.get("quote") or ""))
         if times > 1:
             notes.append(f"{r.get('id')}: the quote appears {times} times; the first one is used")
     return notes
@@ -136,10 +144,17 @@ def main(argv: list[str]) -> int:
             print(f"{call}: not filled")
             continue
         filled += 1
-        problems = check_gold(gold, load_call(call)[0])
+        ev = evidence.load(call)
+        try:
+            problems = check_gold(gold, ev)
+            notes = quote_notes(gold, ev)
+        except evidence.CallTextMissing as exc:
+            bad += 1
+            print(f"{call}: not checked. {exc}")
+            continue
         bad += bool(problems)
         print(f"{call}: " + ("OK" if not problems else "\n  " + "\n  ".join(problems)))
-        for note in quote_notes(gold, load_call(call)[0]):
+        for note in notes:
             print(f"  note: {note}")
     print(f"{filled} form(s) filled, {bad} with problems.")
     return 1 if bad else 0
