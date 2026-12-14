@@ -71,7 +71,7 @@ do was not verified and is not claimed):
 | Tool | What it says it does | Source |
 | --- | --- | --- |
 | Joltoo | grant discovery, eligibility checks and AI writing for founders; free and paid plans | https://www.g2.com/sellers/joltoo |
-| Grantify | matching engine that checks a business against program eligibility rules, then an AI drafting assistant | https://grantify.io/us |
+| Grantify | matching engine that checks a business against program eligibility rules, then AI drafting help | https://grantify.io/us |
 | GrantWatch | AI grant finder and AI grant-writing tool in a paid membership; says it cannot guarantee eligibility | https://www.grantwatch.com/grantnews/grantwatch-launches-ai-grant-writing-tool-inspired-by-the-queen-of-grants/ |
 | GrantMatch AI+ | matching by mission, location and eligibility, plus proposal support | https://forum.simpler.grants.gov/t/introducing-grantmatch-ai-simplifying-grant-discovery-for-nonprofits-startups-innovators/107 |
 | OpenGrants | eligibility chatbot and access to grant consultants | https://opengrants.io/grants-for-startup-business/ |
