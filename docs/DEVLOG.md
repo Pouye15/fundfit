@@ -373,6 +373,11 @@ the two models agree on 59/105 requirements (56%). Missing-fact test: 23/29 verd
   Claire 4 / 2 / 15. No model proposed the planted sentence as a requirement.
 - Scripts and tests that read a public call now read the demo call.
 
+### Deployment steps (2026-12-14)
+
+- `docs/DEPLOY.md`: private app first, secrets list, then the steps to make it public. None of
+  these steps has been run yet.
+
 ## Resume commands
 
 ```bash

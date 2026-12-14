@@ -14,13 +14,45 @@ Before you start:
 
 ## Option A: Streamlit Community Cloud (main)
 
-1. Sign in at share.streamlit.io with GitHub and allow access to the repository.
-2. New app: repository, branch `main`, main file `app.py`.
-3. Advanced settings: Python 3.12. In **Secrets**, paste the lines of
-   `.streamlit/secrets.toml.example` with your values (`FUNDFIT_HOSTED = "1"` at least).
-4. Deploy. Open the app, load a sample and go through both checkpoints.
-5. Who can open the app is a sharing setting. An app from a private repository starts private.
-   Decide when to make it public (for the jury).
+Facts about the service come from its documentation (read on 2026-12-14, addresses in
+[RESEARCH.md](RESEARCH.md), section R6): one private app at a time; an app from a private
+repository starts private; an app with no traffic for 12 hours goes to sleep; every push to the
+repository updates the app; apps are hosted in the United States.
+
+### 1. Private app first
+
+1. Sign in at share.streamlit.io with GitHub.
+2. Allow access to private repositories (an extra step, not part of signing in): your GitHub
+   username (upper left) > **Settings** > **Linked accounts** > under **Source control**,
+   **Connect here** > **Authorize streamlit**. Deploying also needs admin rights on the
+   repository
+   ([documentation](https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/connect-your-github-account),
+   read on 2026-12-14).
+3. New app: this repository, branch `main`, main file `app.py`.
+4. Advanced settings: Python **3.12**. In **Secrets**, paste the block below with your keys.
+5. Deploy, then do the checks at the end of this page.
+
+```toml
+FUNDFIT_HOSTED = "1"
+GROQ_API_KEY = "your key"
+OPENROUTER_API_KEY = "your key"
+FUNDFIT_MAX_CALLS = "40"
+```
+
+| Secret | Needed | What it does |
+| --- | --- | --- |
+| `FUNDFIT_HOSTED` | yes | turns the disk cache off on a shared server |
+| `GROQ_API_KEY` | for a live analysis | first model |
+| `OPENROUTER_API_KEY` | for a live analysis | second model, so that two models read the call |
+| `FUNDFIT_MAX_CALLS` | recommended | limit of model calls for one visitor session (default 120). A full analysis of the demo call, with drafts, takes about 10 calls |
+| `GEMINI_API_KEY` | no | leave it out |
+
+### 2. Make it public (for the jury)
+
+1. In the GitHub repository settings, change the visibility to public.
+2. In the app's sharing settings, make the app public.
+3. Open the address in a private browser window (not signed in) and do the checks again.
+4. The app sleeps after 12 hours without traffic: open it shortly before a demo.
 
 ## Option B: Render (backup)
 
@@ -39,5 +71,7 @@ docker compose up --build    # http://localhost:8501
 ## After deploying, check
 
 - The banner "Demo data only" is visible.
-- Sample mode works with no key.
+- "Try an example" works with no key: it shows the fictional call, the card about a sentence
+  that speaks to an AI (step 3), the facts to add (step 4) and, after both checkpoints, the
+  Markdown export.
 - With a key, one short pasted call runs; the Trace view shows the calls and no cache hit.
