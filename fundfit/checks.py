@@ -4,7 +4,10 @@ No model is involved. A draft sentence is flagged ``unsupported`` when:
 - it cites no fact (and is not a marked ``[MISSING: ...]`` gap), or
 - it cites a fact id that does not exist, or
 - it contains a number, percentage, currency, month or capitalized proper noun
-  (including acronyms) that does not appear in the facts it cites.
+  (including acronyms) that does not appear in the facts it cites;
+- it speaks about the program or the call ("the program", "accelerator", "grant"...) with words
+  that are not in the facts it cites: the drafter never sees the call, so such a claim cannot be
+  backed (example: "the program's focus on fintech", invented in a stored sample).
 
 Texts are compared after normalization (case, accents, quotes, spaces). Words that
 appear in the question itself may be repeated without being flagged.
@@ -108,6 +111,13 @@ _STOPWORDS = {
     "already", "now", "then", "next", "last", "early", "even", "still", "just", "only", "about",
     "across", "among", "around", "no", "not", "what", "who", "which", "how", "why", "once",
 }  # fmt: skip
+
+# Words that speak about the funder's side. The drafter never receives the call text.
+_PROGRAM_WORDS = re.compile(
+    r"\b(programmes?|programs?|accelerators?|incubators?|cohorts?|fellowships?|funders?|"
+    r"grants?|competitions?|organi[sz]ers?|(?:this|the) call)\b",
+    re.IGNORECASE,
+)
 
 _REF = re.compile(r"\[?\bF\d+(?:\s*,\s*F\d+)*\b\]?")
 _ISO_DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
@@ -245,7 +255,11 @@ def check_sentence(
 ) -> tuple[bool, list[str]]:
     """Return ``(unsupported, issues)`` for one sentence."""
     if sentence.is_gap:
-        return False, []
+        rest = sentence.text.split("]", 1)[1] if "]" in sentence.text else ""
+        if not rest.strip(" .;,"):
+            return False, []
+        # Text after a marked gap is a claim like any other.
+        sentence = DraftSentence(text=rest.strip(), fact_ids=sentence.fact_ids)
     issues: list[str] = []
     missing_ids = [f for f in sentence.fact_ids if f not in facts_by_id]
     cited = [facts_by_id[f] for f in sentence.fact_ids if f in facts_by_id]
@@ -264,6 +278,17 @@ def check_sentence(
         known = all_words(evidence) | all_words(question)
         for name in sorted(proper_nouns(sentence.text) - known):
             issues.append(f"name '{name}' is not in the cited facts")
+    evidence_words = all_words(" \n ".join(f.text for f in cited))
+    about_call = sorted(
+        w
+        for w in {m.group(0).lower() for m in _PROGRAM_WORDS.finditer(_prep(sentence.text))}
+        if normalize(w).text not in evidence_words
+    )
+    if about_call:
+        issues.append(
+            f"speaks about the program ('{about_call[0]}') but the drafter never saw the call: "
+            "check it against the call"
+        )
     return bool(issues), issues
 
 

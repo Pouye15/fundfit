@@ -6,6 +6,7 @@ Step-by-step wizard. The human decides at two checkpoints (apply or not; validat
 from __future__ import annotations
 
 import html
+import logging
 import os
 import uuid
 from pathlib import Path
@@ -42,6 +43,7 @@ from fundfit.ui_helpers import (
 from fundfit.wiring import NoProviderError, deps_from_env, offline_deps
 
 TRACE_DIR = Path("traces")
+LOG = logging.getLogger("fundfit")
 MAX_PDF_BYTES = 5_000_000
 
 st.set_page_config(page_title="FundFit", layout="wide")
@@ -345,6 +347,10 @@ def analyse() -> None:
         except (ProviderError, ValueError) as exc:
             status.update(label="The analysis failed", state="error")
             error = exc
+        except Exception as exc:  # never show a stack trace to a visitor
+            LOG.exception("analysis failed")
+            status.update(label="The analysis failed", state="error")
+            error = exc
     if isinstance(error, NoProviderError):
         st.error(
             "No AI provider key is configured on this server. Add your own free key in the "
@@ -436,7 +442,7 @@ def step_requirements() -> None:
                 st.html(highlight_html(st.session_state.call_text, reqs))
         with right:
             st.markdown("**The requirements**")
-            with st.container(height=640, border=False):
+            with st.container(height=640, border=False, key="list_requirements"):
                 for r in reqs:
                     requirement_card(r)
     if rejected:
@@ -544,6 +550,10 @@ def resume_run(answer, next_step: int) -> None:
         with st.spinner("Working..."):
             ss.snap = ss.run.resume(answer)
     except (ProviderError, ValueError) as exc:
+        show_error(exc)
+        return
+    except Exception as exc:  # never show a stack trace to a visitor
+        LOG.exception("resume failed")
         show_error(exc)
         return
     goto(next_step)
@@ -730,6 +740,37 @@ def render_trace() -> None:
     )
 
 
+# ----------------------------------------------------------------------------- accessibility
+
+# Scrolling boxes a keyboard user must be able to reach (Tab, then arrow keys), with a name.
+SCROLL_REGIONS = {
+    "card_calltext": "Text of the call, with requirements highlighted",
+    "list_requirements": "List of requirements",
+}
+
+
+def accessibility_fixes() -> None:
+    """Small fixes found by an automated scan, with the existing colour tokens only: captions
+    get the secondary text colour at full opacity, and fixed-height boxes become focusable."""
+    css = (
+        '[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p '
+        f"{{ color:{theme.TEXT_2} !important; opacity:1 !important; }}"
+    )
+    fix = "".join(
+        f'document.querySelectorAll(".st-key-{key}:not([tabindex])").forEach(function (el) {{'
+        f'el.setAttribute("tabindex", "0"); el.setAttribute("role", "region");'
+        f'el.setAttribute("aria-label", {label!r}); }});'
+        for key, label in SCROLL_REGIONS.items()
+    )
+    # One observer per page: Streamlit redraws the boxes on every rerun.
+    script = (
+        f"(function () {{ function fix() {{ {fix} }} fix(); if (!window.ffScrollFix) {{"
+        "window.ffScrollFix = new MutationObserver(fix);"
+        "window.ffScrollFix.observe(document.body, {childList: true, subtree: true}); } })();"
+    )
+    st.html(f"<style>{css}</style><script>{script}</script>", unsafe_allow_javascript=True)
+
+
 # ----------------------------------------------------------------------------- main
 
 
@@ -768,6 +809,7 @@ def main() -> None:
             steps[ss.step]()
     else:
         steps[ss.step]()
+    accessibility_fixes()
 
 
 main()

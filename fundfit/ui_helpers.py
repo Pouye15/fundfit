@@ -99,7 +99,9 @@ def friendly_error(exc: BaseException) -> str:
         return "The model's answer could not be read. Try again."
     if isinstance(exc, ProviderError):
         return "A model call failed. Try again in a minute."
-    return str(exc)
+    if isinstance(exc, ValueError):  # our own checks raise ValueError with a plain message
+        return str(exc)
+    return "Something went wrong on our side. Try again, or use the sample mode."
 
 
 def trace_table(events: Sequence[dict]) -> list[dict]:

@@ -362,7 +362,16 @@ class FundFitRun:
             parse_checkpoint2(answer, drafts, profile)
 
     def seed(self, values: dict) -> Snapshot:
-        """Sample mode: start as if matching had just finished, then stop at checkpoint 1."""
+        """Sample mode: start as if matching had just finished, then stop at checkpoint 1.
+
+        Stored drafts are checked again with the current deterministic checker (no model call),
+        so a stored example never shows less than today's checks would flag."""
+        values = dict(values)
+        if values.get("drafts") and values.get("profile"):
+            facts = FounderProfile.model_validate(values["profile"]).fact_table()
+            values["drafts"] = [
+                check_draft(Draft.model_validate(d), facts).model_dump() for d in values["drafts"]
+            ]
         self.graph.update_state(
             self.config, {**values, "precomputed": True, "decisions": []}, as_node="match"
         )

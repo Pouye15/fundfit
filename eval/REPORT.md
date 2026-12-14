@@ -64,6 +64,8 @@ A list of excluded applicants quotes bare items such as "pre-revenue concepts". 
 | first run, all 30 exclusion verdicts | 14 | 12 | 4 |
 | after the fix | 17 | 9 | 4 |
 
+Per verdict, the totals hide moves in both directions: 6 from not_met to met; 3 from met to not_met; 21 unchanged.
+
 On the other requirements, 30/261 (11%) verdicts changed between the two runs (fix and run-to-run variation together).
 
 ## 5. Against human gold lists
@@ -89,7 +91,7 @@ A gold item is found when a FundFit requirement quotes its passage. One sentence
 
 Compared per FundFit requirement: the person's verdicts on the items it holds are taken together (one not met gives not met, else one unknown gives unknown). "Unknown kept unknown": when the person says a fact is missing, FundFit says unknown too. The app shows no overall answer; the outcome is derived here by rule (preferences and dates ignored).
 
-| Version of the gold lists | Same verdict | Unknown kept unknown | Same outcome |
+| Version of the gold lists | Compared verdicts that agree | Unknown kept unknown | Same outcome |
 | --- | --- | --- | --- |
 | First pass, blind (independent) | 4/6 (67%) | 4/5 (80%) | 1/3 (33%) |
 | Corrected list (**not blind** any more) | 6/6 (100%) | 5/5 (100%) | 3/3 (100%) |

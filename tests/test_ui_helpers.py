@@ -58,3 +58,11 @@ def test_hosting_secrets_complete_the_environment():
     assert env["GROQ_API_KEY"] == "from-env"
     assert env["FUNDFIT_HOSTED"] == "1"
     assert "OTHER" not in merge_env({}, {"OTHER": "y"})
+
+
+def test_unexpected_errors_get_a_generic_message():
+    from fundfit.ui_helpers import friendly_error
+
+    assert friendly_error(ValueError("the call text is empty")) == "the call text is empty"
+    message = friendly_error(IndexError("list index out of range"))
+    assert "index" not in message and "sample mode" in message

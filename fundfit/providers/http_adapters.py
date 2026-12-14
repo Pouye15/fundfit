@@ -61,6 +61,17 @@ class _HttpProvider(Provider):
             raise self._error_for(response)
         return response
 
+    def _json(self, r: httpx.Response) -> dict:
+        """The reply body as a JSON object. A proxy error page or a broken body is a server error,
+        so the fallback chain can try again or move on."""
+        try:
+            data = r.json()
+        except ValueError:
+            raise ServerError(f"{self.label}: the reply is not JSON") from None
+        if not isinstance(data, dict):
+            raise ServerError(f"{self.label}: the reply is not a JSON object")
+        return data
+
     def _error_for(self, r: httpx.Response) -> ProviderError:
         detail = redact(r.text, [self._api_key]).replace("\n", " ")[:300]
         msg = f"{self.label}: HTTP {r.status_code}: {detail}"
@@ -106,7 +117,7 @@ class OpenAICompatProvider(_HttpProvider):
             if failed is not None:
                 raise JsonModeRejected(str(exc), failed) from None
             raise
-        data = r.json()
+        data = self._json(r)
         if "choices" not in data:  # OpenRouter can answer 200 with an error object
             error = data.get("error") or {}
             code = error.get("code")
@@ -115,7 +126,10 @@ class OpenAICompatProvider(_HttpProvider):
             if code == 429:
                 raise RateLimited(msg)
             raise ServerError(msg)
-        message = data["choices"][0].get("message") or {}
+        choices = data["choices"]
+        if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
+            raise ServerError(f"{self.label}: the reply has no answer")
+        message = choices[0].get("message") or {}
         usage = data.get("usage") or {}
         return RawReply(
             text=message.get("content") or "",
@@ -168,7 +182,7 @@ class GeminiProvider(_HttpProvider):
             {"x-goog-api-key": self._api_key},
             body,
         )
-        data = r.json()
+        data = self._json(r)
         parts = ((data.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
         text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
         usage = data.get("usageMetadata") or {}

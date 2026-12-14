@@ -190,3 +190,9 @@ def test_repeats_far_from_the_top_and_sentences_are_kept():
     out = clean_text(raw)
     assert out.count("Kenya") == 2
     assert out.endswith("You must apply online.")
+
+
+def test_bidirectional_overrides_are_removed():
+    from fundfit.ingest import clean_text
+
+    assert clean_text("Deadline \u202e31 March\u202c now") == "Deadline 31 March now"

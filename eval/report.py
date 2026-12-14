@@ -179,7 +179,7 @@ def section_exclusions(calls: dict, cases: dict, root: Path = ROOT) -> str:
     before = _read(root / "before_exclusion_fix.json")
     if not before:
         return ""
-    first, old, new = Counter(), Counter(), Counter()
+    first, old, new, moved = Counter(), Counter(), Counter(), Counter()
     pending = other_total = other_changed = 0
     for (call, founder), case in cases.items():
         previous = (before["cases"].get(f"{call}__{founder}") or {}).get("verdicts", {})
@@ -201,6 +201,7 @@ def section_exclusions(calls: dict, cases: dict, root: Path = ROOT) -> str:
             if rid in excluded:
                 old[previous[rid]] += 1
                 new[v["status"]] += 1
+                moved[(previous[rid], v["status"])] += 1
             else:
                 other_total += 1
                 other_changed += previous[rid] != v["status"]
@@ -223,6 +224,13 @@ def section_exclusions(calls: dict, cases: dict, root: Path = ROOT) -> str:
         "also receives the meaning of each quote.",
         table(["Exclusion verdicts", "Met", "Not met", "Unknown"], rows),
     ]
+    if moved:
+        changes = sorted((n, a, b) for (a, b), n in moved.items() if a != b)
+        parts.append(
+            "Per verdict, the totals hide moves in both directions: "
+            + "; ".join(f"{n} from {a} to {b}" for n, a, b in reversed(changes))
+            + f"; {sum(n for (a, b), n in moved.items() if a == b)} unchanged."
+        )
     if pending:
         parts.append(
             f"**The fix is not measured yet on {pending} case(s) with exclusions**: the free "
@@ -353,7 +361,12 @@ def section_verdicts(calls: dict, cases: dict, filled: dict, root: Path = ROOT) 
         firsts[call] = first if differs else gold
         changes += [f"- `{call}`, {c}" for c in differs]
     rows, outcomes = judge(calls, cases, firsts)
-    head = ["Version of the gold lists", "Same verdict", "Unknown kept unknown", "Same outcome"]
+    head = [
+        "Version of the gold lists",
+        "Compared verdicts that agree",
+        "Unknown kept unknown",
+        "Same outcome",
+    ]
     intro = (
         "Compared per FundFit requirement: the person's verdicts on the items it holds are "
         'taken together (one not met gives not met, else one unknown gives unknown). "Unknown '

@@ -50,6 +50,7 @@ def clean_text(text: str) -> str:
     """
     text = text.replace("\r\n", "\n").replace("\r", "\n").replace(" ", " ")
     text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", text)
+    text = re.sub(r"[\u202a-\u202e\u2066-\u2069]", "", text)  # bidi overrides reorder display
     text = drop_noise_lines(text)
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 

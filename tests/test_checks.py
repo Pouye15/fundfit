@@ -163,3 +163,24 @@ def test_check_draft_does_not_change_the_input():
     draft = Draft(question="q", sentences=[sentence])
     check_draft(draft, FACTS)
     assert draft.sentences[0].unsupported is False and draft.flags == []
+
+
+def test_claims_about_the_program_are_flagged():
+    """The drafter never sees the call: from a stored sample, an invented program focus."""
+    text = "We are a payments app in Dakar, which aligns with the program's focus on fintech."
+    bad, issues = check(text, ["F1"])
+    assert bad and "speaks about the program ('program')" in issues[-1]
+    assert check("This accelerator would help us grow.", ["F1"])[0]
+    assert check("We applied to the call last year.", ["F1"])[0]
+
+
+def test_program_words_found_in_the_cited_facts_are_allowed():
+    facts = {"F1": Fact(id="F1", text="We have not received any grant so far.")}
+    sentence = DraftSentence(text="We have not received any grant so far.", fact_ids=["F1"])
+    assert check_sentence(sentence, facts) == (False, [])
+
+
+def test_text_after_a_marked_gap_is_checked():
+    assert check("[MISSING: revenue in 2025]", []) == (False, [])
+    bad, issues = check("[MISSING: revenue] We have 900 clients.", [])
+    assert bad and issues == ["cites no fact"]

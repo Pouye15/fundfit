@@ -40,6 +40,8 @@ Rules:
 - If the facts do not contain what the question needs, write ONE sentence that starts with
   "[MISSING:" followed by what the founder must add, and end it with "]". Give it no fact_ids.
 - Write in the first person plural ("we"). Plain words. At most 5 sentences. No marketing claims.
+- You have NOT read the funding call. Never describe the program, its focus, its sectors or what
+  it offers: write only about the company, from the facts.
 
 QUESTION:
 {question}

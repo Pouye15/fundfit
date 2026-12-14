@@ -273,6 +273,23 @@ the two models agree on 59/105 requirements (56%). Missing-fact test: 23/29 verd
 - The cases are no longer added up: the sum counted the list of requirements three times.
 - Fixed: a time added to a form after the first pass was reported as a corrected cell.
 
+### Audit fixes (2026-12-14, see docs/AUDIT.md)
+
+- Visitors no longer see stack traces (`showErrorDetails = "none"`); unexpected errors give a
+  plain message and are logged on the server. A provider reply that is not JSON, or has no
+  answer, is now a server error the fallback chain handles (it crashed before).
+- New check: a draft sentence that speaks about the program or the call is flagged, because the
+  drafter never sees the call. Stored examples are checked again when loaded (no model call):
+  29 of the 211 stored sentences get this flag. The drafting prompt now says the drafter has not
+  read the call.
+- Text after a `[MISSING: ...]` marker is checked like any sentence; bidirectional override
+  characters are removed from call texts.
+- Accessibility scan (axe-core, sample mode, 5 steps): 4 failures before, 0 after (caption
+  colour from the existing secondary-text token; the two scrolling boxes can be reached with Tab).
+- Claim corrected: of the 30 exclusion verdicts, 6 moved from not met to met and 3 the other
+  way (net +3), not "3 moved". The report now lists moves per verdict.
+- MIT licence added.
+
 ## Resume commands
 
 ```bash

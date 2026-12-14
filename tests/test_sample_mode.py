@@ -93,3 +93,18 @@ def test_every_stored_example_reaches_both_checkpoints():
         assert snap.pending["checkpoint"] == 1, (call, founder)
         snap = run.resume({"choice": "apply", "note": "test only"})
         assert snap.pending["checkpoint"] == 2, (call, founder)
+
+
+def test_stored_drafts_are_checked_again_when_loaded():
+    from fundfit.graph import FundFitRun
+    from fundfit.wiring import offline_deps
+
+    for call, founder in list_precomputed():
+        payload = load_precomputed(call, founder)
+        draft = dict(payload["values"]["drafts"][0])
+        draft["sentences"] = [{"text": "The program's focus suits us.", "fact_ids": ["F1"]}]
+        values = {**payload["values"], "drafts": [draft]}
+        snap = FundFitRun(offline_deps()).seed(values)
+        sentence = snap.values["drafts"][0]["sentences"][0]
+        assert sentence["unsupported"] and "program" in sentence["issues"][0]
+        break

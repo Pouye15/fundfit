@@ -7,6 +7,8 @@ maxUploadSize = 5
 
 [client]
 toolbarMode = "minimal"
+# Visitors never see stack traces; details go to the server log only.
+showErrorDetails = "none"
 
 [browser]
 gatherUsageStats = false

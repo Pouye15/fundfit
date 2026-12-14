@@ -162,6 +162,20 @@ def test_empty_content_goes_to_repair_not_crash():
     assert parsed.n == 1 and usage.repairs == 1
 
 
+@pytest.mark.parametrize(
+    "response",
+    [
+        httpx.Response(200, text="<html>Bad gateway</html>"),
+        httpx.Response(200, json={"choices": []}),
+        httpx.Response(200, json=["not", "an", "object"]),
+    ],
+)
+def test_broken_replies_are_server_errors_not_crashes(response):
+    client, _ = client_with(lambda r, n: response)
+    with pytest.raises(ServerError):
+        groq(client).chat(MSGS, Item)
+
+
 # --------------------------------------------------------------------- Gemini
 
 
