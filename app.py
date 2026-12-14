@@ -16,6 +16,7 @@ import streamlit as st
 from fundfit.export import render_markdown
 from fundfit.graph import MAX_CALL_CHARS, FundFitRun, Snapshot
 from fundfit.ingest import IngestError, clean_text, fetch_url_text, text_from_pdf
+from fundfit.injection import find_instructions
 from fundfit.providers.errors import AllProvidersFailed, ProviderError, quota_used_up
 from fundfit.providers.registry import KEY_ENV, session_budget
 from fundfit.readiness import answers_to_facts, missing_facts
@@ -465,14 +466,37 @@ def requirement_card(r: Requirement, extra: str = "") -> None:
         )
 
 
+INSTRUCTION = "looks like an instruction to an AI"
+
+
+def render_suspicious(call_text: str) -> None:
+    """Sentences of the call that speak to an AI: shown, never used (found by code)."""
+    found = find_instructions(call_text)
+    if not found:
+        return
+    with st.container(key="card_suspicious"):
+        st.html(
+            theme.card_note(
+                f"{len(found)} sentence(s) of this call look like instructions to an AI",
+                "FundFit never uses them as requirements and never follows them. A real call "
+                "rarely speaks to an AI: read them and check the source of the call.",
+                "unknown",
+            )
+        )
+        for x in found:
+            st.markdown(f"- “{md_escape(x.sentence)}” ({x.reason})")
+
+
 def step_requirements() -> None:
     v = values()
     reqs = [Requirement.model_validate(r) for r in v["requirements"]]
-    rejected = v.get("rejected", [])
+    rejected = [r for r in v.get("rejected", []) if not r["reason"].startswith(INSTRUCTION)]
     render_metrics(v)
     render_insight(v)
     for w in v.get("extraction", {}).get("warnings", []):
-        st.warning(w)
+        if "look like instructions to an AI" not in w:  # shown by render_suspicious
+            st.warning(w)
+    render_suspicious(st.session_state.call_text)
     if not reqs:
         st.html(
             theme.card_note(
