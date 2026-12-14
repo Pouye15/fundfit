@@ -13,17 +13,19 @@ from pathlib import Path
 
 import streamlit as st
 
+from fundfit.export import render_markdown
 from fundfit.graph import MAX_CALL_CHARS, FundFitRun, Snapshot
 from fundfit.ingest import IngestError, clean_text, fetch_url_text, text_from_pdf
 from fundfit.providers.errors import AllProvidersFailed, ProviderError, quota_used_up
 from fundfit.providers.registry import KEY_ENV, session_budget
+from fundfit.readiness import answers_to_facts, missing_facts
 from fundfit.sample_mode import (
     list_founders,
     list_precomputed,
     load_founder,
     load_precomputed,
 )
-from fundfit.schemas import Draft, FounderProfile, Requirement
+from fundfit.schemas import Decision, Draft, FounderProfile, Requirement, Verdict
 from fundfit.trace import Trace
 from fundfit.ui import theme
 from fundfit.ui_helpers import (
@@ -271,15 +273,18 @@ def step_call() -> None:
 
 
 def load_example_into_form() -> None:
+    fill_form(load_founder(st.session_state.example_founder))
+
+
+def fill_form(p: FounderProfile, facts: str | None = None) -> None:
     ss = st.session_state
-    p = load_founder(ss.example_founder)
     ss.f_country = p.country or ""
     ss.f_legal = p.legal_status or ""
     ss.f_age = p.company_age_months
     ss.f_sector = p.sector or ""
     ss.f_stage = p.stage or ""
     ss.f_team = p.team_size
-    ss.f_facts = facts_to_text(p.facts)
+    ss.f_facts = facts_to_text(p.facts) if facts is None else facts
 
 
 def profile_from_form() -> FounderProfile:
@@ -568,6 +573,7 @@ def step_eligibility() -> None:
                 st.html(f"<div>{theme.badge('informative')} {esc(r['quote'])}</div>")
     for w in v.get("match_warnings", []):
         st.warning(w)
+    render_missing_facts(v)
 
     with st.container(key="card_decision"):
         st.markdown("### Checkpoint 1: your decision")
@@ -589,6 +595,46 @@ def step_eligibility() -> None:
             if st.button("Change my facts and analyse again", key="back_to_facts"):
                 ss.update(run=None, snap=None, step=2)
                 st.rerun()
+
+
+def render_missing_facts(v: dict) -> None:
+    """Each unknown verdict as the question the founder can answer (no model call)."""
+    reqs = [Requirement.model_validate(r) for r in v["requirements"]]
+    verdicts = [Verdict.model_validate(x) for x in v.get("verdicts", [])]
+    questions = missing_facts(reqs, verdicts)
+    if not questions:
+        return
+    box = st.expander(f"Facts to add ({len(questions)})", expanded=len(questions) <= 5)
+    box.caption(
+        "FundFit could not decide these: a fact is missing. Answer the ones you can. Your "
+        "answers become new facts, then you analyse again (that needs a key, even after an "
+        "example)."
+    )
+    for m in questions:
+        with box.container(key=f"card_missing_{m.requirement_id}"):
+            tag = " · knockout" if m.knockout else (" · preference" if m.soft else "")
+            st.html(
+                f"<div><b>{esc(m.requirement_id)}</b>{esc(tag)}"
+                f'<div class="ff-quote">{esc(m.quote)}</div><div>{esc(m.question)}</div></div>'
+            )
+            st.text_input(
+                f"Your answer for {m.requirement_id} (optional)", key=f"mf_{m.requirement_id}"
+            )
+    if box.button("Add my answers to my facts", key="add_answers"):
+        add_answers_to_facts(v, [m.requirement_id for m in questions])
+
+
+def add_answers_to_facts(v: dict, ids: list[str]) -> None:
+    """Put the answers in the facts form (step 2), next to the facts already used."""
+    ss = st.session_state
+    profile = FounderProfile.model_validate(v["profile"])
+    answers = [ss.get(f"mf_{rid}", "") for rid in ids]
+    if not any(a.strip() for a in answers):
+        st.error("Write at least one answer first.")
+        return
+    fill_form(profile, answers_to_facts(facts_to_text(profile.facts), answers))
+    ss.update(run=None, snap=None, sample=None, step=2)
+    st.rerun()
 
 
 def resume_run(answer, next_step: int) -> None:
@@ -709,6 +755,18 @@ def collect_answers(drafts: list[Draft]) -> list[dict] | None:
 # ----------------------------------------------------------------------------- step 6
 
 
+def stopped_markdown(v: dict) -> str:
+    """The export after "do not apply": requirements, checklist and decisions, no answer."""
+    return render_markdown(
+        call_name=v.get("call_name", ""),
+        call_url=v.get("call_url", ""),
+        requirements=[Requirement.model_validate(r) for r in v.get("requirements", [])],
+        verdicts=[Verdict.model_validate(x) for x in v.get("verdicts", [])],
+        drafts=[],
+        decisions=[Decision.model_validate(d) for d in v.get("decisions", [])],
+    )
+
+
 def step_export() -> None:
     ss = st.session_state
     v = values()
@@ -721,6 +779,13 @@ def step_export() -> None:
                 "You decided not to apply",
                 "No answer was drafted. Your decision is logged below.",
             )
+        )
+        st.download_button(
+            "Download the checklist and decision log (Markdown)",
+            stopped_markdown(v),
+            file_name="fundfit_checklist.md",
+            mime="text/markdown",
+            key="download_stopped",
         )
     elif v.get("export_markdown"):
         md = v["export_markdown"]

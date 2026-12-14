@@ -6,7 +6,10 @@ from collections.abc import Sequence
 from datetime import UTC, datetime
 
 from .checks import exportable
+from .readiness import checklist, missing_facts
 from .schemas import Decision, Draft, Requirement, Verdict
+
+STATUS_WORD = {"met": "met", "not_met": "not met", "unknown": "unknown"}
 
 
 def _cell(text: str) -> str:
@@ -48,6 +51,7 @@ def render_markdown(
     if dates:
         lines += ["Key dates (informative, not compared with facts):", ""]
         lines += [f"- {r.quote}" for r in dates] + [""]
+    lines += readiness_lines(requirements, verdicts)
 
     approved = [d for d in drafts if d.status in ("approved", "edited")]
     removed = 0
@@ -70,6 +74,7 @@ def render_markdown(
             "",
         ]
 
+    lines += requirement_table(requirements, verdicts)
     lines += ["## Decision log", "", "| Time (UTC) | Checkpoint | About | Choice | Note |",
               "| --- | --- | --- | --- | --- |"]  # fmt: skip
     for d in decisions:
@@ -85,3 +90,48 @@ def render_markdown(
             "",
         ]
     return "\n".join(lines)
+
+
+def readiness_lines(requirements: Sequence[Requirement], verdicts: Sequence[Verdict]) -> list[str]:
+    """Checklist and missing-fact questions. Lists only: the founder decides."""
+    c = checklist(requirements, verdicts)
+    by_id = {r.id: r for r in requirements}
+    lines = ["## Before applying: checklist", ""]
+
+    def group(title: str, ids: list[str]) -> None:
+        if ids:
+            lines.extend([f"{title}:", ""])
+            lines.extend(f"- {i}: {_cell(by_id[i].quote)}" for i in ids)
+            lines.append("")
+
+    group("Knockout requirements judged not met", c.blocking)
+    group("Other requirements judged not met", c.not_met)
+    group("Documents to prepare", c.documents)
+    questions = missing_facts(requirements, verdicts)
+    if questions:
+        lines += ["Facts to add (each one is a requirement FundFit could not decide):", ""]
+        lines += [
+            f"- {m.requirement_id}{' (knockout)' if m.knockout else ''}: {m.question}"
+            for m in questions
+        ]
+        lines.append("")
+    lines += [f"{len(c.met)} requirement(s) judged met.", ""]
+    return lines
+
+
+def requirement_table(
+    requirements: Sequence[Requirement], verdicts: Sequence[Verdict]
+) -> list[str]:
+    """Every requirement with its exact quote, the verdict and the facts it cites."""
+    by_req = {v.requirement_id: v for v in verdicts}
+    lines = ["## Requirements and evidence", "",
+             "| Id | Kind | Exact quote from the call | Verdict | Facts cited |",
+             "| --- | --- | --- | --- | --- |"]  # fmt: skip
+    for r in requirements:
+        v = by_req.get(r.id)
+        status = v.status if v else "unknown"
+        verdict = "informative" if r.informative else STATUS_WORD[status]
+        cited = ", ".join(v.fact_ids) if v and v.fact_ids else ""
+        kind = r.kind + (", preference" if r.soft else "")
+        lines.append(f"| {r.id} | {kind} | {_cell(r.quote)} | {verdict} | {cited} |")
+    return [*lines, ""]

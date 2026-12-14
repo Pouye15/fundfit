@@ -314,6 +314,22 @@ the two models agree on 59/105 requirements (56%). Missing-fact test: 23/29 verd
 - A live analysis shows each finished step and says it takes about 1 to 5 minutes.
 - Warnings are plain sentences; provider details stay in the trace and the server log.
 
+### Missing facts and checklist (2026-12-14)
+
+- `fundfit/readiness.py`, no model call. Each `unknown` verdict (or a requirement with no
+  verdict) becomes one question for the founder, knockouts first. Dates never become questions.
+- Step 4 shows these questions in a "Facts to add (n)" panel with one input each, folded when
+  there are more than 5. "Add my answers to my facts" adds the answers as new fact lines and
+  goes back to step 2; a new analysis is needed to use them.
+- Number of questions in the 15 stored examples: 3 to 4 (Google for Startups Africa,
+  Seedstars), 12 to 14 (YC), 14 to 16 (Villgro), 28 to 30 (TEF).
+- The Markdown export now has "Before applying: checklist" (knockouts not met, others not met,
+  documents, facts to add, count met) and "Requirements and evidence" (exact quote, verdict,
+  facts cited per requirement). The export is also offered after "Do not apply".
+- Whether the questions help a founder fill the gaps faster: not measured.
+- Sample-mode walk-through: 0 accessibility violations on steps 1 and 3 to 6, 0 outside
+  requests, 18.2 s for the whole flow.
+
 ## Resume commands
 
 ```bash

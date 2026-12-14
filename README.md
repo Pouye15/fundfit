@@ -28,6 +28,7 @@ call (text, PDF, web page) ─► extract (2 models) ─► merge ─► match �
 | Extract | two models, independently | a quote that is not in the call text is dropped |
 | Merge | code | one model only = "to confirm" |
 | Match | a model | no valid fact cited = `unknown`; dates are not compared |
+| Missing facts | code | each `unknown` verdict becomes a question for the founder; no advice |
 | Checkpoint 1 | **the founder** | a reason is required |
 | Draft | a model | receives only the founder's facts |
 | Check | code | numbers, names, currencies and months must be in the cited facts |

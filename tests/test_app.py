@@ -126,3 +126,28 @@ def test_used_up_quota_says_so_and_offers_the_examples(app, monkeypatch):
     assert "No requirement found" not in _texts(app)
     _button(app, "open_examples").click().run()
     assert any(b.key == "load_sample" for b in app.button)
+
+
+def test_unknown_verdicts_become_questions_and_answers_go_back_to_the_facts(app):
+    _load_sample(app)
+    _button(app, "to_eligibility").click().run()
+    inputs = [t for t in app.text_input if t.key and t.key.startswith("mf_")]
+    assert inputs, "the stored example has unknown verdicts, so questions must be shown"
+    assert any(e.label.startswith("Facts to add") for e in app.expander)
+    _button(app, "add_answers").click().run()
+    assert any("at least one answer" in e.value for e in app.error)
+    first = next(t for t in app.text_input if t.key == inputs[0].key)  # the tree was rebuilt
+    first.set_value("We are registered in Senegal since 2023.")
+    _button(app, "add_answers").click().run()
+    assert not app.exception
+    assert app.session_state["step"] == 2
+    assert app.session_state["f_facts"].endswith("We are registered in Senegal since 2023.")
+
+
+def test_do_not_apply_still_offers_the_checklist(app):
+    _load_sample(app)
+    _button(app, "to_eligibility").click().run()
+    next(r for r in app.radio if r.key == "c1_choice").set_value("Do not apply")
+    next(t for t in app.text_input if t.key == "c1_note").set_value("Not a fit.")
+    _button(app, "c1_submit").click().run()
+    assert app.get("download_button")
