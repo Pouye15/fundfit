@@ -1,6 +1,7 @@
 import { Check, ChevronRight, Circle, Lock, ShieldAlert } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { cn } from '../lib/cn'
+import { navigate } from '../route'
 import { useApp, type Step } from '../state'
 import { Button } from './ui/button'
 import { Disclosure } from './ui/disclosure'
@@ -77,6 +78,18 @@ function Menu() {
         </div>
       </Disclosure>
       <Button onClick={() => void app.startOver()}>Start over</Button>
+      <Button variant="ghost" asChild>
+        <a
+          href="/"
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+            e.preventDefault()
+            navigate('/')
+          }}
+        >
+          About FundFit (home page)
+        </a>
+      </Button>
     </div>
   )
 }

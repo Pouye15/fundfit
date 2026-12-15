@@ -73,6 +73,11 @@ docker build -f Dockerfile.web -t fundfit-web . && docker run --rm -p 8000:8000 
 The two interfaces call the same graph and give the same results; see
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The Streamlit app is the fallback.
 
+In the web interface, `/` is a home page (what FundFit does, how it works, why a person stays
+in charge, what was measured and its limits) and `/app` is the application. The button
+**Try the fictional example** on the home page opens `/app?example`, which starts the sample
+run by itself. `/api/health` and the rest of the API are unchanged.
+
 Docker (same app, hosted settings):
 
 ```bash

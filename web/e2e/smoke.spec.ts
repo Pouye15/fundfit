@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 /** One full pass on the fictional example: no key, no model call, both checkpoints. */
 async function openExample(page: Page) {
-  await page.goto('/')
+  await page.goto('/app')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('1. Give the funding call')
   await page.getByRole('button', { name: 'Try the fictional example' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('3. Requirements found in the call')
@@ -67,7 +67,7 @@ test('"do not apply" stops before any draft', async ({ page }) => {
 })
 
 test('the call, facts and own key are kept in memory only', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app')
   await page.getByLabel('Text of the call').fill('Applicants must be registered in France.')
   await page.getByRole('button', { name: 'Continue to the founder facts' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('2. Founder facts')
