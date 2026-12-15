@@ -13,6 +13,12 @@
     font-family: var(--font-sans);
     line-height: 1.5;
   }
+  /* The notice of a precomputed example sticks to the top: leave room for it when the page scrolls to an element. */
+  @media (min-width: 40rem) {
+    html {
+      scroll-padding-top: 6rem;
+    }
+  }
   /* A keyboard user always sees where they are. */
   :focus-visible {
     outline: 3px solid var(--color-accent-soft);

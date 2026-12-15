@@ -44,7 +44,7 @@ export function SampleBanner({ sample }: { sample: NonNullable<State['sample']> 
   return (
     <aside
       aria-label="Precomputed example notice"
-      className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-card border border-preference bg-card px-4 py-2 text-sm"
+      className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-card border border-preference bg-card px-4 py-2 text-sm sm:sticky sm:top-0 sm:z-10 sm:shadow-[0_0_0_6px_var(--color-bg)]"
     >
       <StatusBadge kind="preference" word="Precomputed example" />
       <span>
