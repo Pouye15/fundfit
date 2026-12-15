@@ -109,6 +109,17 @@ docker build -f Dockerfile.web -t fundfit-web . && docker run --rm -p 8000:8000 
                              # http://localhost:8000 (web interface)
 ```
 
+## Addresses of the web interface
+
+- `/`: home page. `/app`: the application. `/app?example`: the application, with the fictional
+  example started. Any other path shows the home page. `/api/health` and the API are the same
+  as before; the host's health check keeps working.
+- The home page asks `/api/health` once in the background when it opens, so that a sleeping free
+  host starts waking up while the visitor reads.
+- The sharing preview (Open Graph tags in `web/index.html`) points to
+  `https://fundfit-2ocq.onrender.com/og.png`, an image of the repository (`web/public/og.png`,
+  1200 x 630, no real data). If the service address changes, change that one line.
+
 ## After deploying, check
 
 - The banner "Demo data only" is visible.

@@ -101,6 +101,34 @@ TypeScript, Tailwind, Radix parts). The agent code is unchanged; Streamlit is un
 - Not yet checked: a hosted deployment (Render free plan, see DEPLOY.md, option C) and a live
   analysis through the page with a real key.
 
+### Home page (branch landing-page, 2026-12-15)
+
+`/` is now a home page and the application moved to `/app`. The agent, the API and
+`/api/health` are unchanged; Streamlit is untouched.
+
+- Content: what FundFit does, the problem, how it works (four steps and a small SVG drawing of
+  the real pipeline), the two checkpoints, and the measures with their limits. Every figure comes
+  from `eval/REPORT.md`, `docs/MODELS_AND_COST.md` or `docs/TIME_SAVED.md`; the time-saved
+  figure sits next to its weak-evidence note. No link to the repository (it is private).
+- Behaviour: the main button opens `/app?example`, which starts the sample run and then drops
+  the flag from the address. Any unknown path shows the home page. The page asks `/api/health`
+  once in the background and shows nothing if that fails. Motion is a short rise on the first
+  screen and a fade on later sections; with "reduce motion" nothing moves and nothing is hidden.
+- Size (production build, gzip -9): before, one script of 105.9 KB and 4.3 KB of CSS. After, the
+  home page loads 89.9 KB of script and 5.2 KB of CSS; `/app` loads those plus 23.2 KB of
+  application code, 113.1 KB in all, which is 7.2 KB more than before. The home page has no
+  third-party request.
+- Checks run on 2026-12-15 (local production build): Python 370 tests, 7 unit tests of the page,
+  Playwright 30 runs (9 new ones on the home page: content, head tags, no outside request,
+  no unbacked claim, the example from one click, keyboard, section link and no sideways scroll,
+  reduced motion, failed health request, direct `/app` and `/app?example`); axe-core finds 0
+  violations at 1280 px and 360 px, with and without reduced motion; Lighthouse mobile on the
+  home page, three runs: performance 100, accessibility 100, best practices 100, SEO 100,
+  largest contentful paint 0.8 s, layout shift 0. The Docker image builds, starts with
+  `FUNDFIT_HOSTED=1`, serves `/`, `/app`, `/og.png` and `/api/health`, runs the example from the
+  home page and holds no secret.
+- Not checked: the hosted service (the branch is not deployed) and real users.
+
 ## Measurements (provider check, 2026-12-11, sample call of 3,779 characters)
 
 | Provider | Model | Result |
