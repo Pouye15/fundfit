@@ -107,13 +107,16 @@ export function Shell({ title, children }: { title: string; children: ReactNode 
         Skip to the main content
       </a>
       <aside className="hidden border-r border-border bg-card p-4 lg:block" aria-label="Navigation">
-        <div className="mb-3 text-2xl font-bold">
-          Fund<span className="text-accent-soft">Fit</span>
+        {/* Stays on screen while a long step scrolls: the person keeps seeing where they are. */}
+        <div className="sticky top-4 max-h-[calc(100vh-2rem)] overflow-y-auto">
+          <div className="mb-3 text-2xl font-bold">
+            Fund<span className="text-accent-soft">Fit</span>
+          </div>
+          <nav aria-label="Progress">
+            <Stepper steps={steps} current={app.step} />
+          </nav>
+          <Menu />
         </div>
-        <nav aria-label="Progress">
-          <Stepper steps={steps} current={app.step} />
-        </nav>
-        <Menu />
       </aside>
       <div className="min-w-0 p-3 sm:p-5">
         <header className="mb-4 rounded-card border border-border bg-card px-4 py-2">

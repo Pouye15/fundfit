@@ -54,6 +54,17 @@ test('example from the first click to the export, with both human checkpoints', 
   await expect(page.getByText('Precomputed example: no model was called in this session.')).toBeVisible()
 })
 
+test('the notice and the steps stay on screen while a long step scrolls', async ({ page, viewport }) => {
+  test.skip((viewport?.width ?? 0) < 1024, 'the side bar and the sticky notice are for wide screens')
+  await openExample(page)
+  await page.getByRole('button', { name: 'Continue to eligibility', exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('4. Eligibility')
+  await page.getByRole('button', { name: 'Confirm my decision' }).scrollIntoViewIfNeeded()
+  await expect(page.getByRole('button', { name: 'Confirm my decision' })).toBeInViewport()
+  await expect(page.getByText('Precomputed example', { exact: true })).toBeInViewport()
+  await expect(page.getByRole('navigation', { name: 'Progress' })).toBeInViewport()
+})
+
 test('"do not apply" stops before any draft', async ({ page }) => {
   await openExample(page)
   await page.getByRole('button', { name: 'Continue to eligibility', exact: true }).click()
