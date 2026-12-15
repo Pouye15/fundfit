@@ -705,3 +705,32 @@ def test_the_export_files_exist_only_when_they_should():
             ics.text.startswith("BEGIN:VCALENDAR")
             and "attachment" in ics.headers["content-disposition"]
         )
+
+
+def test_a_failed_job_keeps_its_message_in_the_state_for_pages_that_lost_the_stream():
+    def no_quota(env, trace, **kwargs):
+        quota = RateLimited("groq: HTTP 429: tokens per day (TPD)", 3600)
+        chain = FallbackChain([FakeProvider("groq", script=[quota])], sleep=lambda s: None)
+        return Deps(extractors=[chain], matcher=chain, drafter=chain, trace=trace)
+
+    client, _ = make(deps_factory=no_quota)
+    sid = new_session(client)
+    put_form_and_call(client, sid)
+    client.post(f"/api/sessions/{sid}/analyse", json={})
+    job = settle(client, sid)["job"]
+    assert job["state"] == "error" and job["offer_examples"] is True
+    assert "quota of this demo is used up" in job["error"]
+
+
+def test_the_checked_in_api_description_and_tokens_are_up_to_date():
+    """``make web-types`` and ``make web-tokens`` rewrite these files from the code."""
+    import importlib.util
+
+    def load(name):
+        spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    assert (ROOT / "web" / "openapi.json").read_text() == load("export_openapi").render()
+    assert (ROOT / "web" / "src" / "tokens.css").read_text() == load("export_tokens").render()

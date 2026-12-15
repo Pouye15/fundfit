@@ -198,7 +198,15 @@ def build_state(s: Session, now: date | None = None) -> StateOut:
         call_url=v.get("call_url") or s.call_url,
         call_characters=len(s.call_text),
         sample=SampleInfo(**s.sample) if s.sample else None,
-        job=JobInfo(job_id=job.id, kind=job.kind, state=job.state) if job else None,
+        job=JobInfo(
+            job_id=job.id,
+            kind=job.kind,
+            state=job.state,
+            error=job.error,
+            offer_examples=job.offer_examples,
+        )
+        if job
+        else None,
         requirements=[req_out(r) for r in reqs],
         informative=[req_out(r) for r in reqs if r.informative],
         rejected=[RejectedOut(**r) for r in rejected],

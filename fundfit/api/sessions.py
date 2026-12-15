@@ -37,6 +37,8 @@ class Job:
     events: list[dict] = field(default_factory=list)
     state: str = "running"  # running | done | error
     finished: float | None = None
+    error: str | None = None
+    offer_examples: bool = False
     _lock: threading.Lock = field(default_factory=threading.Lock)
 
     def emit(self, type_: str, **data) -> None:
@@ -54,6 +56,7 @@ class Job:
 
     def fail(self, message: str, *, offer_examples: bool = False, clock=time.monotonic) -> None:
         self.finished = clock()
+        self.error, self.offer_examples = message, offer_examples
         self.state = "error"
         self.emit("error", message=message, offer_examples=offer_examples)
 

@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-bg);
+  }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  /* A keyboard user always sees where they are. */
+  :focus-visible {
+    outline: 3px solid var(--color-accent-soft);
+    outline-offset: 2px;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  /* Nothing moves for people who ask for less motion (and nothing needs to move). */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full min-h-11 rounded-[10px] border border-control bg-bg px-3 py-2 text-text;
+  }
+  .field::placeholder {
+    color: var(--color-text-2);
+  }
+  /* A highlighted quote in the text of the call. */
+  .mark-high {
+    background: var(--color-mark-high);
+    border-bottom: 2px solid var(--color-accent-soft);
+  }
+  .mark-medium {
+    background: var(--color-mark-medium);
+    border-bottom: 2px dashed var(--color-unknown);
+  }
+  .mark-soft {
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+}
+
+@utility sr-only-focusable {
+  &:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

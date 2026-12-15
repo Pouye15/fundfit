@@ -277,6 +277,8 @@ class JobInfo(BaseModel):
     job_id: str
     kind: Literal["analyse", "draft"]
     state: Literal["running", "done", "error"]
+    error: str | None = None
+    offer_examples: bool = False
 
 
 class StateOut(BaseModel):
