@@ -38,6 +38,9 @@ test('example from the first click to the export, with both human checkpoints', 
   await page.getByRole('button', { name: 'Finish my review' }).click()
   await expect(page.getByRole('alert')).toContainText('Nothing is automatic')
   const groups = page.getByRole('radiogroup')
+  // Once the flagged answer has a choice, the message about it disappears.
+  await groups.nth(0).getByRole('radio', { name: 'Approve' }).check()
+  await expect(page.getByRole('alert')).toHaveCount(0)
   const n = await groups.count()
   for (let i = 0; i < n; i++) {
     await groups.nth(i).getByRole('radio', { name: 'Approve' }).check()

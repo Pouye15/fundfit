@@ -228,7 +228,15 @@ export function DraftsStep() {
               draft={d}
               facts={facts}
               value={decisions[i] ?? { action: null, note: '', edits: [] }}
-              onChange={(v) => setDecisions((all) => all.map((x, k) => (k === i ? v : x)))}
+              onChange={(v) => {
+                setDecisions((all) => all.map((x, k) => (k === i ? v : x)))
+                // The message was about this answer: once it is fixed, the message must go too.
+                const fixed = v.action !== null && (v.action !== 'edit' || v.edits.some((e) => e.text.trim()))
+                if (missing === i && fixed) {
+                  setMissing(null)
+                  setError('')
+                }
+              }}
               missing={missing === i}
             />
           ))}
