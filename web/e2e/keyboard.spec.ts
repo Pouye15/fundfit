@@ -4,7 +4,8 @@ import { expect, test } from '@playwright/test'
 test('keyboard only: example, both checkpoints, export', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'keyboard run is done once, on the desktop project')
   const h1 = page.getByRole('heading', { level: 1 })
-  await page.goto('/')
+  await page.goto('/app')
+  await expect(h1).toHaveText('1. Give the funding call') // the application code is loaded on demand
 
   // The first Tab lands on the skip link, the next ones on the menu, then the page.
   await page.keyboard.press('Tab')

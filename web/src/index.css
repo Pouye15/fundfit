@@ -38,6 +38,47 @@
 }
 
 @layer components {
+  /* Home page. Motion is light and only runs when the visitor has not asked for less. */
+  .hero-glow {
+    background: radial-gradient(ellipse 70% 600px at 25% 0%, rgb(125 122 181 / 0.16), transparent 70%) no-repeat;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+    .hero-in {
+      animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .hero-in:nth-child(2) {
+      animation-delay: 0.08s;
+    }
+    .hero-in:nth-child(3) {
+      animation-delay: 0.16s;
+    }
+    .hero-in:nth-child(4) {
+      animation-delay: 0.24s;
+    }
+    .reveal {
+      transition:
+        opacity 0.6s ease,
+        transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .reveal-hidden {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   .field {
     @apply w-full min-h-11 rounded-[10px] border border-control bg-bg px-3 py-2 text-text;
   }

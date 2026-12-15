@@ -13,7 +13,7 @@ test('a pasted call is analysed, reviewed and exported', async ({ page }) => {
       return original.apply(this, args as [])
     }
   })
-  await page.goto('/')
+  await page.goto('/app')
   await page
     .getByLabel('Text of the call')
     .fill(
@@ -67,7 +67,7 @@ test('a pasted call is analysed, reviewed and exported', async ({ page }) => {
 })
 
 test('a failed step says what happened, keeps the data and can be tried again', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/app')
   await page.getByLabel('Text of the call').fill('Applicants must be registered in France.')
   await page.getByRole('button', { name: 'Continue to the founder facts' }).click()
   await page.getByLabel('Facts, one per line').fill('We are registered in France.')

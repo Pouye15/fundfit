@@ -1,4 +1,5 @@
 import { TriangleAlert } from 'lucide-react'
+import { useEffect } from 'react'
 import { ProgressPanel, SampleBanner } from './components/common'
 import { Shell } from './components/Shell'
 import { Button } from './components/ui/button'
@@ -9,6 +10,7 @@ import { ExportStep } from './features/ExportStep'
 import { FactsStep } from './features/FactsStep'
 import { RequirementsStep } from './features/RequirementsStep'
 import { TraceView } from './features/TraceView'
+import { clearExampleFlag, wantsExample } from './route'
 import { useApp, type Step } from './state'
 
 const TITLES: Record<Step, string> = {
@@ -56,6 +58,14 @@ function Notice() {
 
 export function App() {
   const app = useApp()
+  // `/app?example` (the home page button) starts the fictional example as soon as the list of
+  // examples has arrived. The flag is removed first, so a reload does not start it again.
+  const { samples, trySample } = app
+  useEffect(() => {
+    if (!wantsExample() || samples.length === 0) return
+    clearExampleFlag()
+    void trySample()
+  }, [samples, trySample])
   // A step after the call needs a result held by the server. Without one, start at the call.
   const step: Step = app.step >= 3 && !app.state ? (app.call ? 2 : 1) : app.step
   const trace = app.view === 'trace'
