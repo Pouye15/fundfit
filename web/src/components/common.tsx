@@ -1,5 +1,5 @@
 import { CalendarPlus, Coins, LoaderCircle } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import type { Cost, Req, State } from '../api/client'
 import { cn } from '../lib/cn'
 import { parseMarkdown } from '../lib/markdown'
@@ -78,8 +78,15 @@ export function Quote({ children }: { children: ReactNode }) {
 
 export function ProgressPanel({ progress }: { progress: Progress }) {
   const u = progress.usage
+  const ref = useRef<HTMLElement>(null)
+  // The panel sits at the top of the page, but "Analyse the call" is at the bottom of a long form:
+  // without this the page seems to do nothing while the analysis runs.
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ref.current?.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' })
+  }, [])
   return (
-    <section role="status" aria-live="polite" className="rounded-card border border-accent bg-card p-4">
+    <section ref={ref} role="status" aria-live="polite" className="rounded-card border border-accent bg-card p-4">
       <h2 className="m-0 flex items-center gap-2 text-lg font-semibold">
         <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" size={20} />
         {progress.title}…

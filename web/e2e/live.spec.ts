@@ -4,6 +4,15 @@ import { expect, test } from '@playwright/test'
  * progress, the flagged sentence, the edit and the cost panel, which the examples cannot show. */
 test('a pasted call is analysed, reviewed and exported', async ({ page }) => {
   const h1 = page.getByRole('heading', { level: 1 })
+  // Remember which live regions the page scrolled into view.
+  await page.addInitScript(() => {
+    const seen: string[] = ((window as unknown as { __scrolled: string[] }).__scrolled = [])
+    const original = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = function (...args) {
+      seen.push(`${this.getAttribute('role')}:${this.getAttribute('aria-live')}`)
+      return original.apply(this, args as [])
+    }
+  })
   await page.goto('/')
   await page
     .getByLabel('Text of the call')
@@ -21,6 +30,8 @@ test('a pasted call is analysed, reviewed and exported', async ({ page }) => {
   await page.getByRole('button', { name: 'Analyse the call' }).click()
 
   await expect(h1).toHaveText('3. Requirements found in the call')
+  // The progress panel was brought into view when the analysis started.
+  expect(await page.evaluate(() => (window as unknown as { __scrolled: string[] }).__scrolled)).toContain('status:polite')
   await expect(page.getByText('Precomputed example', { exact: true })).toHaveCount(0) // this one is live
   // The invented quote was dropped by code and is listed, never shown as a requirement.
   await page.getByRole('button', { name: /Quotes that could not be found in the call/ }).click()
