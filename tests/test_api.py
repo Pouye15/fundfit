@@ -25,6 +25,7 @@ from fundfit.api import create_app  # noqa: E402
 from fundfit.api.app import MAX_PDF_BYTES  # noqa: E402
 from fundfit.api.sessions import SessionStore  # noqa: E402
 from fundfit.graph import Deps, FundFitRun  # noqa: E402
+from fundfit.providers.base import Services  # noqa: E402
 from fundfit.providers.chain import FallbackChain  # noqa: E402
 from fundfit.providers.errors import RateLimited, ServerError  # noqa: E402
 from fundfit.providers.fake import FakeProvider  # noqa: E402
@@ -252,25 +253,28 @@ def _sentences(*items):
 def scripted_deps(trace=None):
     """Extractor A proposes a wrong quote, B returns malformed JSON first, the matcher cites a
     fact that does not exist, the first drafter is down and an invented number is drafted."""
+    services = Services(observer=trace)  # the trace and the cost panel see every fake call
     a = FakeProvider(
-        "groq", "a",
+        "groq", "a", services=services,
         script=[_extraction(("eligibility", Q_REG), ("eligibility", Q_AGE),
                             ("knockout", Q_SIZE), ("knockout", Q_FAKE))],
     )  # fmt: skip
     b = FakeProvider(
-        "openrouter", "b",
+        "openrouter", "b", services=services,
         script=[
             "Sure, here is the JSON!",
             _extraction(("eligibility", Q_REG), ("knockout", Q_SIZE)),
         ],
     )  # fmt: skip
     m = FakeProvider(
-        "groq", "m",
+        "groq", "m", services=services,
         script=[_verdicts(("R1", "met", ["F3"]), ("R2", "met", ["F99"]), ("R3", "met", ["F4"]))],
     )  # fmt: skip
-    down = FakeProvider("groq", "d1", script=[ServerError("500"), ServerError("500")])
+    down = FakeProvider(
+        "groq", "d1", script=[ServerError("500"), ServerError("500")], services=services
+    )
     up = FakeProvider(
-        "openrouter", "d2",
+        "openrouter", "d2", services=services,
         script=[
             _sentences(("We build a mobile payments app for market traders in Dakar.", ["F1"])),
             _sentences(
