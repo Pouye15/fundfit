@@ -119,9 +119,9 @@ TypeScript, Tailwind, Radix parts). The agent code is unchanged; Streamlit is un
   application code, 113.1 KB in all, which is 7.2 KB more than before. The home page has no
   third-party request.
 - Checks run on 2026-12-15 (local production build): Python 370 tests, 7 unit tests of the page,
-  Playwright 30 runs (9 new ones on the home page: content, head tags, no outside request,
+  Playwright 30 runs and 1 skipped (10 new tests on the home page: content, head tags, no outside request,
   no unbacked claim, the example from one click, keyboard, section link and no sideways scroll,
-  reduced motion, failed health request, direct `/app` and `/app?example`); axe-core finds 0
+  reduced motion, fade-in with normal motion, failed health request, direct `/app` and `/app?example`, unknown path and the link back); axe-core finds 0
   violations at 1280 px and 360 px, with and without reduced motion; Lighthouse mobile on the
   home page, three runs: performance 100, accessibility 100, best practices 100, SEO 100,
   largest contentful paint 0.8 s, layout shift 0. The Docker image builds, starts with
