@@ -14,6 +14,7 @@ Hackathon project. State and next steps: [docs/DEVLOG.md](docs/DEVLOG.md). Measu
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | diagram, what each step does, guard rails |
 | [docs/RESPONSIBLE_AI.md](docs/RESPONSIBLE_AI.md) | data, privacy, human judgment, limits, bias, failure cases |
 | [docs/MODELS_AND_COST.md](docs/MODELS_AND_COST.md) | models used at run time, calls and tokens per run, frugality |
+| [docs/TIME_SAVED.md](docs/TIME_SAVED.md) | time-saved estimate, inputs and limits |
 | [docs/TIME_STUDY.md](docs/TIME_STUDY.md) | protocol and sheet to time independent reviewers |
 | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | 3-minute demo |
 
