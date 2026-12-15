@@ -131,18 +131,18 @@ TypeScript, Tailwind, Radix parts). The agent code is unchanged; Streamlit is un
 
 ### Screenshots of the web interface (branch screenshots, 2026-12-15)
 
-New pictures of the hosted demo in `docs/images/` (seven files, 2.7 MB in all): home page,
-requirements, hidden-instruction warning, eligibility, drafts, cost and trace, and a 390 px phone
-view. They were taken by a script that wakes the host, then clicks through the fictional example
-with a real mouse and keyboard (the script is kept outside the repository). Desktop pictures are
-1500 x 1000, made from a 2x capture scaled down; some use a larger window (1800 or 2000 px wide)
-so that the notice "Precomputed example" and the subject of the picture are in the same frame.
-Metadata is stripped. No picture shows a key, an address or a local path.
+New pictures of the hosted demo in `docs/images/` (eight files): home page, requirements,
+hidden-instruction warning, eligibility, checkpoint 1, drafts, key dates, and a 390 px phone view.
+A script wakes the host, then clicks through the fictional example with a real mouse and keyboard
+(the script is kept outside the repository). Desktop pictures are 1500 x 1000, made from a 2.5x
+capture of a window between 640 and 1320 px wide, cropped where needed and scaled down, so that the
+text stays readable in a small gallery. Metadata is stripped. No picture shows a key, an address or
+a local path.
 
-- Observation: the notice "Precomputed example" is at the top of every screen and scrolls away.
-  On step 4 the key dates and checkpoint 1 are far below it, so no picture can show both. Those
-  two pictures were left out of the repository and the gallery. A notice that stays in view
-  would make them possible.
+- A first set could not show the notice "Precomputed example" together with the key dates or
+  checkpoint 1, because the notice scrolled away. The notice and the list of steps now stay on
+  screen, and both pictures are in the set.
+- The cost screen is not pictured: a precomputed example makes no model call, so it shows zeros.
 - `docs/screenshots/web_*.png` (older pictures of the web interface) are no longer linked from
   the README.
 

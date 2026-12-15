@@ -94,21 +94,23 @@ Screenshots of the wizard (sample data) are in `docs/screenshots/`.
 
 The second interface (fictional example, precomputed; the notice "Precomputed example" stays on
 screen): a home page, then the requirements with their exact quotes, the hidden-instruction
-warning, verdicts with the facts they cite, drafts with cited facts and the cost of the run.
+warning, verdicts with the facts they cite, checkpoint 1, drafts with cited facts and the key dates.
 
 ![Home page of the web interface: the line "Read the call. Check the facts. You decide." and the button "Try the fictional example"](docs/images/01-landing.png)
 ![Requirements: the fictional call with highlighted exact quotes on the left, one card per requirement on the right](docs/images/02-requirements.png)
 ![A sentence of the call that speaks to AI tools, shown to the person and never used as a requirement](docs/images/03-hidden-instruction.png)
 ![Eligibility: knockout requirements with met and unknown verdicts and the founder facts they cite](docs/images/04-eligibility.png)
+![Checkpoint 1: "Do you apply to this call?", the choice Apply or Do not apply, and the required reason](docs/images/04b-checkpoint1.png)
 ![Draft answers with the facts each sentence cites, and checkpoint 2 with approve, edit or reject per answer](docs/images/05-drafts.png)
-![Cost and trace of a precomputed example: no model call, no token, every plan free](docs/images/06-cost-trace.png)
+![Key dates of the call with the days left, and the button that adds them to a calendar](docs/images/07-key-dates.png)
 
 On a phone (390 px wide):
 
 ![The same page on a phone, with the notice "Precomputed example" and the four counts](docs/images/07-mobile.png)
 
 These pictures were taken on 2026-12-15 from the hosted demo, with real clicks and no state
-injected; they are cropped and scaled, never retouched.
+injected; they are cropped and scaled, never retouched. "Days left" on the key dates are the days
+counted on that day.
 
 ## Evaluation
 
