@@ -129,6 +129,23 @@ TypeScript, Tailwind, Radix parts). The agent code is unchanged; Streamlit is un
   home page and holds no secret.
 - Not checked: the hosted service (the branch is not deployed) and real users.
 
+### Screenshots of the web interface (branch screenshots, 2026-12-15)
+
+New pictures of the hosted demo in `docs/images/` (seven files, 2.7 MB in all): home page,
+requirements, hidden-instruction warning, eligibility, drafts, cost and trace, and a 390 px phone
+view. They were taken by a script that wakes the host, then clicks through the fictional example
+with a real mouse and keyboard (the script is kept outside the repository). Desktop pictures are
+1500 x 1000, made from a 2x capture scaled down; some use a larger window (1800 or 2000 px wide)
+so that the notice "Precomputed example" and the subject of the picture are in the same frame.
+Metadata is stripped. No picture shows a key, an address or a local path.
+
+- Observation: the notice "Precomputed example" is at the top of every screen and scrolls away.
+  On step 4 the key dates and checkpoint 1 are far below it, so no picture can show both. Those
+  two pictures were left out of the repository and the gallery. A notice that stays in view
+  would make them possible.
+- `docs/screenshots/web_*.png` (older pictures of the web interface) are no longer linked from
+  the README.
+
 ## Measurements (provider check, 2026-12-11, sample call of 3,779 characters)
 
 | Provider | Model | Result |
