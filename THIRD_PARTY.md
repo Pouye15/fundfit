@@ -15,12 +15,15 @@ as installed on 2026-12-14. Licence names are taken from each package's metadata
 | pypdf | 7.3.1 | BSD-3-Clause | text of PDF calls |
 | trafilatura | 2.4.0 | Apache-2.0 | text of web pages |
 | PyYAML | 6.0.4 | MIT | sample files |
+| fastapi | 0.168.1 | MIT | API of the web interface (`requirements-web.txt`) |
+| uvicorn | 0.56.0 | BSD-3-Clause | server of the web interface (`requirements-web.txt`) |
 
 ## Runtime libraries (pulled in by the ones above)
 
 | Package | Version | Licence |
 | --- | --- | --- |
 | altair | 6.4.0 | BSD-3-Clause |
+| annotated-doc | 0.0.7 | MIT |
 | annotated-types | 0.8.0 | MIT |
 | anyio | 4.16.0 | MIT |
 | attrs | 26.1.0 | MIT |
@@ -52,6 +55,7 @@ as installed on 2026-12-14. Licence names are taken from each package's metadata
 | meteorjson | 3.13.0 | MPL-2.0 AND (Apache-2.0 OR MIT) |
 | narwhals | 2.31.0 | MIT |
 | numpy | 2.5.5 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
+| opentelemetry-api | 1.46.1 | Apache-2.0 |
 | ormsgpack | 1.13.1 | Apache-2.0 OR MIT |
 | packaging | 26.4 | Apache-2.0 OR BSD-2-Clause |
 | pandas | 3.1.2 | BSD-3-Clause |
