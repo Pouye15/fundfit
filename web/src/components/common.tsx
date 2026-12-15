@@ -184,6 +184,7 @@ export function Timeline({ state }: { state: State }) {
 
 /** The export, rendered from its Markdown as plain text nodes (no raw HTML anywhere). */
 export function MarkdownView({ text }: { text: string }) {
+  let tables = 0
   return (
     <article className="rounded-card border border-border bg-card p-4" aria-label="Preview of the export">
       {parseMarkdown(text).map((b, i) => {
@@ -210,9 +211,10 @@ export function MarkdownView({ text }: { text: string }) {
                 ))}
               </ul>
             )
-          case 'table':
+          case 'table': {
+            tables += 1
             return (
-              <div key={i} className="my-3 overflow-x-auto" role="region" tabIndex={0} aria-label="Table in the export">
+              <div key={i} className="my-3 overflow-x-auto" role="region" tabIndex={0} aria-label={`Table ${tables} in the export`}>
                 <table className="w-full border-collapse text-left text-sm">
                   <thead>
                     <tr>
@@ -233,6 +235,7 @@ export function MarkdownView({ text }: { text: string }) {
                 </table>
               </div>
             )
+          }
         }
       })}
     </article>

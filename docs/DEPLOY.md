@@ -1,6 +1,6 @@
 # Deployment
 
-Two options. Both need an account on the hosting service and put the app online, so the owner
+Three options. All need an account on the hosting service and put the app online, so the owner
 of the project does these steps. They have **not been run yet**; only the Docker image was built
 and started locally.
 
@@ -62,10 +62,51 @@ FUNDFIT_MAX_CALLS = "40"
 4. The address is public. Free instances sleep when idle, so the first visit is slow. Check
    the current limits of the free plan.
 
+## Option C: second interface (React and API) on Render
+
+This puts the web interface online instead of Streamlit. It is built from `Dockerfile.web`
+(a Node stage builds the page, a Python stage runs the API and serves it). The image was built
+and started locally with `FUNDFIT_HOSTED=1`, the browser tests passed against it, and it holds no
+key or secret. It has **not** been put online yet: the owner does the account steps.
+
+Why Render: it is the only host we found whose free plan runs a Docker service. Hugging Face
+Docker Spaces need a paid plan and Koyeb asks for a card (pages read on 2026-12-15).
+
+What the Render documentation says about its free web service (read on 2026-12-15): 0.1 CPU and
+512 MB of memory, 750 free hours a month, the service spins down after 15 minutes without
+traffic and takes about a minute to wake up, it "might restart at any time", and its disk is
+not kept. Two things are **not** stated in the pages we read, so check them on the screen: whether
+a card is asked when you create the account (if it is, stop), and how long a connection may stay
+open (the page also polls the server every 4 seconds, so a cut stream does not lose the result).
+
+Steps (the owner):
+
+1. Sign in at render.com with GitHub. If a card or billing is asked, stop here.
+2. New > Web Service, choose the repository and the branch to deploy.
+3. Language: Docker. Dockerfile path: `Dockerfile.web`. Instance type: Free.
+4. Health check path: `/api/health`.
+5. Environment: type `GROQ_API_KEY` and `OPENROUTER_API_KEY` in the dashboard (never in a file),
+   or leave them empty: the examples need no key and visitors can add their own. Optionally set
+   `FUNDFIT_MAX_ANALYSES` to `1` (memory is small). Do not set `PORT`: Render sets it.
+6. Create the service and wait for the first build (a few minutes).
+
+What visitors will notice, and what to do about it:
+
+- After 15 minutes without traffic the first visit takes about a minute. Open the address a
+  couple of minutes before a demo or a jury visit.
+- A restart forgets the sessions in memory. The page then shows "The free server restarted and
+  forgot this analysis" and keeps the call and the facts that were typed; the examples start
+  again in one click.
+- Rate limits of the free model providers apply, as for Streamlit.
+
+Streamlit (option A) remains the main address until this one has been checked by hand.
+
 ## Local Docker (checked)
 
 ```bash
-docker compose up --build    # http://localhost:8501
+docker compose up --build    # http://localhost:8501 (Streamlit)
+docker build -f Dockerfile.web -t fundfit-web . && docker run --rm -p 8000:8000 fundfit-web
+                             # http://localhost:8000 (web interface)
 ```
 
 ## After deploying, check

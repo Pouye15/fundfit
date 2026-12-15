@@ -46,22 +46,25 @@ export function Note({
   kind = 'informative',
   children,
   role,
+  level = 3,
 }: {
   title: string
   kind?: BadgeKind
   children?: ReactNode
   role?: 'alert' | 'status'
+  level?: 2 | 3
 }) {
+  const Heading = level === 2 ? 'h2' : 'h3'
   const { icon: Icon, cls } = KINDS[kind]
   return (
     <section
       role={role}
       className={cn('rounded-card border border-dashed bg-card p-4', kind === 'unknown' || kind === 'unsupported' ? cls.split(' ')[0] : 'border-border')}
     >
-      <h3 className={cn('m-0 flex items-center gap-2 text-base font-semibold', cls.split(' ')[1])}>
+      <Heading className={cn('m-0 flex items-center gap-2 text-base font-semibold', cls.split(' ')[1])}>
         <Icon aria-hidden="true" size={18} />
         {title}
-      </h3>
+      </Heading>
       {children && <div className="mt-1 text-text-2">{children}</div>}
     </section>
   )

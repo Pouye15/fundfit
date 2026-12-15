@@ -66,7 +66,7 @@ function RequirementCard({ r, active, onShow }: { r: Req; active: boolean; onSho
         In short: {r.text} · found by {r.found_by.join(', ')}
       </p>
       <div className="mt-2">
-        <Button className="min-h-11 text-sm" onClick={() => onShow(r.id)} aria-label={`Show ${r.id} in the text of the call`}>
+        <Button className="min-h-11 text-sm" onClick={() => onShow(r.id)} aria-label={`Show in the call: ${r.id}`}>
           <Crosshair aria-hidden="true" size={16} /> Show in the call
         </Button>
       </div>
@@ -168,16 +168,18 @@ export function RequirementsStep() {
             <h2 id="reqs-title" className="mb-2 mt-0 text-lg font-semibold">
               The requirements <Tag>{reqs.length}</Tag>
             </h2>
-            <ol
+            <div
               role="region"
               tabIndex={0}
               aria-label="List of requirements"
-              className="m-0 max-h-[40rem] overflow-auto p-0 pr-1"
+              className="max-h-[40rem] overflow-auto pr-1"
             >
-              {reqs.map((r) => (
-                <RequirementCard key={r.id} r={r} active={active === r.id} onShow={showMark} />
-              ))}
-            </ol>
+              <ol className="m-0 p-0">
+                {reqs.map((r) => (
+                  <RequirementCard key={r.id} r={r} active={active === r.id} onShow={showMark} />
+                ))}
+              </ol>
+            </div>
           </section>
         </div>
       )}

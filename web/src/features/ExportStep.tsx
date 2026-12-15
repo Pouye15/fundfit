@@ -46,10 +46,10 @@ export function ExportStep() {
 
       <section aria-labelledby="log-title">
         <h2 id="log-title" className="mb-2 mt-0 text-xl font-semibold">
-          Decision log
+          Your decision log
         </h2>
         {state.decisions.length ? (
-          <div role="region" tabIndex={0} aria-label="Decision log" className="overflow-x-auto rounded-card border border-border">
+          <div role="region" tabIndex={0} aria-label="Table of your decisions" className="overflow-x-auto rounded-card border border-border">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr>

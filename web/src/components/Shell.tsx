@@ -124,8 +124,8 @@ export function Shell({ title, children }: { title: string; children: ReactNode 
             </div>
           </div>
         </header>
-        <p
-          role="note"
+        <aside
+          aria-label="Warning about data"
           className="mb-4 flex items-start gap-2 rounded-card border border-unknown bg-bg px-4 py-2 text-sm"
         >
           <ShieldAlert aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-unknown" />
@@ -134,7 +134,7 @@ export function Shell({ title, children }: { title: string; children: ReactNode 
             {app.config?.banner ??
               'Demo data only. Free AI providers may use inputs to improve their models. Do not enter personal data.'}
           </span>
-        </p>
+        </aside>
         <div className="mb-4 lg:hidden">
           <Disclosure title="Menu: cost, your own key, start over">
             <Menu />

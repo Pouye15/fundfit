@@ -16,7 +16,7 @@ test('example from the first click to the export, with both human checkpoints', 
   const id = (await firstMark.getAttribute('id'))!.replace('mark-', '')
   await firstMark.getByRole('button').click()
   await expect(page.locator(`#req-${id}`)).toBeFocused()
-  await page.locator(`#req-${id}`).getByRole('button', { name: /Show .* in the text of the call/ }).click()
+  await page.locator(`#req-${id}`).getByRole('button', { name: /^Show in the call/ }).click()
   await expect(page.locator(`#mark-${id}`)).toBeVisible()
 
   await page.getByRole('button', { name: 'Continue to eligibility', exact: true }).click()
@@ -42,7 +42,7 @@ test('example from the first click to the export, with both human checkpoints', 
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('6. Export')
   await expect(page.getByRole('link', { name: /Download the answers/ })).toBeVisible()
-  await expect(page.getByRole('heading', { level: 2, name: 'Decision log' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: 'Your decision log' })).toBeVisible()
   await expect(page.getByText('Precomputed example: no model was called in this session.')).toBeVisible()
 })
 

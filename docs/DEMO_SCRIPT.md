@@ -29,5 +29,11 @@ Two conditions are not met (she is registered in France and raised more than the
 one draft sentence is flagged as unsupported. Voice-over: "For Claire, two conditions are not
 met, and one sentence is flagged: it is not backed by her facts."
 
+If you record the second interface (React page) instead, the same script works with these
+changes of wording on screen: the first button is **Try the fictional example**, the first
+step-3 button is **Continue to eligibility (step 4)** or the one under the list, and the gates
+are named "Checkpoint 1 · AI proposes, you decide". Click a highlighted quote to jump to its
+card, and **Show in the call** on a card to jump back. Use the same checks before recording.
+
 With a key, a live analysis of a pasted call takes about 1 to 5 minutes. If you show one, cut
 the wait and say so on screen ("sped up").

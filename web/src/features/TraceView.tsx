@@ -16,18 +16,18 @@ export function TraceView() {
   return (
     <div className="flex flex-col gap-4">
       {app.state?.sample && (
-        <Note title="Precomputed example" kind="informative">
+        <Note title="Precomputed example" kind="informative" level={2}>
           The results were computed ahead of time, so this session made no model call.
         </Note>
       )}
       {failed && (
-        <Note title="The trace could not be loaded" kind="unknown" role="alert">
+        <Note title="The trace could not be loaded" kind="unknown" role="alert" level={2}>
           The server may have restarted. Start an analysis first, then come back here.
         </Note>
       )}
       {trace && <CostPanel cost={trace.cost} />}
       {trace && trace.rows.length === 0 && (
-        <Note title="Nothing to show yet">Steps and model calls appear here as they happen.</Note>
+        <Note title="Nothing to show yet" level={2}>Steps and model calls appear here as they happen.</Note>
       )}
       {trace && trace.rows.length > 0 && (
         <div role="region" tabIndex={0} aria-label="Model calls" className="overflow-x-auto rounded-card border border-border">
