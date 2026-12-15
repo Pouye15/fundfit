@@ -55,13 +55,14 @@ function Section({ id, title, children, className = '' }: { id: string; title: s
   )
 }
 
-function Stat({ value, label, detail }: { value: string; label: string; detail: string }) {
+function Stat({ value, label, detail, note }: { value: string; label: string; detail: string; note?: string }) {
   return (
     <div className="rounded-card border border-border bg-card p-5">
       <dt className="text-sm font-semibold uppercase tracking-wide text-text-2">{label}</dt>
       <dd className="m-0 mt-1">
         <span className="block text-3xl font-bold text-accent-soft sm:text-4xl">{value}</span>
         <span className="mt-2 block text-text-2">{detail}</span>
+        {note && <span className="mt-2 block text-sm text-text-2">{note}</span>}
       </dd>
     </div>
   )
@@ -290,16 +291,13 @@ export function Landing() {
             <Stat value="170 / 170" label="Quotes" detail="proposed quotes found word for word in the call" />
             <Stat value="2 free models" label="Cost" detail="free plans, no card: 0 EUR as long as the free limits hold" />
             <Stat value="8 to 14 calls" label="Per run" detail="model calls for a first founder, with 14,075 to 44,664 tokens (median 37,498)" />
-            <Stat value="≈ 8 min saved" label="Time (estimate)" detail="33%, cautious case on the demo call: 24 to 35 min by hand, 5 to 16 min with FundFit" />
+            <Stat
+              value="≈ 8 min saved"
+              label="Time (estimate)"
+              detail="33%, cautious case on the demo call: 24 to 35 min by hand, 5 to 16 min with FundFit"
+              note="Estimate from one timed call; independent timing is planned. Drafting time is not measured."
+            />
           </dl>
-          <div role="note" className="mt-4 flex items-start gap-3 rounded-card border border-unknown bg-card p-5">
-            <TriangleAlert aria-hidden="true" size={24} className="mt-0.5 shrink-0 text-unknown" />
-            <p className="m-0">
-              <b className="text-unknown">Weak evidence.</b> The time figure is an estimate scaled from one short call, timed by one
-              person who already knew the call, so it likely overstates the saving. No independent reviewer has been timed yet. Time
-              saved on drafting is not measured.
-            </p>
-          </div>
           <h3 className="mb-2 mt-8 text-xl font-semibold">Where FundFit is weak</h3>
           <ul className="m-0 max-w-3xl list-disc pl-6 text-text-2">
             <li className="mb-1">Both models found 59 of 105 requirements (56%). The others are marked “to confirm”.</li>

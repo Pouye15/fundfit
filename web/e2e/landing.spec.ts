@@ -22,7 +22,6 @@ test('the home page says what FundFit does and has one h1, landmarks and the hea
     await expect(page.getByRole('heading', { level: 2, name })).toBeAttached()
   }
   await expect(page.getByText('AI proposes, you decide.')).toBeAttached()
-  await expect(page.getByText('Weak evidence.')).toBeAttached()
 
   await expect(page).toHaveTitle(/FundFit/)
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /funding call/)
@@ -32,6 +31,17 @@ test('the home page says what FundFit does and has one h1, landmarks and the hea
   expect(og.headers()['content-type']).toContain('image/png')
 
   expect(outside, 'nothing is loaded from another site').toEqual([])
+})
+
+test('the time figure is never shown without its note', async ({ page }) => {
+  await page.goto('/')
+  const figures = page.getByText(/min saved/)
+  await expect(figures).toHaveCount(1)
+  // The note sits in the same card as the figure, so that nobody reads the number alone.
+  const card = figures.locator('xpath=ancestor::dd[1]')
+  await expect(
+    card.getByText('Estimate from one timed call; independent timing is planned. Drafting time is not measured.'),
+  ).toBeVisible()
 })
 
 test('no claim the project cannot back', async ({ page }) => {
