@@ -21,6 +21,7 @@ test('a pasted call is analysed, reviewed and exported', async ({ page }) => {
   await page.getByRole('button', { name: 'Analyse the call' }).click()
 
   await expect(h1).toHaveText('3. Requirements found in the call')
+  await expect(page.getByText('Precomputed example', { exact: true })).toHaveCount(0) // this one is live
   // The invented quote was dropped by code and is listed, never shown as a requirement.
   await page.getByRole('button', { name: /Quotes that could not be found in the call/ }).click()
   await expect(page.getByText('Founders must have raised at least $1 million.')).toBeVisible()

@@ -39,6 +39,22 @@ export function Overview({ state }: { state: State }) {
   )
 }
 
+/** Shown on every screen while the result on screen was computed ahead of time (not a live run). */
+export function SampleBanner({ sample }: { sample: NonNullable<State['sample']> }) {
+  return (
+    <aside
+      aria-label="Precomputed example notice"
+      className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-card border border-preference bg-card px-4 py-2 text-sm"
+    >
+      <StatusBadge kind="preference" word="Precomputed example" />
+      <span>
+        Computed on {sample.generated} with {sample.models.join(', ')}. Not a live run: no model is called now. You still make
+        both decisions yourself.
+      </span>
+    </aside>
+  )
+}
+
 /** Words next to a requirement: the kind, informative or preference (icon and word), the agreement. */
 export function Labels({ labels }: { labels: Req['labels'] }) {
   return (

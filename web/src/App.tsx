@@ -1,5 +1,5 @@
 import { TriangleAlert } from 'lucide-react'
-import { ProgressPanel } from './components/common'
+import { ProgressPanel, SampleBanner } from './components/common'
 import { Shell } from './components/Shell'
 import { Button } from './components/ui/button'
 import { CallStep } from './features/CallStep'
@@ -71,6 +71,7 @@ export function App() {
   return (
     <Shell title={title}>
       <Notice />
+      {app.state?.sample && <SampleBanner sample={app.state.sample} />}
       {app.progress && <ProgressPanel progress={app.progress} />}
       <div inert={app.busy || undefined} aria-busy={app.busy || undefined} className={app.busy ? 'opacity-60' : undefined}>
         {body}
