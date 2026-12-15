@@ -60,11 +60,46 @@ flowchart TD
   [eval/REPORT.md](../eval/REPORT.md). It works without the call texts (positions and hashes of
   the quotes are stored).
 
+## Second interface: web (FastAPI and React)
+
+The same graph also runs behind a small web API, with a React page in front of it. The graph,
+the prompts, the models, the checks and the rules are the same code: `fundfit/api/` only calls
+`FundFitRun` (start, resume, seed, snapshot) and turns its state into JSON. Streamlit stays as it
+was and is the fallback.
+
+```mermaid
+flowchart LR
+    B[Browser<br/>React, TypeScript, Tailwind] -- JSON, one session id --> A[FastAPI<br/>fundfit/api]
+    A -- progress events SSE --> B
+    A --> S[(Sessions in memory<br/>1 hour, 200 at most)]
+    A --> G[FundFitRun<br/>same LangGraph graph]
+    G --> P[Providers, rules,<br/>sample mode]
+    A -- files --> B
+```
+
+- Each visitor has a session held in memory: nothing is written to disk and a restart forgets
+  it (the page then says so and keeps what the person typed).
+- A live analysis runs as a background job; the page follows it through a stream of events
+  (with a slow poll as a safety net if the host cuts the stream). At most
+  `FUNDFIT_MAX_ANALYSES` run at once (2 by default).
+- Both checkpoints are enforced by the server, not only by the page: a draft is not shown
+  before checkpoint 1 is answered, and the export needs every answer decided.
+- A visitor's own key travels in one request body, is used for that run only and is neither
+  stored nor logged.
+- The page and the API are served from one address, with a strict content security policy
+  (`default-src 'self'`): nothing comes from a third-party server.
+- Colours come from `fundfit/ui/theme.py` (`scripts/export_tokens.py`) and TypeScript types
+  from the API description (`scripts/export_openapi.py`); a test fails when the generated
+  files are out of date. A second test runs every stored sample through the API and through the
+  graph directly and compares the results.
+
 ## Files
 
 | Folder | Content |
 | --- | --- |
 | `app.py` | Streamlit wizard (6 steps) |
+| `fundfit/api/` | web API around the same graph (sessions, jobs, events, exports) |
+| `web/` | React page (`src/features/` one file per step), Playwright tests in `web/e2e/` |
 | `fundfit/` | pipeline, rules, export |
 | `fundfit/providers/` | model access |
 | `fundfit/ui/theme.py` | colours and components |

@@ -17,3 +17,10 @@ samples/precomputed/seedstars_faq__*.json
 samples/precomputed/tef_entrepreneurship_programme__*.json
 samples/precomputed/villgro_eye_health__*.json
 samples/precomputed/yc_faq__*.json
+
+# Web interface (second frontend)
+node_modules/
+web/dist/
+web/playwright-report/
+web/test-results/
+web/.vite/

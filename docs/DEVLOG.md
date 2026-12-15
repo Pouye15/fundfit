@@ -79,6 +79,28 @@ Not done: 4 gold lists, drafting times (by hand and with FundFit), judging draft
 - Precomputed results are stored stopped at checkpoint 2 with no decision; an automatic
   "apply" is used only to compute the drafts and is not stored.
 
+## Web interface (branch web-frontend, started 2026-12-15)
+
+A second interface around the same graph: `fundfit/api/` (FastAPI) and `web/` (React,
+TypeScript, Tailwind, Radix parts). The agent code is unchanged; Streamlit is untouched.
+
+- Decisions: sessions in memory (one hour, 200 at most); one background job per session and at
+  most two analyses at once; progress by server-sent events with a 4 s poll as a fallback;
+  checkpoint 1 is always a job, checkpoint 2 is a plain request; colour tokens and TypeScript
+  types are generated from Python and checked by a test; no CORS (one address serves both);
+  strict content security policy; a visitor's own key lives in page memory and in one request.
+- Checks run on 2026-12-15 (local, production build): Python 370 tests pass; 7 browser tests
+  (examples to export with both checkpoints, "do not apply", key kept in memory only, no request
+  leaves the site, keyboard-only path, a pasted call with scripted fake models, a failed step
+  with retry) pass, 11 runs in all because most run on a desktop and a 360 px viewport; the
+  examples tests also pass against the Docker image; axe-core finds 0 violations on every step at
+  both widths.
+- Measures: first load 112 KB transferred (JS 105.7 KB gzip, CSS 4.3 KB gzip, HTML 0.5 KB gzip);
+  Lighthouse mobile on the first screen, three runs: performance 99 to 100, accessibility 100,
+  best practices 100, largest contentful paint 0.8 s, layout shift 0.023.
+- Not yet checked: a hosted deployment (Render free plan, see DEPLOY.md, option C) and a live
+  analysis through the page with a real key.
+
 ## Measurements (provider check, 2026-12-11, sample call of 3,779 characters)
 
 | Provider | Model | Result |

@@ -60,6 +60,19 @@ make run              # starts the Streamlit app
 make check-providers  # tests which free model providers work today
 ```
 
+Second interface (React page and FastAPI server, same pipeline; needs Node 20 or later):
+
+```bash
+make web-build        # npm ci and production build in web/dist
+make api              # http://127.0.0.1:8000 (keys are read from .env, as for Streamlit)
+make web-test         # type check and unit tests of the page
+make web-e2e          # browser tests (Playwright) on the examples, keyboard path included
+docker build -f Dockerfile.web -t fundfit-web . && docker run --rm -p 8000:8000 fundfit-web
+```
+
+The two interfaces call the same graph and give the same results; see
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The Streamlit app is the fallback.
+
 Docker (same app, hosted settings):
 
 ```bash
@@ -73,6 +86,12 @@ founder. No model is called, and you still make both decisions yourself.
 Screenshots of the wizard (sample data) are in `docs/screenshots/`.
 
 ![Requirements with highlighted quotes](docs/screenshots/step3_requirements.png)
+
+The second interface (sample data): a quote in the call and its card point to each other, and
+both human checkpoints are visible gates.
+
+![Web interface, requirements](docs/screenshots/web_3_requirements.png)
+![Web interface, checkpoint 1](docs/screenshots/web_4b_checkpoint1.png)
 
 ## Evaluation
 

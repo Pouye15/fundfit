@@ -15,12 +15,15 @@ as installed on 2026-12-14. Licence names are taken from each package's metadata
 | pypdf | 7.3.1 | BSD-3-Clause | text of PDF calls |
 | trafilatura | 2.4.0 | Apache-2.0 | text of web pages |
 | PyYAML | 6.0.4 | MIT | sample files |
+| fastapi | 0.168.1 | MIT | API of the web interface (`requirements-web.txt`) |
+| uvicorn | 0.56.0 | BSD-3-Clause | server of the web interface (`requirements-web.txt`) |
 
 ## Runtime libraries (pulled in by the ones above)
 
 | Package | Version | Licence |
 | --- | --- | --- |
 | altair | 6.4.0 | BSD-3-Clause |
+| annotated-doc | 0.0.7 | MIT |
 | annotated-types | 0.8.0 | MIT |
 | anyio | 4.16.0 | MIT |
 | attrs | 26.1.0 | MIT |
@@ -52,6 +55,7 @@ as installed on 2026-12-14. Licence names are taken from each package's metadata
 | meteorjson | 3.13.0 | MPL-2.0 AND (Apache-2.0 OR MIT) |
 | narwhals | 2.31.0 | MIT |
 | numpy | 2.5.5 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
+| opentelemetry-api | 1.46.1 | Apache-2.0 |
 | ormsgpack | 1.13.1 | Apache-2.0 OR MIT |
 | packaging | 26.4 | Apache-2.0 OR BSD-2-Clause |
 | pandas | 3.1.2 | BSD-3-Clause |
@@ -83,6 +87,27 @@ as installed on 2026-12-14. Licence names are taken from each package's metadata
 | websockets | 17.4 | BSD-3-Clause |
 | xxhash | 4.1.0 | BSD-2-Clause |
 | zstandard | 0.26.0 | BSD-3-Clause |
+
+## Web interface libraries (npm, versions pinned in `web/package-lock.json`)
+
+The second interface (`web/`) ships 28 npm packages in its browser bundle (direct ones below, the
+rest are their dependencies). Licences of the 28: 26 MIT, 1 Apache-2.0, 1 ISC. Nothing is loaded
+from a third-party server at run time: the code and the styles are in the bundle and the fonts
+are the system fonts.
+
+| Package | Version | Licence | Role |
+| --- | --- | --- | --- |
+| react, react-dom | 19.3.1 | MIT | user interface |
+| @radix-ui/react-collapsible, react-radio-group, react-slot | 1.2.4, 1.5.4, 1.5.3 | MIT | accessible disclosure, radio group and button-as-link parts |
+| lucide-react | 1.92.0 | ISC | icons |
+| class-variance-authority | 0.7.1 | Apache-2.0 | button variants |
+| clsx, tailwind-merge | 2.1.1, 3.7.3 | MIT | class names |
+
+Build and test tools (not shipped): vite 8.4.3 (MIT), tailwindcss and @tailwindcss/vite 4.3.5
+(MIT), @vitejs/plugin-react 6.3.1 (MIT), typescript 5.9.3 (Apache-2.0), vitest 5.1.2 (MIT),
+@playwright/test 1.66.0 (Apache-2.0), openapi-typescript 7.13.0 (MIT), @types/react and
+@types/react-dom (MIT). Among their dependencies, 12 packages are under MPL-2.0 (a file-level
+licence, used only while building, never shipped) and none is under a GPL licence.
 
 ## Development tools (not shipped in the app)
 
